@@ -49,7 +49,7 @@
   font: inherit;
 }
 .systems-search input { flex: 1; min-width: 0; width: 100%; }
-.systems-index .systems-search input::placeholder { color: var(--catalog-muted); opacity: 1; }
+.systems-index .systems-search input::placeholder { color: var(--catalog-muted) !important; opacity: 1; }
 .systems-search button { cursor: pointer; }
 .systems-search button:hover { background: var(--catalog-row); }
 .systems-search p { margin: .35rem 0 0; font-size: .875rem; }
