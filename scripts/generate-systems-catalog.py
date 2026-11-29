@@ -58,10 +58,14 @@ def catalog(source, revision):
         if system_id == "retroarch" or (not enabled and system_id not in KEEP_GUIDES):
             continue
         maker = system["PVManufacturer"]
+        year = str(system.get("PVReleaseYear", ""))
+        year = int(year) if year.isdecimal() and 1900 <= int(year) < 2100 else 0
         entry = {
             "id": system_id,
             "name": NAMES.get(system_id, system["PVSystemName"]),
             "guide": GUIDES.get(system_id, system_id.lower()),
+            "year": year,
+            "era": f"{year // 10 * 10}s" if year else "Undated",
             "aliases": sorted({
                 system_id,
                 *ALIASES.get(system_id, ()),

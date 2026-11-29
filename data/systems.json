@@ -8,6 +8,8 @@
           "id": "fds",
           "name": "Famicom Disk System",
           "guide": "fds",
+          "year": 1986,
+          "era": "1980s",
           "aliases": [
             "Famicom Disk System",
             "FDS",
@@ -21,6 +23,8 @@
           "id": "gb",
           "name": "Game Boy",
           "guide": "gb",
+          "year": 1989,
+          "era": "1980s",
           "aliases": [
             "Game Boy",
             "GB",
@@ -34,6 +38,8 @@
           "id": "gba",
           "name": "Game Boy Advance",
           "guide": "gba",
+          "year": 2001,
+          "era": "2000s",
           "aliases": [
             "Game Boy Advance",
             "GBA",
@@ -49,6 +55,8 @@
           "id": "gbc",
           "name": "Game Boy Color",
           "guide": "gbc",
+          "year": 1998,
+          "era": "1990s",
           "aliases": [
             "Game Boy Color",
             "GBC",
@@ -63,6 +71,8 @@
           "id": "gamecube",
           "name": "GameCube",
           "guide": "gamecube",
+          "year": 2001,
+          "era": "2000s",
           "aliases": [
             "GameCube",
             "gamecube",
@@ -87,6 +97,8 @@
           "id": "nes",
           "name": "NES / Famicom",
           "guide": "nes",
+          "year": 1983,
+          "era": "1980s",
           "aliases": [
             "NES",
             "nes",
@@ -105,6 +117,8 @@
           "id": "3ds",
           "name": "Nintendo 3DS",
           "guide": "3ds",
+          "year": 2011,
+          "era": "2010s",
           "aliases": [
             "3DS",
             "3ds"
@@ -124,6 +138,8 @@
           "id": "n64",
           "name": "Nintendo 64",
           "guide": "n64",
+          "year": 1996,
+          "era": "1990s",
           "aliases": [
             "N64",
             "n64",
@@ -138,6 +154,8 @@
           "id": "ds",
           "name": "Nintendo DS",
           "guide": "nds",
+          "year": 2004,
+          "era": "2000s",
           "aliases": [
             "DS",
             "ds",
@@ -152,6 +170,8 @@
           "id": "pokemonmini",
           "name": "Pokémon mini",
           "guide": "pokemonmini",
+          "year": 2001,
+          "era": "2000s",
           "aliases": [
             "Pm",
             "pokemonmini",
@@ -165,6 +185,8 @@
           "id": "snes",
           "name": "Super Nintendo",
           "guide": "snes",
+          "year": 1990,
+          "era": "1990s",
           "aliases": [
             "SFC",
             "SNES",
@@ -184,6 +206,8 @@
           "id": "vb",
           "name": "Virtual Boy",
           "guide": "virtualboy",
+          "year": 1995,
+          "era": "1990s",
           "aliases": [
             "vb",
             "Virtual Boy"
@@ -203,6 +227,8 @@
           "id": "dreamcast",
           "name": "Dreamcast",
           "guide": "dreamcast",
+          "year": 1999,
+          "era": "1990s",
           "aliases": [
             "DC",
             "Dreamcast",
@@ -222,6 +248,8 @@
           "id": "gamegear",
           "name": "Game Gear",
           "guide": "gamegear",
+          "year": 1990,
+          "era": "1990s",
           "aliases": [
             "Game Gear",
             "gamegear"
@@ -234,6 +262,8 @@
           "id": "genesis",
           "name": "Genesis / Mega Drive",
           "guide": "genesis",
+          "year": 1988,
+          "era": "1980s",
           "aliases": [
             "Genesis",
             "genesis",
@@ -262,6 +292,8 @@
           "id": "mastersystem",
           "name": "Master System",
           "guide": "mastersystem",
+          "year": 1985,
+          "era": "1980s",
           "aliases": [
             "Master System",
             "mastersystem",
@@ -275,6 +307,8 @@
           "id": "32X",
           "name": "Sega 32X",
           "guide": "32x",
+          "year": 1994,
+          "era": "1990s",
           "aliases": [
             "32X"
           ],
@@ -286,6 +320,8 @@
           "id": "segacd",
           "name": "Sega CD",
           "guide": "segacd",
+          "year": 1991,
+          "era": "1990s",
           "aliases": [
             "SCD",
             "SCD/MCD",
@@ -303,6 +339,8 @@
           "id": "saturn",
           "name": "Sega Saturn",
           "guide": "saturn",
+          "year": 1995,
+          "era": "1990s",
           "aliases": [
             "Saturn",
             "saturn"
@@ -321,6 +359,8 @@
           "id": "sg1000",
           "name": "SG-1000",
           "guide": "sg1000",
+          "year": 1983,
+          "era": "1980s",
           "aliases": [
             "SG-1000",
             "sg1000"
@@ -338,6 +378,8 @@
           "id": "2600",
           "name": "Atari 2600",
           "guide": "atari2600",
+          "year": 1977,
+          "era": "1970s",
           "aliases": [
             "2600",
             "Atari 2600"
@@ -351,6 +393,8 @@
           "id": "5200",
           "name": "Atari 5200",
           "guide": "5200",
+          "year": 1982,
+          "era": "1980s",
           "aliases": [
             "5200",
             "Atari 5200"
@@ -370,6 +414,8 @@
           "id": "7800",
           "name": "Atari 7800",
           "guide": "7800",
+          "year": 1986,
+          "era": "1980s",
           "aliases": [
             "7800",
             "Atari 7800"
@@ -384,6 +430,8 @@
           "id": "atari8bit",
           "name": "Atari 8-bit Computers",
           "guide": "atari8bit",
+          "year": 1982,
+          "era": "1980s",
           "aliases": [
             "8Bit",
             "Atari 8bit Computer",
@@ -405,6 +453,8 @@
           "id": "jaguar",
           "name": "Atari Jaguar",
           "guide": "jaguar",
+          "year": 1993,
+          "era": "1990s",
           "aliases": [
             "Atari Jaguar",
             "Jaguar",
@@ -424,6 +474,8 @@
           "id": "jaguarcd",
           "name": "Atari Jaguar CD",
           "guide": "jaguarcd",
+          "year": 1993,
+          "era": "1990s",
           "aliases": [
             "Atari Jaguar CD",
             "Jaguar CD",
@@ -438,6 +490,8 @@
           "id": "lynx",
           "name": "Atari Lynx",
           "guide": "lynx",
+          "year": 1989,
+          "era": "1980s",
           "aliases": [
             "Atari Lynx",
             "LYNX",
@@ -452,6 +506,8 @@
           "id": "atarist",
           "name": "Atari ST",
           "guide": "atarist",
+          "year": 1985,
+          "era": "1980s",
           "aliases": [
             "Atari ST",
             "atarist",
@@ -475,6 +531,8 @@
           "id": "psx",
           "name": "PlayStation",
           "guide": "psx",
+          "year": 1994,
+          "era": "1990s",
           "aliases": [
             "PlayStation",
             "PlayStation 1",
@@ -497,6 +555,8 @@
           "id": "ps2",
           "name": "PlayStation 2",
           "guide": "ps2",
+          "year": 2000,
+          "era": "2000s",
           "aliases": [
             "PlayStation 2",
             "PS2",
@@ -524,6 +584,8 @@
           "id": "psp",
           "name": "PlayStation Portable",
           "guide": "psp",
+          "year": 2004,
+          "era": "2000s",
           "aliases": [
             "PlayStation Portable",
             "PSP",
@@ -546,6 +608,8 @@
           "id": "neogeo",
           "name": "Neo Geo",
           "guide": "neogeo",
+          "year": 1990,
+          "era": "1990s",
           "aliases": [
             "Neo Geo",
             "NeoGeo",
@@ -561,6 +625,8 @@
           "id": "neogeocd",
           "name": "Neo Geo CD",
           "guide": "neogeocd",
+          "year": 1994,
+          "era": "1990s",
           "aliases": [
             "Neo Geo CD",
             "NeoGeoCD",
@@ -577,6 +643,8 @@
           "id": "ngp",
           "name": "Neo Geo Pocket",
           "guide": "ngp",
+          "year": 1998,
+          "era": "1990s",
           "aliases": [
             "Neo Geo Pocket",
             "NGP",
@@ -590,6 +658,8 @@
           "id": "ngpc",
           "name": "Neo Geo Pocket Color",
           "guide": "ngpc",
+          "year": 1999,
+          "era": "1990s",
           "aliases": [
             "Neo Geo Pocket Color",
             "NeoGeoPocketColor",
@@ -610,6 +680,8 @@
           "id": "pce",
           "name": "PC Engine / TurboGrafx-16",
           "guide": "pce",
+          "year": 1987,
+          "era": "1980s",
           "aliases": [
             "PC Engine/TurboGrafx-16",
             "pce",
@@ -626,6 +698,8 @@
           "id": "pcecd",
           "name": "PC Engine CD / TurboGrafx-CD",
           "guide": "pcecd",
+          "year": 1988,
+          "era": "1980s",
           "aliases": [
             "PC Engine CD/TurboGrafx-CD",
             "pcecd",
@@ -646,6 +720,8 @@
           "id": "pcfx",
           "name": "PC-FX",
           "guide": "pcfx",
+          "year": 1994,
+          "era": "1990s",
           "aliases": [
             "PCFX",
             "pcfx"
@@ -660,6 +736,8 @@
           "id": "sgfx",
           "name": "SuperGrafx",
           "guide": "sgfx",
+          "year": 1989,
+          "era": "1980s",
           "aliases": [
             "PC Engine SG/SuperGrafx",
             "PCESG/SGRFX",
@@ -680,6 +758,8 @@
           "id": "ws",
           "name": "WonderSwan",
           "guide": "ws",
+          "year": 1999,
+          "era": "1990s",
           "aliases": [
             "WonderSwan",
             "WS",
@@ -693,6 +773,8 @@
           "id": "wsc",
           "name": "WonderSwan Color",
           "guide": "wsc",
+          "year": 2000,
+          "era": "2000s",
           "aliases": [
             "WonderSwan",
             "Wonderswan Color",
@@ -712,6 +794,8 @@
           "id": "cps1",
           "name": "CPS-1",
           "guide": "cps1",
+          "year": 0,
+          "era": "Undated",
           "aliases": [
             "CPS-1",
             "CPS1",
@@ -722,6 +806,8 @@
           "id": "cps2",
           "name": "CPS-2",
           "guide": "cps2",
+          "year": 0,
+          "era": "Undated",
           "aliases": [
             "CPS-2",
             "CPS2",
@@ -732,6 +818,8 @@
           "id": "cps3",
           "name": "CPS-3",
           "guide": "cps3",
+          "year": 0,
+          "era": "Undated",
           "aliases": [
             "CPS-3",
             "CPS3",
@@ -742,6 +830,8 @@
           "id": "mame",
           "name": "MAME Arcade",
           "guide": "mame",
+          "year": 1997,
+          "era": "1990s",
           "aliases": [
             "Arcade",
             "MAME",
@@ -761,6 +851,8 @@
           "id": "appleII",
           "name": "Apple II",
           "guide": "appleii",
+          "year": 1977,
+          "era": "1970s",
           "aliases": [
             "Apple II",
             "appleII",
@@ -776,6 +868,8 @@
           "id": "ep128",
           "name": "Enterprise 128",
           "guide": "ep128",
+          "year": 1985,
+          "era": "1980s",
           "aliases": [
             "Enterprise 128",
             "ep128"
@@ -795,6 +889,8 @@
           "id": "dos",
           "name": "MS-DOS",
           "guide": "dos",
+          "year": 1980,
+          "era": "1980s",
           "aliases": [
             "DOS",
             "dos",
@@ -823,6 +919,8 @@
           "id": "msx",
           "name": "MSX",
           "guide": "msx",
+          "year": 1983,
+          "era": "1980s",
           "aliases": [
             "MSX",
             "msx"
@@ -843,6 +941,8 @@
           "id": "msx2",
           "name": "MSX2",
           "guide": "msx2",
+          "year": 1983,
+          "era": "1980s",
           "aliases": [
             "MSX2",
             "msx2"
@@ -863,6 +963,8 @@
           "id": "pc98",
           "name": "PC-98",
           "guide": "pc98",
+          "year": 1982,
+          "era": "1980s",
           "aliases": [
             "PC98",
             "pc98"
@@ -893,6 +995,8 @@
           "id": "zxspectrum",
           "name": "ZX Spectrum",
           "guide": "zxspectrum",
+          "year": 1980,
+          "era": "1980s",
           "aliases": [
             "Z80",
             "ZX Spectrum",
@@ -912,6 +1016,8 @@
           "id": "3DO",
           "name": "3DO Interactive Multiplayer",
           "guide": "3do",
+          "year": 1993,
+          "era": "1990s",
           "aliases": [
             "3DO"
           ],
@@ -926,6 +1032,8 @@
           "id": "cdi",
           "name": "CD-i",
           "guide": "cdi",
+          "year": 2010,
+          "era": "2010s",
           "aliases": [
             "CD-i",
             "cdi"
@@ -941,6 +1049,8 @@
           "id": "colecovision",
           "name": "ColecoVision",
           "guide": "colecovision",
+          "year": 1982,
+          "era": "1980s",
           "aliases": [
             "CBS ColecoVision",
             "ColecoVision",
@@ -956,6 +1066,8 @@
           "id": "intellivision",
           "name": "Intellivision",
           "guide": "intellivision",
+          "year": 1979,
+          "era": "1970s",
           "aliases": [
             "Intellivision",
             "intellivision",
@@ -971,6 +1083,8 @@
           "id": "odyssey2",
           "name": "Odyssey²",
           "guide": "odyssey2",
+          "year": 1978,
+          "era": "1970s",
           "aliases": [
             "Magnavox Odyssey2",
             "Odyssey2",
@@ -985,6 +1099,8 @@
           "id": "palmos",
           "name": "Palm OS",
           "guide": "palmos",
+          "year": 2010,
+          "era": "2010s",
           "aliases": [
             "PalmOS",
             "palmos"
@@ -1001,6 +1117,8 @@
           "id": "vectrex",
           "name": "Vectrex",
           "guide": "vectrex",
+          "year": 1982,
+          "era": "1980s",
           "aliases": [
             "Smith Engineering Vectrex",
             "Vectrex",
@@ -1014,6 +1132,8 @@
           "id": "supervision",
           "name": "Watara Supervision",
           "guide": "supervision",
+          "year": 1992,
+          "era": "1990s",
           "aliases": [
             "Supervision",
             "supervision"
@@ -1032,6 +1152,8 @@
           "id": "music",
           "name": "Game Music",
           "guide": "music",
+          "year": 1980,
+          "era": "1980s",
           "aliases": [
             "Game Music",
             "Game Music Emulator",
@@ -1056,6 +1178,8 @@
           "id": "wolf3d",
           "name": "Wolfenstein 3D",
           "guide": "wolf3d",
+          "year": 1992,
+          "era": "1990s",
           "aliases": [
             "Wolf3D",
             "wolf3d",

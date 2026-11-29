@@ -6,7 +6,7 @@
     <header class="systems-header">
       <div>
         <h1>Supported Systems</h1>
-        <p class="systems-intro">Find a console by name or browse by maker. Availability varies by device and Provenance build.</p>
+        <p class="systems-intro">Browse by maker and release era. Availability varies by device and build.</p>
       </div>
 
       <div class="systems-search" role="search" aria-label="Supported systems" hidden>
@@ -26,33 +26,46 @@
 
     <div class="systems-results" id="systems-results">
     {{ range $catalog.groups }}
+      {{ $group := . }}
       {{ $groupId := .name | anchorize }}
-      <section class="systems-group{{ if ge (len .systems) 10 }} systems-group-wide{{ end }}" id="{{ $groupId }}" aria-labelledby="{{ $groupId }}-heading">
-        <h2 id="{{ $groupId }}-heading">{{ .name }}</h2>
-        <ul class="systems-list">
-          {{ range .systems }}
-            {{ $system := . }}
-            {{ $icon := printf "images/systems/%s.png" .id }}
-            {{ $tile := partial "systems/tile-label.html" (dict "icon" $icon "system" $system) }}
-            {{ $guide := $.GetPage (printf "/systems/%s" .guide) }}
-            <li data-system="{{ .id }}" data-aliases="{{ delimit .aliases "|" }}">
-              {{ with $guide }}
-                <a class="system-tile" href="{{ .RelPermalink }}">{{ $tile }}<span class="system-action" aria-hidden="true">›</span></a>
-              {{ else }}
-                <details class="system-details">
-                  <summary class="system-tile">{{ $tile }}<span class="system-action" aria-hidden="true"></span></summary>
-                  <p class="system-formats">
-                    {{ with .formats }}
-                      Formats: {{ range $index, $format := . }}{{ if $index }}, {{ end }}<code>.{{ $format }}</code>{{ end }}
+      <section class="systems-group" id="{{ $groupId }}" aria-labelledby="{{ $groupId }}-heading">
+        <div class="systems-maker">
+          <h2 id="{{ $groupId }}-heading">{{ .name }}</h2>
+          <span class="systems-count">{{ len .systems }} {{ if eq (len .systems) 1 }}system{{ else }}systems{{ end }}</span>
+        </div>
+        <div class="systems-eras">
+          {{ $eras := slice }}
+          {{ range .systems }}{{ $eras = $eras | append .era }}{{ end }}
+          {{ range sort (uniq $eras) }}
+            <div class="systems-era" data-era="{{ . }}">
+              <h3>{{ . }}</h3>
+              <ul class="systems-list">
+                {{ range sort (where $group.systems "era" .) "year" }}
+                  {{ $system := . }}
+                  {{ $icon := printf "images/systems/%s.png" .id }}
+                  {{ $tile := partial "systems/tile-label.html" (dict "icon" $icon "system" $system) }}
+                  {{ $guide := $.GetPage (printf "/systems/%s" .guide) }}
+                  <li data-system="{{ .id }}" data-aliases="{{ delimit .aliases "|" }}">
+                    {{ with $guide }}
+                      <a class="system-tile" href="{{ .RelPermalink }}">{{ $tile }}<span class="system-action" aria-hidden="true">›</span></a>
                     {{ else }}
-                      <a href="https://wiki.provenance-emu.com/platforms-and-performance/supported-systems">Check compatibility in the wiki</a>
+                      <details class="system-details">
+                        <summary class="system-tile">{{ $tile }}<span class="system-action" aria-hidden="true"></span></summary>
+                        <p class="system-formats">
+                          {{ with .formats }}
+                            Formats: {{ range $index, $format := . }}{{ if $index }}, {{ end }}<code>.{{ $format }}</code>{{ end }}
+                          {{ else }}
+                            <a href="https://wiki.provenance-emu.com/platforms-and-performance/supported-systems">Check compatibility in the wiki</a>
+                          {{ end }}
+                        </p>
+                      </details>
                     {{ end }}
-                  </p>
-                </details>
-              {{ end }}
-            </li>
+                  </li>
+                {{ end }}
+              </ul>
+            </div>
           {{ end }}
-        </ul>
+        </div>
       </section>
     {{ end }}
     </div>

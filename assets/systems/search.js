@@ -12,11 +12,15 @@ const jumpLinks = new Map([...jump.querySelectorAll('a')].map((link) => [link.ha
 const groups = [...document.querySelectorAll('.systems-group')].map((element) => ({
   element,
   link: jumpLinks.get(`#${element.id}`),
-  tiles: [...element.querySelectorAll('[data-system]')].map((tile) => {
-    const label = tile.querySelector('.system-label').firstChild.textContent;
-    const names = [label, ...tile.dataset.aliases.split('|')].map(words);
-    return { tile, terms: names.flat(), compact: names.map((name) => name.join('')) };
-  }),
+  counter: element.querySelector('.systems-count'),
+  eras: [...element.querySelectorAll('.systems-era')].map((era) => ({
+    era,
+    tiles: [...era.querySelectorAll('[data-system]')].map((tile) => {
+      const label = tile.querySelector('.system-label').firstChild.textContent;
+      const names = [label, ...tile.dataset.aliases.split('|')].map(words);
+      return { tile, terms: names.flat(), compact: names.map((name) => name.join('')) };
+    }),
+  })),
 }));
 
 function filter() {
@@ -24,16 +28,22 @@ function filter() {
   const compact = terms.join('');
   let count = 0;
 
-  for (const { element, link, tiles } of groups) {
+  for (const { element, link, counter, eras } of groups) {
     let matches = 0;
-    for (const { tile, terms: indexed, compact: names } of tiles) {
-      const visible = terms.every((term) => indexed.some((word) => word.startsWith(term))) ||
-        names.some((name) => name.startsWith(compact));
-      tile.hidden = !visible;
-      if (visible) matches += 1;
+    for (const { era, tiles } of eras) {
+      let eraMatches = 0;
+      for (const { tile, terms: indexed, compact: names } of tiles) {
+        const visible = terms.every((term) => indexed.some((word) => word.startsWith(term))) ||
+          names.some((name) => name.startsWith(compact));
+        tile.hidden = !visible;
+        if (visible) eraMatches += 1;
+      }
+      era.hidden = eraMatches === 0;
+      matches += eraMatches;
     }
     element.hidden = matches === 0;
     link.hidden = element.hidden;
+    counter.textContent = `${matches} ${matches === 1 ? 'system' : 'systems'}`;
     count += matches;
   }
 
