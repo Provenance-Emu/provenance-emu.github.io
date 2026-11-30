@@ -1,5 +1,5 @@
 title: "See it in action"
-description: "See gameplay on iPhone and iPad, and browse the library on all three devices."
+description: "See how games play and how your library looks on iPhone, iPad, and Apple TV."
 groups:
   - id: iphone
     label: iPhone
@@ -41,6 +41,13 @@ groups:
     label: Apple TV
     layout: tv
     images:
+      - id: appletv-play
+        src: images/homepage/current/appletv-fzero.webp
+        href: images/homepage/current/appletv-fzero.webp
+        width: 1280
+        height: 720
+        alt: "A hovercraft races down the track in F-Zero: Maximum Velocity on Apple TV"
+        caption: "F-Zero: Maximum Velocity on Apple TV"
       - id: appletv-library
         src: images/homepage/current/appletv-library.webp
         href: images/homepage/current/appletv-library.webp
