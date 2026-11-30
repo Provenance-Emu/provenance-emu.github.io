@@ -89,7 +89,7 @@ section "HTML & Link Check"
 if ! has htmlproofer; then
   warn "htmlproofer not found — skipping (gem install html-proofer)"
   append "⚠️ **Skipped** — install with \`gem install html-proofer\`"
-  ((SKIP++))
+  ((++SKIP))
 else
   if [ "$MODE" = "local" ]; then
     log "Running htmlproofer on ./public…"
@@ -97,27 +97,26 @@ else
     if bash "$(dirname "${BASH_SOURCE[0]}")/check-site-html.sh" 2>&1 | tee "$HTMLPROOFER_TMP"; then
       ok "htmlproofer passed"
       append "✅ **Passed** — no broken links or missing images found."
-      ((PASS++))
+      ((++PASS))
     else
-      ERROR_COUNT=$(grep -c "ERROR" "$HTMLPROOFER_TMP" 2>/dev/null || echo "?")
-      fail "htmlproofer found $ERROR_COUNT errors"
-      append "❌ **Failed** — $ERROR_COUNT errors found."
+      ERROR_COUNT=$(awk '/^\* At / { count++ } END { print count+0 }' "$HTMLPROOFER_TMP")
+      fail "htmlproofer failed ($ERROR_COUNT reported findings)"
+      append "❌ **Failed** — $ERROR_COUNT reported findings."
       append ""
       append "<details><summary>Error details</summary>"
       append ""
       append '```'
-      grep "ERROR" "$HTMLPROOFER_TMP" | head -40 >> /dev/null
-      grep "ERROR" "$HTMLPROOFER_TMP" | head -40 | while read -r line; do append "$line"; done
+      append "$(tail -40 "$HTMLPROOFER_TMP")"
       append '```'
       append ""
       append "</details>"
-      ((FAIL++))
+      ((++FAIL))
     fi
     rm -f "$HTMLPROOFER_TMP"
   else
     warn "htmlproofer works on local builds only — run with --local for link checking"
     append "⚠️ **Skipped** — use \`--local\` mode to run htmlproofer against the built site."
-    ((SKIP++))
+    ((++SKIP))
   fi
 fi
 
@@ -130,7 +129,7 @@ has lhci && LH_CMD="lhci collect"
 if [ -z "$LH_CMD" ]; then
   warn "lighthouse not found — skipping (npm install -g lighthouse)"
   append "⚠️ **Skipped** — install with \`npm install -g lighthouse\`"
-  ((SKIP++))
+  ((++SKIP))
 else
   log "Running Lighthouse against $AUDIT_URL…"
   LH_TMP=$(mktemp -d)
@@ -144,7 +143,7 @@ else
   if [ ! -f "$LH_JSON" ]; then
     fail "Lighthouse did not produce output"
     append "❌ **Failed** — Lighthouse did not produce a report."
-    ((FAIL++))
+    ((++FAIL))
   else
     PERF=$(jq '.categories.performance.score * 100 | round' < "$LH_JSON" 2>/dev/null || echo 0)
     A11Y=$(jq '.categories.accessibility.score * 100 | round' < "$LH_JSON" 2>/dev/null || echo 0)
@@ -166,9 +165,9 @@ else
 
     if [ "$LH_FAILED" -eq 0 ]; then
       ok "Lighthouse scores all above thresholds"
-      ((PASS++))
+      ((++PASS))
     else
-      ((FAIL++))
+      ((++FAIL))
     fi
 
     # Top opportunities
@@ -189,7 +188,7 @@ section "Pa11y Accessibility (WCAG 2.1 AA)"
 if ! has pa11y; then
   warn "pa11y not found — skipping (npm install -g pa11y)"
   append "⚠️ **Skipped** — install with \`npm install -g pa11y\`"
-  ((SKIP++))
+  ((++SKIP))
 else
   log "Running pa11y against $AUDIT_URL…"
   PA11Y_OUT=$(pa11y --standard WCAG2AA --reporter cli "$AUDIT_URL" 2>&1 || true)
@@ -199,7 +198,7 @@ else
   if [ "$ERRORS" -eq 0 ]; then
     ok "Pa11y: no WCAG errors ($ISSUES notices/warnings)"
     append "✅ **Passed** — 0 WCAG 2.1 AA errors ($ISSUES notices/warnings)."
-    ((PASS++))
+    ((++PASS))
   else
     fail "Pa11y: $ERRORS WCAG errors"
     append "❌ **Failed** — $ERRORS WCAG 2.1 AA errors."
@@ -211,7 +210,7 @@ else
     append '```'
     append ""
     append "</details>"
-    ((FAIL++))
+    ((++FAIL))
   fi
 fi
 
@@ -228,7 +227,7 @@ OBS_STATE=$(echo "$OBS_RESULT" | python3 -c "import json,sys; d=json.load(sys.st
 if [ "$OBS_STATE" = "FAILED" ] || [ "$OBS_GRADE" = "N/A" ]; then
   warn "Observatory scan failed or not ready — try running again"
   append "⚠️ **Inconclusive** — Observatory scan did not complete. State: \`$OBS_STATE\`"
-  ((SKIP++))
+  ((++SKIP))
 else
   append "| Check | Result |"
   append "|---|---|"
@@ -236,9 +235,9 @@ else
   append "| Score | $OBS_SCORE / 100 |"
   append ""
   case "$OBS_GRADE" in
-    A+|A) ok "Observatory: $OBS_GRADE ($OBS_SCORE/100)"; ((PASS++)) ;;
-    B|C)  warn "Observatory: $OBS_GRADE ($OBS_SCORE/100) — room for improvement"; ((PASS++)) ;;
-    *)    fail "Observatory: $OBS_GRADE ($OBS_SCORE/100)"; ((FAIL++)) ;;
+    A+|A) ok "Observatory: $OBS_GRADE ($OBS_SCORE/100)"; ((++PASS)) ;;
+    B|C)  warn "Observatory: $OBS_GRADE ($OBS_SCORE/100) — room for improvement"; ((++PASS)) ;;
+    *)    fail "Observatory: $OBS_GRADE ($OBS_SCORE/100)"; ((++FAIL)) ;;
   esac
 
   # Failed tests
@@ -282,16 +281,16 @@ done
 if [ "$SSL_GRADE" = "N/A" ]; then
   warn "SSL Labs did not complete in time — try running standalone"
   append "⚠️ **Inconclusive** — SSL Labs did not complete. Try [manually](https://www.ssllabs.com/ssltest/analyze.html?d=provenance-emu.com)."
-  ((SKIP++))
+  ((++SKIP))
 else
   append "| Check | Grade |"
   append "|---|---|"
   append "| SSL / TLS | **$SSL_GRADE** |"
   append ""
   case "$SSL_GRADE" in
-    A+|A) ok "SSL Labs: $SSL_GRADE"; ((PASS++)) ;;
-    B)    warn "SSL Labs: $SSL_GRADE — minor issues"; ((PASS++)) ;;
-    *)    fail "SSL Labs: $SSL_GRADE"; ((FAIL++)) ;;
+    A+|A) ok "SSL Labs: $SSL_GRADE"; ((++PASS)) ;;
+    B)    warn "SSL Labs: $SSL_GRADE — minor issues"; ((++PASS)) ;;
+    *)    fail "SSL Labs: $SSL_GRADE"; ((++FAIL)) ;;
   esac
 fi
 
