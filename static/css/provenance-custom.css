@@ -1,5 +1,23 @@
 /* Provenance Custom Styles - Phase 3: Visual Design & Polish */
 
+.skip-navigation {
+  position: fixed;
+  top: 0;
+  left: 0.5rem;
+  z-index: 10000;
+  transform: translateY(-120%);
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #111;
+}
+
+.skip-navigation:focus {
+  transform: translateY(0);
+  color: #111;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
 /* ========================================
    Modern Color Enhancements
    ======================================== */
