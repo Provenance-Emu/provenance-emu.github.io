@@ -2,7 +2,8 @@
 
 {{ "<!-- Hero Section -->" | safeHTML }}
 <section class="section gradient-banner homepage-hero">
-	<div class="container">
+	<video id="hero-footage" aria-hidden="true" muted loop playsinline preload="none" data-src="{{ "video/hero-gameplay.mp4" | relURL }}"></video>
+  <div class="container">
 		<div class="row align-items-center">
 			{{ with .Site.Data.homepage.banner }}
 			<div class="col-md-6 order-2 order-md-1 text-center text-md-left">
@@ -32,6 +33,7 @@
 				</div>
 				{{ end }}
 				<a class="homepage-library-link" href="#screenshots">Explore screenshots ↓</a>
+        <button hidden type="button" id="hero-motion" aria-controls="hero-footage">Play background</button>
 			</div>
 			<div class="col-md-6 order-1 order-md-2">
 				<div class="homepage-hero-captures">
@@ -150,8 +152,19 @@
 			</div>
 		</div>
 	</div>
+  <div class="container release-clips">
+    {{ range slice (dict "slug" "controller-skin" "title" "Touch controller skin") (dict "slug" "crt-filter" "title" "CRT filter comparison") }}
+      <figure>
+        <video controls muted playsinline preload="none" width="432" height="752" aria-label="{{ .title }}" poster="{{ printf "video/%s.webp" .slug | relURL }}">
+          <source src="{{ printf "video/%s.mp4" .slug | relURL }}" type="video/mp4">
+        </video>
+        <figcaption>{{ .title }}</figcaption>
+      </figure>
+    {{ end }}
+  </div>
 </section>
 
+<script data-cfasync="false" type="module" src="{{ "js/hero-motion.js" | relURL }}"></script>
 <script type="module" src="{{ "js/gameplay-hover.js" | relURL }}"></script>
 
 {{ if .Site.Data.homegallery }}
