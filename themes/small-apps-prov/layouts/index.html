@@ -153,12 +153,12 @@
 		</div>
 	</div>
   <div class="container release-clips">
-    {{ range slice (dict "slug" "controller-skin" "title" "Touch controller skin") (dict "slug" "crt-filter" "title" "CRT filter comparison") }}
+    {{ range slice (dict "slug" "controller-skin" "title" "Touch controller skin" "duration" "4 sec") (dict "slug" "crt-filter" "title" "CRT filter comparison" "duration" "6 sec") }}
       <figure>
         <video controls muted playsinline preload="none" width="432" height="752" aria-label="{{ .title }}" poster="{{ printf "video/%s.webp" .slug | relURL }}">
           <source src="{{ printf "video/%s.mp4" .slug | relURL }}" type="video/mp4">
         </video>
-        <figcaption>{{ .title }}</figcaption>
+        <figcaption>{{ .title }} <small>{{ .duration }}</small></figcaption>
       </figure>
     {{ end }}
   </div>
