@@ -22,3 +22,12 @@ video.addEventListener('pause', () => {
   video.classList.remove('playing');
   button.textContent = 'Play background';
 });
+
+const hero = document.querySelector('.homepage-hero');
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) video.pause();
+}).observe(hero);
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) video.pause();
+});

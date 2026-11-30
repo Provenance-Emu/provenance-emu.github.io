@@ -2417,3 +2417,14 @@ html:not([data-theme="light"]) .home-systems-intro a {
 .release-clips figure { width: min(44%, 15rem); margin: 0; }
 .release-clips video { width: 100%; height: auto; display: block; border-radius: .65rem; background: #14121b; }
 .release-clips figcaption { margin: .6rem 0; text-align: center; font-weight: 600; }
+
+.release-clips figcaption small {
+  display: block;
+  font-size: .85rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+#hero-motion:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
