@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11358",
-          "marketingVersion": "3.4.0-alpha.20261130.0f629e5",
+          "buildVersion": "11372",
+          "marketingVersion": "3.4.0-alpha.20261130.9cd8b59",
           "date": "2026-11-30",
-          "localizedDescription": "Alpha build 0f629e5 · 2026-11-30\n\nChanges in this build:\n• [Agent] fix(cheats): confirm hardcore exit and retry incomplete lookups (#3874)\n• [Agent] fix: avoid writing to a frozen save state on load (#3875)\n• [Agent] build(deps): bump iCube submodule to latest develop (#3873)\n• chore(changelog): absorb 1 pending fragment(s) (#3871)\n• [Agent] fix(sentry): disable app-hang tracking for simulator, debug, and test builds (#3872)\n• docs: push PR fixes before local builds finish\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 9cd8b59 · 2026-11-30\n\nChanges in this build:\n• feat: edit packaged skin controls and variants from the pause menu (#3890)\n• Use SkinKit controller clearance for clamshell layouts (#3889)\n• [Agent] fix: address cheat menu review findings (#3876)\n• chore: auto-update license manifest (#3888)\n• chore(changelog): absorb 2 pending fragment(s) (#3887)\n• chore: auto-update license manifest (#3886)\n• chore(changelog): absorb 1 pending fragment(s) (#3885)\n• Adopt PVWidgets 0.1.1 binary release (#3884)\n• [Agent] build(deps): update shared packages (#3878)\n• [Agent] build(deps): bump mGBA to upstream c4fe856f2 (#3883)\n• [Agent] build(deps): bump Mupen64Plus plugins to upstream (#3882)\n• [Agent] build(deps): bump FCEU to upstream 2.8.0 (f83a4f3f) (#3881)\n• [Agent] build(deps): bump Genesis-Plus-GX to upstream 2499cd3 (#3879)\n• [Agent] build(deps): bump Azahar to upstream 2127.1 (#3877)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 787289573,
+          "size": 787315614,
           "minOSVersion": "17.0"
         }
       ],
