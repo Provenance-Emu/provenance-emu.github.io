@@ -179,26 +179,32 @@ pygmentsStyle = "solarized-dark"
 
         [[params.footer.socialIcon]]
             icon = "tf-ion-social-facebook"
+            name = "Facebook"
             URL = "https://facebook.com/provenance.emu/"
 
         [[params.footer.socialIcon]]
             icon = "tf-ion-social-twitter"
+            name = "X"
             URL = "https://x.com/provenanceapp"
 
         [[params.footer.socialIcon]]
             icon = "tf-ion-social-github"
+            name = "GitHub"
             URL = "https://github.com/Provenance-Emu/Provenance"
 
         [[params.footer.socialIcon]]
             icon = "fab fa-discord"
+            name = "Discord"
             URL = "https://discord.gg/4TK7PU5"
 
         [[params.footer.socialIcon]]
             icon = "tf-ion-social-twitch"
+            name = "Twitch"
             URL = "https://twitch.tv/joemattiello/"
 
         [[params.footer.socialIcon]]
             icon = "tf-ion-social-youtube"
+            name = "YouTube"
             URL = "https://www.youtube.com/channel/UCKeN6unYKdayfgLWulXgB1w"
 
     [params.cta]
