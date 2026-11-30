@@ -77,7 +77,7 @@ if [ "$MODE" = "local" ]; then
   ok "Hugo build complete"
   append "Hugo build **passed**."
 
-  log "Starting local server on port $LOCAL_PORT…"
+  log "Starting local server on port ${LOCAL_PORT}…"
   hugo server --port "$LOCAL_PORT" --disableLiveReload --quiet &
   SERVER_PID=$!
   sleep 3
@@ -131,7 +131,7 @@ if [ -z "$LH_CMD" ]; then
   append "⚠️ **Skipped** — install with \`npm install -g lighthouse\`"
   ((++SKIP))
 else
-  log "Running Lighthouse against $AUDIT_URL…"
+  log "Running Lighthouse against ${AUDIT_URL}…"
   LH_TMP=$(mktemp -d)
   lighthouse "$AUDIT_URL" \
     --output json \
@@ -190,7 +190,7 @@ if ! has pa11y; then
   append "⚠️ **Skipped** — install with \`npm install -g pa11y\`"
   ((++SKIP))
 else
-  log "Running pa11y against $AUDIT_URL…"
+  log "Running pa11y against ${AUDIT_URL}…"
   PA11Y_OUT=$(pa11y --standard WCAG2AA --reporter cli "$AUDIT_URL" 2>&1 || true)
   ISSUES=$(echo "$PA11Y_OUT" | grep -c "Error\|Warning\|Notice" 2>/dev/null || echo 0)
   ERRORS=$(echo "$PA11Y_OUT" | grep -c "^  Error:" 2>/dev/null || echo 0)
