@@ -160,6 +160,17 @@
       ],
       "versions": [
         {
+          "version": "1.0.0+1796028978",
+          "buildVersion": "1796028978",
+          "date": "2026-11-30",
+          "localizedDescription": "iFly 1.0.0 (build 1796028978) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1796028978/iFly-1.0.0-1796028978.ipa",
+          "size": 108486530,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
           "version": "1.0.0+1796023216",
           "buildVersion": "1796023216",
           "date": "2026-11-30",
