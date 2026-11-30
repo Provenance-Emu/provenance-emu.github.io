@@ -24,10 +24,10 @@ socialProof:
 banner:
   title: "Your classic games, on every screen"
   description: "Play games from 50+ systems on iPhone, iPad, and Apple TV. Organize your collection, customize your controls, and carry your saves across devices with iCloud."
-  image: "images/homepage/current/iphone-play.webp"
-  imageWidth: 640
-  imageHeight: 1391
-  imageDescription: "Old Towers with on-screen controls in Provenance on iPhone"
+  image: "images/homepage/ds.webp"
+  imageWidth: 560
+  imageHeight: 1217
+  imageDescription: "Nintendo DS gameplay with both screens and touch controls in Provenance"
   supportingImage:
     image: "images/homepage/current/iphone-library.webp"
     width: 640
