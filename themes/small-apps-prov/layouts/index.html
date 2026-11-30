@@ -164,7 +164,9 @@
   </div>
 </section>
 
-<script data-cfasync="false" type="module" src="{{ "js/hero-motion.js" | relURL }}"></script>
+{{ with resources.Get "js/hero-motion.js" | fingerprint }}
+<script data-cfasync="false" type="module" src="{{ .RelPermalink }}"></script>
+{{ end }}
 <script type="module" src="{{ "js/gameplay-hover.js" | relURL }}"></script>
 
 {{ if .Site.Data.homegallery }}
