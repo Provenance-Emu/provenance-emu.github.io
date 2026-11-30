@@ -6,12 +6,12 @@ groups:
     layout: phone
     images:
       - id: iphone-play
-        src: images/homepage/current/iphone-demo.webp
-        href: images/homepage/current/iphone-demo.webp
+        src: images/homepage/current/iphone-dabg.webp
+        href: images/homepage/current/iphone-dabg.webp
         width: 640
         height: 1391
-        alt: "Starlight Assault with on-screen controls in Provenance on iPhone"
-        caption: "Starlight Assault with on-screen controls"
+        alt: "Double Action Blaster Guys on iPhone with a green and cream touch controller"
+        caption: "Double Action Blaster Guys with touch controls"
       - id: iphone-library
         src: images/homepage/current/iphone-library.webp
         href: images/homepage/current/iphone-library.webp
