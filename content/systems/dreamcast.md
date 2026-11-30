@@ -4,6 +4,12 @@ date: 2024-03-05
 description: "Dreamcast emulator for iOS — play Sega Dreamcast games on iPhone, iPad, and Apple TV with Provenance."
 system: "Sega Dreamcast"
 shortName: "Dreamcast / DC"
+gameplay:
+  image: "images/system-gameplay/dreamcast.webp"
+  title: "Crazy Taxi"
+  credit: "https://github.com/libretro-thumbnails/Sega_-_Dreamcast/tree/master/Named_Snaps"
+  width: 512
+  height: 382
 supportedFormats: ".cdi, .gdi, .chd, .iso"
 ---
 

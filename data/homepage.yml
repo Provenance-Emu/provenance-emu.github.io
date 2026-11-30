@@ -34,10 +34,10 @@ banner:
     height: 1391
     description: "38-game Provenance library with original artwork and system shortcuts on iPhone"
   skinImage:
-    image: "images/homepage/current/iphone-famicom-skin.webp"
+    image: "images/homepage/current/iphone-demo.webp"
     width: 640
     height: 1391
-    description: "Famicom White Ranger community controller skin by yunginternet in Provenance"
+    description: "Starlight Assault running inside a wood-paneled CRT bezel on iPhone"
   button:
     btnText : "Get on App Store"
     URL : "https://apps.apple.com/us/app/provenance-app/id1596862805"

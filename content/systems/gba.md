@@ -4,6 +4,12 @@ date: 2024-03-05
 description: "Game Boy Advance emulator for iOS — play GBA games on iPhone, iPad, and Apple TV with Provenance. Free, open-source, supports the full GBA library."
 system: "Game Boy Advance"
 shortName: "GBA"
+gameplay:
+  image: "images/system-gameplay/gba.webp"
+  title: "Metroid Fusion"
+  credit: "https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/tree/master/Named_Snaps"
+  width: 240
+  height: 160
 supportedFormats: ".gba"
 ---
 

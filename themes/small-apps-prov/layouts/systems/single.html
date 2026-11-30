@@ -4,7 +4,7 @@
 <section class="section system-hero gradient-banner">
   <div class="container">
     <div class="row align-items-center justify-content-center">
-      <div class="col-lg-8 text-center">
+      <div class="{{ if .Params.gameplay }}col-lg-6 text-center text-lg-left{{ else }}col-lg-8 text-center{{ end }}">
         <p class="text-white mb-2" style="opacity: 0.8; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase;" data-aos="fade-up">
           Supported System
         </p>
@@ -26,6 +26,12 @@
           </a>
         </div>
       </div>
+      {{ with .Params.gameplay }}
+      <figure class="col-lg-6 system-gameplay">
+        <img src="{{ .image | relURL }}" alt="{{ .title }} gameplay" width="{{ .width }}" height="{{ .height }}">
+        <figcaption>{{ .title }} · <a href="{{ .credit }}">Libretro screenshot collection</a></figcaption>
+      </figure>
+      {{ end }}
     </div>
   </div>
 </section>
