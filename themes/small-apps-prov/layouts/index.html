@@ -38,10 +38,10 @@
 			<div class="col-md-6 order-1 order-md-2">
 				<div class="homepage-hero-captures">
 					{{ with .supportingImage }}
-					<img class="homepage-hero-secondary" src="{{ .image | relURL }}" alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" decoding="async">
+					<img class="homepage-hero-secondary" src="{{ .image | relURL }}" alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" decoding="async" fetchpriority="low">
 					{{ end }}
 					{{ with .skinImage }}
-					<img class="homepage-hero-skin" src="{{ .image | relURL }}" alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" decoding="async">
+					<img class="homepage-hero-skin" src="{{ .image | relURL }}" alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" decoding="async" fetchpriority="low">
 					{{ end }}
 					<img class="homepage-hero-main" src="{{ .image | relURL }}" alt="{{ .imageDescription }}" width="{{ .imageWidth }}" height="{{ .imageHeight }}" fetchpriority="high">
 				</div>
