@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11352",
-          "marketingVersion": "3.4.0-alpha.20261128.671e5d6",
-          "date": "2026-11-28",
-          "localizedDescription": "Alpha build 671e5d6 · 2026-11-28\n\nChanges in this build:\n• [Agent] feat(cheats): cheats menu loads local and online cheats by itself (#3868)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "buildVersion": "11358",
+          "marketingVersion": "3.4.0-alpha.20261130.0f629e5",
+          "date": "2026-11-30",
+          "localizedDescription": "Alpha build 0f629e5 · 2026-11-30\n\nChanges in this build:\n• [Agent] fix(cheats): confirm hardcore exit and retry incomplete lookups (#3874)\n• [Agent] fix: avoid writing to a frozen save state on load (#3875)\n• [Agent] build(deps): bump iCube submodule to latest develop (#3873)\n• chore(changelog): absorb 1 pending fragment(s) (#3871)\n• [Agent] fix(sentry): disable app-hang tracking for simulator, debug, and test builds (#3872)\n• docs: push PR fixes before local builds finish\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 787258077,
+          "size": 787289573,
           "minOSVersion": "17.0"
         }
       ],
@@ -159,6 +159,50 @@
         "https://ifly-emu.com/screenshots/iphone/cheats.jpg"
       ],
       "versions": [
+        {
+          "version": "1.0.0+1796011800",
+          "buildVersion": "1796011800",
+          "date": "2026-11-30",
+          "localizedDescription": "iFly 1.0.0 (build 1796011800) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1796011800/iFly-1.0.0-1796011800.ipa",
+          "size": 101484705,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0+1795999722",
+          "buildVersion": "1795999722",
+          "date": "2026-11-30",
+          "localizedDescription": "iFly 1.0.0 (build 1795999722) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1795999722/iFly-1.0.0-1795999722.ipa",
+          "size": 101397672,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0+1795997412",
+          "buildVersion": "1795997412",
+          "date": "2026-11-30",
+          "localizedDescription": "iFly 1.0.0 (build 1795997412) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1795997412/iFly-1.0.0-1795997412.ipa",
+          "size": 101465867,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0+1795994778",
+          "buildVersion": "1795994778",
+          "date": "2026-11-29",
+          "localizedDescription": "iFly 1.0.0 (build 1795994778) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1795994778/iFly-1.0.0-1795994778.ipa",
+          "size": 101453235,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
         {
           "version": "1.0.0+1795853084",
           "buildVersion": "1795853084",
