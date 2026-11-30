@@ -1,16 +1,16 @@
 {
-  "last_updated": "2026-11-30T04:02:23Z",
-  "run_url": "https://github.com/Provenance-Emu/provenance-emu.github.io/actions/runs/46350234524",
+  "last_updated": "2026-11-30T04:26:45Z",
+  "run_url": "https://github.com/Provenance-Emu/provenance-emu.github.io/actions/runs/46352790785",
   "html_check": {
     "passed": true,
     "error_count": 0
   },
   "lighthouse": {
-    "performance": 69,
+    "performance": 70,
     "accessibility": 92,
     "best_practices": 96,
     "seo": 100,
-    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1796011316685-12760.report.html"
+    "report_url": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1796012779728-58989.report.html"
   },
   "observatory": {
     "grade": "B",
