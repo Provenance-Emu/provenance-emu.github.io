@@ -1,7 +1,7 @@
 {{- $currentPage := . -}}
 <nav class="navbar main-nav navbar-expand-lg p-0">
   <div class="container">
-    <a class="navbar-brand" href="{{ .Site.BaseURL }}"><img src="{{ .Site.Params.logo | absURL }}" alt="logo" width="126" height="18" decoding="async"></a>
+    <a class="navbar-brand" href="{{ .Site.BaseURL }}"><img src="{{ .Site.Params.logo | absURL }}" alt="Provenance home" width="126" height="18" decoding="async"></a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav"
       aria-expanded="false" aria-label="Toggle navigation">
       <span class="tf-ion-android-menu"></span>
@@ -30,7 +30,7 @@
         </li>
         {{ else }}
         <li class="nav-item{{ if $isActive }} active{{ end }}">
-          <a class="nav-link" href="{{ .URL }}"{{ if strings.HasPrefix .URL "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Pre | safeHTML }}{{ .Name }}</a>
+          <a class="nav-link" href="{{ .URL }}"{{ if strings.HasPrefix .URL "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Pre | safeHTML }}{{ if .Params.iconOnly }}<span class="sr-only">{{ .Name }}</span>{{ else }}{{ .Name }}{{ end }}</a>
         </li>
         {{ end }}
         {{ end }}

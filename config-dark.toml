@@ -107,9 +107,10 @@ pygmentsStyle = "solarized-dark"
 
     [[menu.main]]
         identifier = "source"
-        name = ""
+        name = "Provenance on GitHub"
         url = "https://github.com/Provenance-Emu/Provenance"
-        pre = "<i class='fab fa-lg fa-github'></i>"
+        pre = "<i class='fab fa-lg fa-github' aria-hidden='true'></i>"
+        params = { iconOnly = true }
         weight = 60
 
     [[menu.footer]]
