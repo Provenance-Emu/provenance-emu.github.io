@@ -1537,7 +1537,7 @@
         {
           "version": "1.0.0",
           "buildVersion": "696",
-          "date": "2026-11-30T06:26:59.087Z",
+          "date": "2026-11-30T10:03:47.472Z",
           "localizedDescription": "Rolling CI alpha from GitHub Releases. Unsigned; replaced on every successful default-branch or develop build.",
           "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-696/Non-Jailbroken.ipa",
           "size": 142204899,
