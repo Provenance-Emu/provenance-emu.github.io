@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11372",
-          "marketingVersion": "3.4.0-alpha.20261130.9cd8b59",
-          "date": "2026-11-30",
-          "localizedDescription": "Alpha build 9cd8b59 · 2026-11-30\n\nChanges in this build:\n• feat: edit packaged skin controls and variants from the pause menu (#3890)\n• Use SkinKit controller clearance for clamshell layouts (#3889)\n• [Agent] fix: address cheat menu review findings (#3876)\n• chore: auto-update license manifest (#3888)\n• chore(changelog): absorb 2 pending fragment(s) (#3887)\n• chore: auto-update license manifest (#3886)\n• chore(changelog): absorb 1 pending fragment(s) (#3885)\n• Adopt PVWidgets 0.1.1 binary release (#3884)\n• [Agent] build(deps): update shared packages (#3878)\n• [Agent] build(deps): bump mGBA to upstream c4fe856f2 (#3883)\n• [Agent] build(deps): bump Mupen64Plus plugins to upstream (#3882)\n• [Agent] build(deps): bump FCEU to upstream 2.8.0 (f83a4f3f) (#3881)\n• [Agent] build(deps): bump Genesis-Plus-GX to upstream 2499cd3 (#3879)\n• [Agent] build(deps): bump Azahar to upstream 2127.1 (#3877)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "buildVersion": "11424",
+          "marketingVersion": "3.4.0-alpha.20261201.8007146",
+          "date": "2026-12-01",
+          "localizedDescription": "Alpha build 8007146 · 2026-12-01\n\nChanges in this build:\n• Keep existing package PR CI when its merge result matches the update\n• Keep existing package PR CI when its merge result matches the update\n• Keep package update CI running across unrelated develop changes\n• Limit shared dependency updates to files rewritten by the updater\n• [Agent] build: version the Xcode 27 PPSSPP engine as pv2 (#3921)\n• Link shared rcheevos C symbols in the PPSSPP app framework (#3920)\n• Run trusted simulator and PPSSPP builds on the configured Studio\n• [Agent] fix(atari800): pin the fully namespaced XCFramework (#3919)\n• Approve the two pinned build plugins for EmuSkins Xcode Cloud archives\n• [Agent] test: fix PVLibrary cheat lookup teardown compilation (#3918)\n• Fix embedded Mednafen server configuration in native archives (#3917)\n• bump dolphin\n• Pin published Xcode 27 binaries for the app and its shared packages (#3903)\n• Use Xcode 27 and publish platform minimums for the PPSSPP engine\n• [Agent] fix(stella): pin the namespaced XCFramework (#3916)\n• [Agent] fix(atari800): pin the namespaced binary module map (#3913)\n• Ship Virtual Jaguar 3.13.1 from the Provenance fork (#3914)\n• bump dolphin\n• [Agent] build(deps): update shared packages (#3912)\n• Honor ECS LAN read and PIN policy during server setup, browsing, and ROM recovery (#3892)\n• Preload verified binary archives into each PVUI simulator cache\n• chore: auto-update license manifest (#3911)\n• Keep healthy PR builds running when develop advances (#3908)\n• test: exercise EmuSkins catalog and skin preview (#3902)\n• [Agent] build(deps): update shared packages (#3905)\n• Open RetroArch skin export from a deep link (#3895)\n• chore: auto-update license manifest (#3906)\n• [Agent] build: track tagged native PPSSPP and package Apple engine releases (#3900)\n• [Agent] build(atari800): refresh upstream snapshot (#3896)\n• ci: pin public-target eligibility guards\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 787315614,
+          "size": 788145941,
           "minOSVersion": "17.0"
         }
       ],
@@ -1613,11 +1613,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "buildVersion": "958",
-          "date": "2026-12-01T10:54:07.518Z",
+          "buildVersion": "972",
+          "date": "2026-12-01T13:40:57.532Z",
           "localizedDescription": "Rolling CI alpha from GitHub Releases. Unsigned; replaced on every successful default-branch or develop build.",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-958/Non-Jailbroken.ipa",
-          "size": 145238607,
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-972/Non-Jailbroken.ipa",
+          "size": 145231963,
           "minOSVersion": "17.0",
           "platform": "iOS",
           "isBeta": true
