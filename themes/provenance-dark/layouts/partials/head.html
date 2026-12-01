@@ -50,9 +50,19 @@
   {{ "     Async-loading it let the page paint unstyled, then reflow when it arrived: Lighthouse" | safeHTML }}
   {{ "     CLS 0.945 / LCP 7.6s / score 51 (issue #116; earlier attempts: #104, #106, #111)." | safeHTML }}
   {{ "     It is ~58 KB compressed from our own origin; blocking on it costs far less than the reflow. -->" | safeHTML }}
+  {{ "<!-- Our own three stylesheets are concatenated + minified into ONE render-blocking request (was 3 requests, ~5 KB larger). -->" | safeHTML }}
+  {{ $bundleParts := slice }}
   {{ range .Site.Params.plugins.css }}
+    {{ if in (slice "css/provenance-custom.css" "css/dark-theme.css" "css/light-theme.css") .URL }}
+      {{ $src := printf "static/%s" .URL }}
+      {{ if not (fileExists $src) }}{{ $src = printf "themes/provenance-dark/static/%s" .URL }}{{ end }}
+      {{ $bundleParts = $bundleParts | append (readFile $src) }}
+    {{ else }}
   <link rel="stylesheet" href="{{ .URL | absURL }}">
+    {{ end }}
   {{ end }}
+  {{ $bundle := resources.FromString "css/site-bundle.css" (delimit $bundleParts "\n") | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}">
   {{ if .IsHome }}
   {{ "<!-- Homepage-only CSS (OWL Carousel) -->" | safeHTML }}
   {{ range .Site.Params.plugins.css_homepage }}
@@ -63,6 +73,7 @@
   {{ "<!-- DARK THEME Critical CSS — above-fold dark defaults and the hero grid keyframe." | safeHTML }}
   {{ "     No html{opacity:0} gate: the page paints once the blocking CSS above is ready. -->" | safeHTML }}
   <style>
+    @font-face{font-family:'Open Sans Fallback';src:local('Arial'),local('Helvetica Neue'),local('Liberation Sans');size-adjust:105.4%;ascent-override:101.9%;descent-override:27.9%;line-gap-override:0%}
     @keyframes prov-grid-drift{from{background-position:0 0}to{background-position:40px 40px}}
     body{background:#0a0a1a;color:rgba(255,255,255,.80);overflow-x:hidden}
     .main-nav{background:rgba(10,10,26,.96)!important;border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
