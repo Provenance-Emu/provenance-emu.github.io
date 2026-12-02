@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11456",
-          "marketingVersion": "3.4.0-alpha.20261202.4ebdfde",
+          "buildVersion": "11458",
+          "marketingVersion": "3.4.0-alpha.20261202.10657b5",
           "date": "2026-12-02",
-          "localizedDescription": "Alpha build 4ebdfde · 2026-12-02\n\nChanges in this build:\n• Avoid full Apple module CI when large PR diffs exceed GitHub limits (#3941)\n• build: adopt released Dolphin core for drawable-aware Auto resolution (#3943)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 10657b5 · 2026-12-02\n\nChanges in this build:\n• Pin SkinKit 0.14.0 in Provenance and both skin testers\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 790736604,
+          "size": 790755482,
           "minOSVersion": "17.0"
         }
       ],
