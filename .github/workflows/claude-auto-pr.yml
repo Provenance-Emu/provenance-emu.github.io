@@ -1,8 +1,18 @@
-name: Claude Auto PR (Fallback)
+name: Claude Auto PR
 
 # Triggered when Claude pushes to a claude/* branch.
-# Waits 90 s for Claude to create its own PR; if none exists, creates one and
-# enables auto-merge so it merges automatically once required checks pass.
+#  1. Waits 90 s for Claude to open its own PR, and opens one if it didn't.
+#  2. Waits for the checks in REQUIRED_CHECKS to pass on the pushed commit, then
+#     squash-merges the PR.
+#
+# main has no required status checks (bot commits such as data/status.json are
+# pushed to it directly), so `gh pr merge --auto` would merge at once without
+# waiting for anything. That is how PR #179 merged five seconds after it opened.
+# The gate therefore lives here.
+#
+# A new push to the branch cancels this run, and the run for that push takes
+# over. When a check fails, Claude is asked to fix it, up to MAX_FIX_REQUESTS
+# times per PR. After that the PR waits for a person.
 
 on:
   push:
@@ -16,12 +26,28 @@ concurrency:
 permissions:
   contents: read
   pull-requests: write
+  checks: read
 
 jobs:
   ensure-pr:
-    name: Ensure PR exists for claude/ branch
+    name: Open and merge PR for claude/ branch
     if: github.event.deleted == false
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # GH_PAT_ISSUES acts as the repo owner, so the PR it opens triggers the PR
+      # workflows and its @claude comments pass claude.yml's author check.
+      GH_TOKEN: ${{ secrets.GH_PAT_ISSUES }}
+      BRANCH: ${{ github.ref_name }}
+      REPO: ${{ github.repository }}
+      PUSH_SHA: ${{ github.event.after }}
+      # Check-run names: github pages / deploy, Site Audit / HTML & Link Check,
+      # Claude Code Review / claude-review.
+      REQUIRED_CHECKS: |
+        deploy
+        HTML & Link Check
+        claude-review
+      MAX_FIX_REQUESTS: '2'
     steps:
       - name: Wait for Claude to create its own PR
         run: |
@@ -29,11 +55,8 @@ jobs:
           sleep 90
 
       - name: Check for existing PR / create fallback
+        id: pr
         env:
-          GH_TOKEN: ${{ secrets.GH_PAT_ISSUES }}
-          BRANCH: ${{ github.ref_name }}
-          REPO: ${{ github.repository }}
-          PUSH_SHA: ${{ github.event.after }}
           PR_BODY: |
             ## Summary
             Automated fix applied by Claude Code agent.
@@ -43,7 +66,9 @@ jobs:
 
             ## Test plan
             - [ ] Hugo builds without errors
-            - [ ] Site renders correctly at https://provenance-emu.com
+            - [ ] HTML & Link Check passes
+
+            Merged automatically once the required checks pass.
 
             🤖 Auto-created by the Claude Auto PR workflow
         run: |
@@ -51,7 +76,7 @@ jobs:
 
           find_pr() {
             gh pr list --repo "$REPO" --head "$BRANCH" --state open \
-              --json url,isDraft,baseRefName,headRepositoryOwner \
+              --json url,number,isDraft,baseRefName,headRepositoryOwner \
               | jq -c --arg owner "${REPO%%/*}" 'map(select((.headRepositoryOwner.login | ascii_downcase) == ($owner | ascii_downcase))) | .[0] // empty'
           }
 
@@ -73,7 +98,88 @@ jobs:
 
           if jq -e '.isDraft or .baseRefName != "main"' <<< "$pr" > /dev/null; then
             echo "Leaving draft or non-main PR for its author."
+            echo "merge=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          gh pr merge "$(jq -r .url <<< "$pr")" --repo "$REPO" \
-            --match-head-commit "$PUSH_SHA" --auto --squash
+          echo "merge=true" >> "$GITHUB_OUTPUT"
+          echo "url=$(jq -r .url <<< "$pr")" >> "$GITHUB_OUTPUT"
+          echo "number=$(jq -r .number <<< "$pr")" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for required checks
+        id: checks
+        if: steps.pr.outputs.merge == 'true'
+        run: |
+          set -euo pipefail
+          deadline=$((SECONDS + 50 * 60))
+          while :; do
+            # Latest check run per name on the pushed commit.
+            gh api --paginate "repos/$REPO/commits/$PUSH_SHA/check-runs?per_page=100" \
+              --jq '.check_runs[] | {name, status, conclusion, id, html_url}' \
+              | jq -s 'group_by(.name) | map(max_by(.id))' > "$RUNNER_TEMP/runs.json"
+
+            pending=() failed=()
+            while IFS= read -r name; do
+              [[ -z "$name" ]] && continue
+              run=$(jq -c --arg n "$name" '.[] | select(.name == $n)' "$RUNNER_TEMP/runs.json")
+              if [[ -z "$run" || "$(jq -r .status <<< "$run")" != "completed" ]]; then
+                pending+=("$name")
+              elif [[ "$(jq -r .conclusion <<< "$run")" != "success" ]]; then
+                failed+=("$name ($(jq -r .conclusion <<< "$run")): $(jq -r .html_url <<< "$run")")
+              fi
+            done <<< "$REQUIRED_CHECKS"
+
+            if (( ${#failed[@]} )); then
+              printf '%s\n' "${failed[@]}" > "$RUNNER_TEMP/failed.txt"
+              echo "result=failed" >> "$GITHUB_OUTPUT"
+              printf '::error::Required check failed: %s\n' "${failed[@]}"
+              exit 0
+            fi
+            if (( ${#pending[@]} == 0 )); then
+              echo "All required checks passed on $PUSH_SHA."
+              echo "result=passed" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if (( SECONDS > deadline )); then
+              echo "::error::Timed out waiting for: ${pending[*]}"
+              exit 1
+            fi
+            echo "Waiting for: ${pending[*]}"
+            sleep 30
+          done
+
+      - name: Merge PR
+        if: steps.checks.outputs.result == 'passed'
+        env:
+          PR_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          set -euo pipefail
+          decision=$(gh pr view "$PR_URL" --json reviewDecision --jq '.reviewDecision // ""')
+          if [[ "$decision" == "CHANGES_REQUESTED" ]]; then
+            echo "::warning::Changes were requested in review. Claude Review Loop has asked Claude to address them; the next push merges."
+            exit 0
+          fi
+          gh pr merge "$PR_URL" --repo "$REPO" --squash --delete-branch --match-head-commit "$PUSH_SHA"
+
+      - name: Ask Claude to fix failed checks
+        if: steps.checks.outputs.result == 'failed'
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          set -euo pipefail
+          marker='<!-- claude-auto-pr:check-failure -->'
+          asked=$(gh api --paginate "repos/$REPO/issues/$PR_NUMBER/comments" \
+            --jq "[.[] | select(.body | contains(\"$marker\"))] | length" | jq -s add)
+          if (( asked >= MAX_FIX_REQUESTS )); then
+            echo "::warning::Already asked Claude $asked times; leaving PR #$PR_NUMBER for a person."
+            exit 1
+          fi
+          {
+            echo "@claude A required check failed on \`${PUSH_SHA:0:7}\`. Please fix it and push to this branch. The PR merges once all required checks pass."
+            echo
+            sed 's/^/- /' "$RUNNER_TEMP/failed.txt"
+            echo
+            echo "Use your CI tools to read the failed job's log. For HTML & Link Check, run \`hugo --minify\` then \`bash scripts/check-site-html.sh\`."
+            echo
+            echo "$marker"
+          } > "$RUNNER_TEMP/comment.md"
+          gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file "$RUNNER_TEMP/comment.md"

@@ -67,24 +67,44 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
-          submodules: ${{ contains(github.event.issue.labels.*.name, 'html-check') && !github.event.issue.pull_request && 'recursive' || 'false' }}
+          submodules: recursive
 
-      - name: Setup Hugo for HTML audit fixes
-        if: contains(github.event.issue.labels.*.name, 'html-check') && !github.event.issue.pull_request
+      # Hugo and htmlproofer let Claude build and check the site before it pushes.
+      # Each takes seconds, so they are installed on every run, including @claude
+      # comments on PRs that claude-auto-pr.yml posts when a check fails.
+      - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: '0.169.0'
+          hugo-version: '0.169.0'  # 0.170 dropped the extended build the theme's Sass needs
           extended: true
 
-      - name: Setup Ruby for HTML audit fixes
-        if: contains(github.event.issue.labels.*.name, 'html-check') && !github.event.issue.pull_request
+      - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
 
-      - name: Install htmlproofer for HTML audit fixes
-        if: contains(github.event.issue.labels.*.name, 'html-check') && !github.event.issue.pull_request
+      - name: Install htmlproofer
         run: gem install html-proofer
+
+      # Audit issues link the Site Audit run that opened them. Fetch its artifacts
+      # (Lighthouse JSON and summary, htmlproofer output) so Claude reads the data
+      # from disk instead of the report page, which needs a browser (#180).
+      - name: Download audit results for the issue
+        if: contains(github.event.issue.labels.*.name, 'audit') && !github.event.issue.pull_request
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          run_id=$(grep -oE "github\.com/$REPO/actions/runs/[0-9]+" <<< "$ISSUE_BODY" | tail -1 | grep -oE '[0-9]+$' || true)
+          if [ -z "$run_id" ]; then
+            echo "::warning::No Site Audit run linked in the issue body"
+            exit 0
+          fi
+          echo ".audit/" >> .git/info/exclude
+          gh run download "$run_id" --repo "$REPO" --dir .audit
+          find .audit -type f \( -name '*.md' -o -name '*.txt' \) | sort
 
       - name: Run Claude Code
         id: claude
@@ -102,7 +122,10 @@ jobs:
           # Optional: Add claude_args to customize behavior and configuration
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://code.claude.com/docs/en/cli-reference for available options
-          # WebFetch lets Claude read linked Lighthouse reports and issue attachments (#116).
+          # WebFetch lets Claude read issue attachments and pages linked from issues (#116).
+          # The Bash entries are fixed build and test commands for the site: build it,
+          # check its HTML and links, and run Lighthouse against a local build.
           # Deliberately not Bash(curl:*): arbitrary curl could exfiltrate secrets via prompt injection.
-          claude_args: '--allowedTools WebFetch'
+          claude_args: >-
+            --allowedTools "WebFetch,Bash(hugo:*),Bash(bash scripts/check-site-html.sh:*),Bash(bash scripts/lighthouse-local.sh:*),Bash(python3 scripts/lighthouse-summary.py:*)"
 

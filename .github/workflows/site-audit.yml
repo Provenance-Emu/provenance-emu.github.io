@@ -125,6 +125,15 @@ jobs:
           path: htmlproofer-output.txt
           retention-days: 14
 
+      # The steps above record failures without stopping, so the report and
+      # artifact are always written. Fail the job last so the check is red;
+      # claude-auto-pr.yml only merges a PR when this check passes.
+      - name: Fail when htmlproofer found errors
+        if: always() && steps.htmlproofer.outputs.exit_code != '0'
+        run: |
+          echo "::error::htmlproofer found errors. See the htmlproofer-output artifact."
+          exit 1
+
   # ──────────────────────────────────────────────────────────
   # Lighthouse Audit — main / schedule / dispatch only
   # ──────────────────────────────────────────────────────────
@@ -279,6 +288,31 @@ jobs:
           echo "| SEO            | ${S:-–} | $(score_icon $S 90) |" >> $GITHUB_STEP_SUMMARY
           URL="${{ steps.scores.outputs.report_url }}"
           [ -n "$URL" ] && echo "" >> $GITHUB_STEP_SUMMARY && echo "[View full Lighthouse report]($URL)" >> $GITHUB_STEP_SUMMARY
+
+      # The temporary-storage report renders client-side, so agents fetching it
+      # see an empty page (#180). Turn the raw LHRs into Markdown that the audit
+      # issues embed, and keep the JSON as an artifact that claude.yml downloads.
+      - name: Summarise Lighthouse results
+        if: always()
+        env:
+          RESULTS_PATH: ${{ steps.lhci.outputs.resultsPath }}
+        run: |
+          dir="${RESULTS_PATH:-.lighthouseci}"
+          if python3 scripts/lighthouse-summary.py "$dir" lighthouse-results > /dev/null; then
+            cp -R "$dir"/. lighthouse-results/
+            { echo ""; cat lighthouse-results/lighthouse-summary.md; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::No Lighthouse results to summarise in $dir"
+          fi
+
+      - name: Upload Lighthouse results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-results
+          path: lighthouse-results/
+          retention-days: 14
+          if-no-files-found: ignore
 
   # ──────────────────────────────────────────────────────────
   # Security Scan — main / schedule / dispatch only
@@ -460,9 +494,18 @@ jobs:
           git diff --staged --quiet || git commit -m "chore: update site audit status"
           git push
 
+      - name: Download Lighthouse summary
+        if: needs.lighthouse.result != 'skipped'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: lighthouse-results
+          path: ${{ runner.temp }}/lighthouse-results
+
       - name: Open or close issues per audit check
         uses: actions/github-script@v7
         env:
+          LH_SUMMARY_DIR: ${{ runner.temp }}/lighthouse-results
           PERF:        ${{ needs.lighthouse.outputs.performance }}
           A11Y:        ${{ needs.lighthouse.outputs.accessibility }}
           BP:          ${{ needs.lighthouse.outputs.best_practices }}
@@ -496,76 +539,69 @@ jobs:
             const reportUrl = process.env.REPORT_URL || '';
             const num = (k) => parseInt(process.env[k]) || 0;
             const str = (k) => process.env[k] || 'N/A';
-            const lhLine = reportUrl ? `**[View Lighthouse Report](${reportUrl})**` : null;
+            const lhLine = reportUrl ? `[Interactive Lighthouse report](${reportUrl}) (renders in a browser only)` : null;
+
+            // Per-category Markdown written by scripts/lighthouse-summary.py in the lighthouse job.
+            const fs = require('fs');
+            const path = require('path');
+            const summaryDir = process.env.LH_SUMMARY_DIR;
+            const lhSummary = (category) => {
+              try {
+                return fs.readFileSync(path.join(summaryDir, `summary-${category}.md`), 'utf8').trim();
+              } catch (_) {
+                return `_No Lighthouse summary was produced. The raw results may be in the \`lighthouse-results\` artifact of the [audit run](${runUrl})._`;
+              }
+            };
+
+            // Instructions for claude.yml. Claude runs on its own assigned branch with a
+            // fixed tool allowlist, and claude.yml downloads this run's artifacts to .audit/.
+            const claudeTask = (what, verify) => [
+              `@claude Please fix ${what}.`,
+              '',
+              `Before you start, claude.yml downloads the artifacts of [this audit run](${runUrl}) to \`.audit/\`: \`.audit/lighthouse-results/\` (\`lighthouse-summary.md\` plus the raw \`lhr-*.json\`) and \`.audit/htmlproofer-output/\`.`,
+              '',
+              '1. Find the cause in the data above and in `.audit/`. Follow the hard rules in `CLAUDE.md`.',
+              '2. Fix it in the source files.',
+              `3. Verify: ${verify}`,
+              '4. Commit and push to the branch you were assigned. Don\'t open the PR yourself. The Claude Auto PR workflow opens it, then merges it once the site build, HTML & Link Check and code review pass.',
+              '',
+              'If nothing in the data is actionable (for example, the score is within run-to-run noise of the threshold), make no changes and explain why. The audit closes this issue once the check passes again.',
+            ].join('\n');
+            const lhVerify = '`hugo --minify` and `bash scripts/check-site-html.sh` must pass. Run `bash scripts/lighthouse-local.sh` before and after the change and include both summaries in your reply. Local scores run lower than production, so compare the two runs with each other.';
+
+            // `name` must match the titles of issues already open, or duplicates appear.
+            const lighthouseCheck = (key, category, label, name, threshold, hint) => ({
+              labels: ['audit', category],
+              title: `[Fix] Lighthouse ${name} score below threshold`,
+              failing: num(key) > 0 && num(key) < threshold,
+              body: [
+                `## Lighthouse ${label} Score Below Threshold`,
+                `Current score: **${num(key)}/100** (threshold: ${threshold}, median of 3 runs on the homepage)`,
+                lhSummary(category),
+                hint,
+                lhLine,
+                `_Auto-opened by [Site Audit](${runUrl})_`,
+                claudeTask(`the Lighthouse ${label.toLowerCase()} issues above`, lhVerify),
+              ].filter(l => l !== null).join('\n\n'),
+            });
 
             const checks = [
-              {
-                labels: ['audit', 'performance'],
-                title:  '[Fix] Lighthouse performance score below threshold',
-                failing: num('PERF') > 0 && num('PERF') < 70,
-                body: [
-                  '## Lighthouse Performance Score Below Threshold',
-                  `Current score: **${num('PERF')}/100** (threshold: 70)`,
-                  lhLine,
-                  '**Common fixes:**\n- Defer or remove render-blocking JavaScript\n- Optimize and lazy-load images (use WebP, set explicit dimensions)\n- Reduce unused CSS/JS\n- Improve server response time (TTFB)\n- Use efficient cache policies',
-                  `_Auto-opened by [Site Audit](${runUrl})_`,
-                  `@claude Please fix the Lighthouse performance regression shown above.\n\n**Steps:**\n1. Review the Lighthouse report linked above — identify the top opportunities (render-blocking resources, LCP, CLS, image optimisation, unused CSS/JS)\n2. Create a working branch: \`git checkout -b claude/fix-performance\`\n3. Apply the necessary code fixes\n4. Push the branch: \`git push -u origin HEAD\`\n5. Create a PR: \`gh pr create --title "fix: improve Lighthouse performance score" --base main\`\n6. Enable auto-merge: \`gh pr merge --auto --squash\``,
-                ].filter(l => l !== null).join('\n\n'),
-              },
-              {
-                labels: ['audit', 'accessibility'],
-                title:  '[Fix] Lighthouse accessibility score below threshold',
-                failing: num('A11Y') > 0 && num('A11Y') < 80,
-                body: [
-                  '## Lighthouse Accessibility Score Below Threshold',
-                  `Current score: **${num('A11Y')}/100** (threshold: 80)`,
-                  lhLine,
-                  'Check the report for issues such as missing alt text, low colour contrast, or missing ARIA labels.',
-                  `_Auto-opened by [Site Audit](${runUrl})_`,
-                  `@claude Please fix the Lighthouse accessibility issues shown above.\n\n**Steps:**\n1. Review the Lighthouse report linked above — identify flagged issues (missing alt text, contrast, ARIA labels, etc.)\n2. Create a working branch: \`git checkout -b claude/fix-accessibility\`\n3. Apply the necessary code fixes\n4. Push the branch: \`git push -u origin HEAD\`\n5. Create a PR: \`gh pr create --title "fix: improve Lighthouse accessibility score" --base main\`\n6. Enable auto-merge: \`gh pr merge --auto --squash\``,
-                ].filter(l => l !== null).join('\n\n'),
-              },
-              {
-                labels: ['audit', 'best-practices'],
-                title:  '[Fix] Lighthouse best-practices score below threshold',
-                failing: num('BP') > 0 && num('BP') < 80,
-                body: [
-                  '## Lighthouse Best Practices Score Below Threshold',
-                  `Current score: **${num('BP')}/100** (threshold: 80)`,
-                  lhLine,
-                  'Check the report for deprecated APIs, mixed-content requests, or missing HTTPS.',
-                  `_Auto-opened by [Site Audit](${runUrl})_`,
-                  `@claude Please fix the Lighthouse best-practices issues shown above.\n\n**Steps:**\n1. Review the Lighthouse report linked above — identify deprecated APIs, mixed-content requests, or other flagged issues\n2. Create a working branch: \`git checkout -b claude/fix-best-practices\`\n3. Apply the necessary code fixes\n4. Push the branch: \`git push -u origin HEAD\`\n5. Create a PR: \`gh pr create --title "fix: improve Lighthouse best-practices score" --base main\`\n6. Enable auto-merge: \`gh pr merge --auto --squash\``,
-                ].filter(l => l !== null).join('\n\n'),
-              },
-              {
-                labels: ['audit', 'seo'],
-                title:  '[Fix] Lighthouse SEO score below threshold',
-                failing: num('SEO') > 0 && num('SEO') < 90,
-                body: [
-                  '## Lighthouse SEO Score Below Threshold',
-                  `Current score: **${num('SEO')}/100** (threshold: 90)`,
-                  lhLine,
-                  'Check the report for missing meta descriptions, invalid structured data, or crawlability issues.',
-                  `_Auto-opened by [Site Audit](${runUrl})_`,
-                  `@claude Please fix the Lighthouse SEO issues shown above.\n\n**Steps:**\n1. Review the Lighthouse report linked above — identify missing meta descriptions, structured data issues, crawlability problems\n2. Create a working branch: \`git checkout -b claude/fix-seo\`\n3. Apply the necessary code fixes\n4. Push the branch: \`git push -u origin HEAD\`\n5. Create a PR: \`gh pr create --title "fix: improve Lighthouse SEO score" --base main\`\n6. Enable auto-merge: \`gh pr merge --auto --squash\``,
-                ].filter(l => l !== null).join('\n\n'),
-              },
+              lighthouseCheck('PERF', 'performance', 'Performance', 'performance', 70,
+                'Respect the render-blocking CSS and inline AOS rules in `CLAUDE.md`. Async CSS caused the CLS regression in #116.'),
+              lighthouseCheck('A11Y', 'accessibility', 'Accessibility', 'accessibility', 80, null),
+              lighthouseCheck('BP', 'best-practices', 'Best Practices', 'best-practices', 80, null),
+              lighthouseCheck('SEO', 'seo', 'SEO', 'SEO', 90, null),
               {
                 labels: ['audit', 'html-check'],
                 title:  '[Fix] HTML / link check failures',
                 failing: process.env.HTML_PASSED === 'false' && num('HTML_ERRORS') > 0,
                 body: [
                   '## HTML & Link Check Failures',
-                  `Found **${num('HTML_ERRORS')} error(s)**.`,
-                  `Download the \`htmlproofer-output\` artifact from the [audit run](${runUrl}) for the full list of broken links and HTML errors.`,
+                  `Found **${num('HTML_ERRORS')} error(s)**. The full list is in the \`htmlproofer-output\` artifact of the [audit run](${runUrl}).`,
                   `_Auto-opened by [Site Audit](${runUrl})_`,
-                  [
-                    '@claude Please fix the HTML check failures and open a PR.',
-                    `1. Download the error list: \`gh run download ${context.runId} --name htmlproofer-output --repo ${context.repo.owner}/${context.repo.repo} --dir /tmp/htmlproofer\`.`,
-                    '2. Fix confirmed site errors in the relevant source files. If the failures come from link-checker behavior, fix the shared policy in `scripts/check-site-html.sh` and preserve permanent broken-link reporting.',
-                    '3. Verify with `hugo --minify` and `bash scripts/check-site-html.sh`. Commit and push the fix using your assigned branch and git tools, then open a PR against `main` referencing this issue.',
-                  ].join('\n'),
+                  claudeTask(
+                    'the HTML check failures listed in `.audit/htmlproofer-output/htmlproofer-output.txt`. Fix genuine site errors in their source files. If a failure comes from link-checker behaviour, fix the shared policy in `scripts/check-site-html.sh` and keep reporting permanent broken links',
+                    '`hugo --minify`, then `bash scripts/check-site-html.sh` must pass.'),
                 ].join('\n\n'),
               },
               {
@@ -607,7 +643,15 @@ jobs:
               const existing = openIssues.find(iss => iss.title === check.title);
               if (check.failing) {
                 if (existing) {
-                  console.log(`Already open: ${check.title}`);
+                  // Refresh the data in place. Editing doesn't trigger claude.yml (it listens
+                  // for opened/assigned), so this never re-pings Claude on every audit run.
+                  console.log(`Already open, refreshing body: ${check.title}`);
+                  await github.rest.issues.update({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: existing.number,
+                    body: check.body,
+                  });
                 } else {
                   console.log(`Opening: ${check.title}`);
                   await github.rest.issues.create({
