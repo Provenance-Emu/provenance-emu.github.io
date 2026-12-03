@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11461",
-          "marketingVersion": "3.4.0-alpha.20261203.749e61c",
+          "buildVersion": "11473",
+          "marketingVersion": "3.4.0-alpha.20261203.de88cbc",
           "date": "2026-12-03",
-          "localizedDescription": "Alpha build 749e61c · 2026-12-03\n\nChanges in this build:\n• Wire a format 2 arcade panel's Coin on arcade systems (#3948)\n• bump dolphin\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build de88cbc · 2026-12-03\n\nChanges in this build:\n• ci: isolate Coreless build products from obsolete source modules\n• build: retain the existing shader toolchain dependency versions\n• build: pin the published Metal runtime across Provenance consumers\n• build: compile the shader validation process driver only on macOS\n• Pin the verified shared handoff and cloud binaries in Provenance\n• fix: synchronize shader registry access across concurrent previews\n• build(deps): GamepadKit 0.4.0, PVLibrarySnapshot 1.1.0\n• fix: propagate shader encode failures to callers and validators\n• Use PVLibrarySnapshot handoff wire types in Provenance\n• refactor: use the shared Metal renderer in Provenance and shader tools\n• refactor: use the shared GamepadKit keyboard layouts\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 790817764,
+          "size": 790837339,
           "minOSVersion": "17.0"
         }
       ],
