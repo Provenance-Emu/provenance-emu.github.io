@@ -108,10 +108,20 @@ jobs:
       - name: Wait for required checks
         id: checks
         if: steps.pr.outputs.merge == 'true'
+        env:
+          PR_URL: ${{ steps.pr.outputs.url }}
         run: |
           set -euo pipefail
           deadline=$((SECONDS + 50 * 60))
           while :; do
+            # A newer push supersedes this run (its checks get cancelled), and the run
+            # for that push takes over. Stop before reporting its cancelled checks.
+            head=$(gh pr view "$PR_URL" --json headRefOid --jq .headRefOid)
+            if [[ "$head" != "$PUSH_SHA" ]]; then
+              echo "Branch moved to $head; the run for that push handles the merge."
+              exit 0
+            fi
+
             # Latest check run per name on the pushed commit.
             gh api --paginate "repos/$REPO/commits/$PUSH_SHA/check-runs?per_page=100" \
               --jq '.check_runs[] | {name, status, conclusion, id, html_url}' \
@@ -121,7 +131,9 @@ jobs:
             while IFS= read -r name; do
               [[ -z "$name" ]] && continue
               run=$(jq -c --arg n "$name" '.[] | select(.name == $n)' "$RUNNER_TEMP/runs.json")
-              if [[ -z "$run" || "$(jq -r .status <<< "$run")" != "completed" ]]; then
+              # cancelled usually means a newer push superseded this commit's run.
+              if [[ -z "$run" || "$(jq -r .status <<< "$run")" != "completed" \
+                    || "$(jq -r .conclusion <<< "$run")" == "cancelled" ]]; then
                 pending+=("$name")
               elif [[ "$(jq -r .conclusion <<< "$run")" != "success" ]]; then
                 failed+=("$name ($(jq -r .conclusion <<< "$run")): $(jq -r .html_url <<< "$run")")
@@ -166,6 +178,11 @@ jobs:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: |
           set -euo pipefail
+          head=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json headRefOid --jq .headRefOid)
+          if [[ "$head" != "$PUSH_SHA" ]]; then
+            echo "Branch moved to $head; not reporting failures for a superseded commit."
+            exit 0
+          fi
           marker='<!-- claude-auto-pr:check-failure -->'
           asked=$(gh api --paginate "repos/$REPO/issues/$PR_NUMBER/comments" \
             --jq "[.[] | select(.body | contains(\"$marker\"))] | length" | jq -s add)

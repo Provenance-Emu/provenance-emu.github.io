@@ -298,11 +298,13 @@ jobs:
           RESULTS_PATH: ${{ steps.lhci.outputs.resultsPath }}
         run: |
           dir="${RESULTS_PATH:-.lighthouseci}"
+          mkdir -p lighthouse-results
+          # Keep the raw results even if summarising fails.
+          cp -R "$dir"/. lighthouse-results/ 2>/dev/null || true
           if python3 scripts/lighthouse-summary.py "$dir" lighthouse-results > /dev/null; then
-            cp -R "$dir"/. lighthouse-results/
             { echo ""; cat lighthouse-results/lighthouse-summary.md; } >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "::warning::No Lighthouse results to summarise in $dir"
+            echo "::warning::Could not summarise the Lighthouse results in $dir"
           fi
 
       - name: Upload Lighthouse results
@@ -567,7 +569,7 @@ jobs:
               '',
               'If nothing in the data is actionable (for example, the score is within run-to-run noise of the threshold), make no changes and explain why. The audit closes this issue once the check passes again.',
             ].join('\n');
-            const lhVerify = '`hugo --minify` and `bash scripts/check-site-html.sh` must pass. Run `bash scripts/lighthouse-local.sh` before and after the change and include both summaries in your reply. Local scores run lower than production, so compare the two runs with each other.';
+            const lhVerify = '`hugo --minify` and `bash scripts/check-site-html.sh` must pass. Run `bash scripts/lighthouse-local.sh` before and after the change and include both summaries in your reply. It takes several minutes, so give that Bash call a 10-minute timeout. Local scores run lower than production, so compare the two runs with each other.';
 
             // `name` must match the titles of issues already open, or duplicates appear.
             const lighthouseCheck = (key, category, label, name, threshold, hint) => ({

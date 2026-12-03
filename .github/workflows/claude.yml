@@ -125,7 +125,10 @@ jobs:
           # WebFetch lets Claude read issue attachments and pages linked from issues (#116).
           # The Bash entries are fixed build and test commands for the site: build it,
           # check its HTML and links, and run Lighthouse against a local build.
-          # Deliberately not Bash(curl:*): arbitrary curl could exfiltrate secrets via prompt injection.
+          # Not Bash(curl:*): arbitrary curl could exfiltrate secrets via prompt injection.
+          # This is a speed bump, not a sandbox: Claude can edit an allowlisted script and
+          # run it. That is accepted because only owners and collaborators can trigger this
+          # job and the audit data comes from this site.
           claude_args: >-
             --allowedTools "WebFetch,Bash(hugo:*),Bash(bash scripts/check-site-html.sh:*),Bash(bash scripts/lighthouse-local.sh:*),Bash(python3 scripts/lighthouse-summary.py:*)"
 
