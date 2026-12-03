@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11509",
-          "marketingVersion": "3.4.0-alpha.20261203.73e0dad",
+          "buildVersion": "11510",
+          "marketingVersion": "3.4.0-alpha.20261203.09aa1e8",
           "date": "2026-12-03",
-          "localizedDescription": "Alpha build 73e0dad · 2026-12-03\n\nChanges in this build:\n• test: exercise debug log routes with the public logging binary\n• ci: isolate Coreless build products by package graph\n• build: register the device framework archive check\n• build: adopt the core wrappers verified with PVLogging 1.0.1\n• build: refresh the standalone core package graphs for PVLogging 1.0.1\n• build: resolve PVLogging 1.0.1 in the consumer lockfiles\n• build: require PVLogging with App Store version metadata\n• test: reject missing version fields in archived frameworks\n• build: validate embedded framework versions before export\n• test: retain the in-memory upload fixture through async delivery\n• build: allow patch-compatible PVLogging releases in library consumers\n• build: align the browser test project with the shared app packages\n• build: use the corrected PVLookup 1.2.1 binary release\n• build: refresh the app and test project package graphs\n• build: verify frozen workspace and library package resolution\n• build: resolve core Xcode packages against the shared binaries\n• build: adopt the verified CrabEMU package graph\n• build: refresh the RetroArch bridge package resolution\n• build: refresh seventeen Apple package graphs for prebuilt hashing\n• build: resolve lower-tier packages against binary PVHashing\n• build: update 4DO and Bliss to their public logging integrations\n• refactor: retire in-tree PVHashing after public release\n• build: adopt published PVHashing 1.0.0 binaries in app locks\n• build: refresh frozen theme and support package resolutions\n• build: include swift-log in remaining PVLogging consumer locks\n• build: resolve swift-log for the PVPatreon package\n• refactor: retire in-tree PVLogging after public release\n• build: pin verified public PVLogging 1.0.0 in consumer lockfiles\n• build: pin the verified handoff transport release\n• build: bind Xcode logging products to their public package\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 09aa1e8 · 2026-12-03\n\nChanges in this build:\n• fix(ci): isolate PVLibrary test caches by dependency graph (#3953)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 790117873,
+          "size": 790205420,
           "minOSVersion": "17.0"
         }
       ],
@@ -1702,7 +1702,7 @@
         {
           "version": "1.0.0",
           "buildVersion": "1087",
-          "date": "2026-12-03T13:23:24.627Z",
+          "date": "2026-12-03T15:46:20.905Z",
           "localizedDescription": "Rolling CI alpha from GitHub Releases. Unsigned; replaced on every successful default-branch or develop build.",
           "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1087.ipa",
           "size": 146139734,
