@@ -16,3 +16,7 @@ resources/_gen/
 
 # Python venv for scripts/build-fa-subset.py
 .venv/
+
+# Lighthouse results (scripts/lighthouse-local.sh) and audit artifacts (claude.yml)
+.lighthouseci/
+.audit/

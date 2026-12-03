@@ -47,6 +47,15 @@ jobs:
                 continue;
               }
 
+              // Skip claude/* PRs. An update made with GITHUB_TOKEN triggers no checks, so
+              // claude-auto-pr.yml would wait forever on the new head. They merge within
+              // minutes anyway.
+              if (pr.head.ref.startsWith('claude/')) {
+                console.log(`Skipping PR #${pr.number} (claude/ branch): ${pr.title}`);
+                skipped++;
+                continue;
+              }
+
               try {
                 await github.rest.pulls.updateBranch({
                   owner,
@@ -65,4 +74,4 @@ jobs:
               }
             }
 
-            console.log(`\nDone: ${updated} updated, ${skipped} fork(s) skipped.`);
+            console.log(`\nDone: ${updated} updated, ${skipped} skipped.`);

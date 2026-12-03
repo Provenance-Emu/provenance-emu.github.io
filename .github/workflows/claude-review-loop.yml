@@ -5,7 +5,9 @@ name: Claude Review Loop
 #   - CHANGES_REQUESTED → post an @claude comment (via PAT) asking it to fix the issues.
 #     The comment uses GH_PAT_ISSUES so it appears as the repo owner (OWNER association),
 #     which is required for claude.yml to pick it up.
-#   - APPROVED → enable auto-merge so the PR merges once all required checks pass.
+#   Merging is left to claude-auto-pr.yml, which merges only after the required
+#   checks pass. (main has no required checks, so `gh pr merge --auto` here
+#   would merge at once.)
 
 on:
   pull_request_review:
@@ -64,33 +66,3 @@ jobs:
             --body-file /tmp/claude-review-comment.md
 
           echo "✅ Posted @claude comment on PR #$PR_NUMBER"
-
-      # ── APPROVED ───────────────────────────────────────────────────────────
-      - name: Enable auto-merge on approval
-        if: github.event.review.state == 'approved'
-        env:
-          GH_TOKEN: ${{ secrets.GH_PAT_ISSUES }}
-          REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          echo "✅ PR #$PR_NUMBER approved by @${{ github.event.review.user.login }}"
-
-          # Ensure the repo allows auto-merge
-          gh api repos/$REPO -X PATCH -f allow_auto_merge=true 2>/dev/null || true
-
-          # Enable auto-merge — merges when all required status checks pass.
-          # Falls back to direct squash-merge if auto-merge is unavailable.
-          if gh pr merge "$PR_NUMBER" \
-               --repo "$REPO" \
-               --auto \
-               --squash \
-               --delete-branch 2>/dev/null; then
-            echo "✅ Auto-merge enabled for PR #$PR_NUMBER"
-          else
-            echo "⚠️ Auto-merge unavailable — attempting direct merge"
-            gh pr merge "$PR_NUMBER" \
-              --repo "$REPO" \
-              --squash \
-              --delete-branch 2>/dev/null || \
-              echo "❌ Direct merge also failed — manual review required"
-          fi
