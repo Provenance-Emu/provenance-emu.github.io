@@ -57,6 +57,8 @@
       {{ $src := printf "static/%s" .URL }}
       {{ if not (fileExists $src) }}{{ $src = printf "themes/provenance-dark/static/%s" .URL }}{{ end }}
       {{ $bundleParts = $bundleParts | append (readFile $src) }}
+    {{ else if and (eq .URL "plugins/themefisher-font/style.css") (ne $.Section "faq") }}
+      {{ "<!-- themefisher-font is only used by the FAQ accordion icon; skipping it elsewhere removes a 44 KB render-blocking request -->" | safeHTML }}
     {{ else }}
   <link rel="stylesheet" href="{{ .URL | absURL }}">
     {{ end }}
