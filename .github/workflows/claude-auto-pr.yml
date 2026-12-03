@@ -113,6 +113,9 @@ jobs:
         run: |
           set -euo pipefail
           deadline=$((SECONDS + 50 * 60))
+          # Every required check starts within minutes of the PR opening. One that
+          # never appears means REQUIRED_CHECKS no longer matches a job name.
+          missing_deadline=$((SECONDS + 15 * 60))
           while :; do
             # A newer push supersedes this run (its checks get cancelled), and the run
             # for that push takes over. Stop before reporting its cancelled checks.
@@ -127,12 +130,15 @@ jobs:
               --jq '.check_runs[] | {name, status, conclusion, id, html_url}' \
               | jq -s 'group_by(.name) | map(max_by(.id))' > "$RUNNER_TEMP/runs.json"
 
-            pending=() failed=()
+            pending=() failed=() missing=()
             while IFS= read -r name; do
               [[ -z "$name" ]] && continue
               run=$(jq -c --arg n "$name" '.[] | select(.name == $n)' "$RUNNER_TEMP/runs.json")
+              if [[ -z "$run" ]]; then
+                missing+=("$name")
+                pending+=("$name")
               # cancelled usually means a newer push superseded this commit's run.
-              if [[ -z "$run" || "$(jq -r .status <<< "$run")" != "completed" \
+              elif [[ "$(jq -r .status <<< "$run")" != "completed" \
                     || "$(jq -r .conclusion <<< "$run")" == "cancelled" ]]; then
                 pending+=("$name")
               elif [[ "$(jq -r .conclusion <<< "$run")" != "success" ]]; then
@@ -150,6 +156,10 @@ jobs:
               echo "All required checks passed on $PUSH_SHA."
               echo "result=passed" >> "$GITHUB_OUTPUT"
               exit 0
+            fi
+            if (( ${#missing[@]} && SECONDS > missing_deadline )); then
+              printf '::error::No check run named "%s" on this commit. Update REQUIRED_CHECKS if the job was renamed.\n' "${missing[@]}"
+              exit 1
             fi
             if (( SECONDS > deadline )); then
               echo "::error::Timed out waiting for: ${pending[*]}"

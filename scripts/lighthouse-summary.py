@@ -71,7 +71,7 @@ def load_runs(results_dir):
     for url, lhrs in runs.items():
         if url not in representative:
             # No manifest flag: take the run with the median performance score.
-            ordered = sorted(lhrs, key=lambda l: perf_score(l))
+            ordered = sorted(lhrs, key=perf_score)
             representative[url] = ordered[len(ordered) // 2]
     return runs, representative
 
@@ -249,7 +249,8 @@ def main():
     with open(os.path.join(out_dir, "lighthouse-summary.md"), "w") as fh:
         fh.write("## Lighthouse results (median of runs)\n\n" + table + "\n")
         fh.write("\n".join(sections[c] for c in CATEGORIES))
-    print(open(os.path.join(out_dir, "lighthouse-summary.md")).read())
+    with open(os.path.join(out_dir, "lighthouse-summary.md")) as fh:
+        print(fh.read())
 
 
 if __name__ == "__main__":
