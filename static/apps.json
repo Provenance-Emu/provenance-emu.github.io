@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11510",
-          "marketingVersion": "3.4.0-alpha.20261203.09aa1e8",
+          "buildVersion": "11511",
+          "marketingVersion": "3.4.0-alpha.20261203.377b93a",
           "date": "2026-12-03",
-          "localizedDescription": "Alpha build 09aa1e8 · 2026-12-03\n\nChanges in this build:\n• fix(ci): isolate PVLibrary test caches by dependency graph (#3953)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 377b93a · 2026-12-03\n\nChanges in this build:\n• Pin Dolphin frameworks and symbols with Triforce touchscreen support (#3954)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 790205420,
+          "size": 790082859,
           "minOSVersion": "17.0"
         }
       ],
