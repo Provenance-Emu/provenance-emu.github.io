@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11459",
-          "marketingVersion": "3.4.0-alpha.20261203.02ae3f7",
+          "buildVersion": "11461",
+          "marketingVersion": "3.4.0-alpha.20261203.749e61c",
           "date": "2026-12-03",
-          "localizedDescription": "Alpha build 02ae3f7 · 2026-12-03\n\nChanges in this build:\n• Pin SkinKit 0.15.0 for Provenance and the skin testers (#3947)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 749e61c · 2026-12-03\n\nChanges in this build:\n• Wire a format 2 arcade panel's Coin on arcade systems (#3948)\n• bump dolphin\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 790775596,
+          "size": 790817764,
           "minOSVersion": "17.0"
         }
       ],
