@@ -1,9 +1,16 @@
 name: Claude Auto PR
 
-# Triggered when Claude pushes to a claude/* branch.
-#  1. Waits 90 s for Claude to open its own PR, and opens one if it didn't.
-#  2. Waits for the checks in REQUIRED_CHECKS to pass on the pushed commit, then
-#     squash-merges the PR.
+# Triggered when Claude pushes to a claude/* branch, and when a review approves
+# a claude/* PR (so a PR held for requested changes merges once approved).
+#  1. On a push, waits 90 s for Claude to open its own PR, and opens one if it
+#     didn't.
+#  2. Waits for the checks in REQUIRED_CHECKS to pass on the head commit.
+#  3. If main has moved on, merges main into the branch. That push starts a new
+#     run, so the merged result is checked before it lands. Otherwise squash-merges.
+#
+# A changes-requested review blocks the merge only while it is a reviewer's
+# latest review and was left on the current head commit. Once Claude pushes a
+# fix, the checks (including claude-review) decide again.
 #
 # main has no required status checks (bot commits such as data/status.json are
 # pushed to it directly), so `gh pr merge --auto` would merge at once without
@@ -18,9 +25,11 @@ on:
   push:
     branches:
       - 'claude/**'
+  pull_request_review:
+    types: [submitted]
 
 concurrency:
-  group: claude-auto-pr-${{ github.ref_name }}
+  group: claude-auto-pr-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -31,16 +40,21 @@ permissions:
 jobs:
   ensure-pr:
     name: Open and merge PR for claude/ branch
-    if: github.event.deleted == false
+    if: >-
+      (github.event_name == 'push' && github.event.deleted == false) ||
+      (github.event_name == 'pull_request_review' &&
+        github.event.review.state == 'approved' &&
+        startsWith(github.event.pull_request.head.ref, 'claude/') &&
+        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
       # GH_PAT_ISSUES acts as the repo owner, so the PR it opens triggers the PR
       # workflows and its @claude comments pass claude.yml's author check.
       GH_TOKEN: ${{ secrets.GH_PAT_ISSUES }}
-      BRANCH: ${{ github.ref_name }}
+      BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
       REPO: ${{ github.repository }}
-      PUSH_SHA: ${{ github.event.after }}
+      PUSH_SHA: ${{ github.event.pull_request.head.sha || github.event.after }}
       # Check-run names: github pages / deploy, Site Audit / HTML & Link Check,
       # Claude Code Review / claude-review.
       REQUIRED_CHECKS: |
@@ -50,6 +64,7 @@ jobs:
       MAX_FIX_REQUESTS: '2'
     steps:
       - name: Wait for Claude to create its own PR
+        if: github.event_name == 'push'
         run: |
           echo "Waiting 90 s to let Claude create its own PR first…"
           sleep 90
@@ -173,13 +188,28 @@ jobs:
         if: steps.checks.outputs.result == 'passed'
         env:
           PR_URL: ${{ steps.pr.outputs.url }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: |
           set -euo pipefail
-          decision=$(gh pr view "$PR_URL" --json reviewDecision --jq '.reviewDecision // ""')
-          if [[ "$decision" == "CHANGES_REQUESTED" ]]; then
-            echo "::warning::Changes were requested in review. Claude Review Loop has asked Claude to address them; the next push merges."
+          # Blocking reviews: a reviewer's latest review requests changes on this commit.
+          blocking=$(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/reviews?per_page=100" \
+            --jq '.[] | select(.state != "COMMENTED") | {user: .user.login, state, commit_id, id}' \
+            | jq -s --arg sha "$PUSH_SHA" \
+              'group_by(.user) | map(max_by(.id)) | map(select(.state == "CHANGES_REQUESTED" and .commit_id == $sha)) | map(.user) | join(", ")')
+          if [[ -n "$blocking" ]]; then
+            echo "::warning::Changes requested on this commit by: $blocking. Claude Review Loop has asked Claude to fix them; a new push or an approval resumes the merge."
             exit 0
           fi
+
+          # Checks ran against main as it was. If main has moved on, merge it in first:
+          # that push (made with the PAT) starts a new run, which checks the result.
+          behind=$(gh api "repos/$REPO/compare/main...$PUSH_SHA" --jq .behind_by)
+          if (( behind > 0 )); then
+            echo "Branch is $behind commit(s) behind main; merging main in and re-checking."
+            gh pr update-branch "$PR_URL" --repo "$REPO"
+            exit 0
+          fi
+
           gh pr merge "$PR_URL" --repo "$REPO" --squash --delete-branch --match-head-commit "$PUSH_SHA"
 
       - name: Ask Claude to fix failed checks
