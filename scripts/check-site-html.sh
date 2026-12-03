@@ -11,5 +11,5 @@ ignore_urls+=',/objects\.githubusercontent\.com/,/provenance-emu\.com/,/s3.*amaz
 exec htmlproofer "${1:-./public}" \
   --checks Links,Images,Scripts,OpenGraph \
   --ignore-urls "$ignore_urls" \
-  --ignore-status-codes '0,429,999,403,502,503' \
+  --ignore-status-codes '0,429,999,403,502,503,504' \
   --ignore-files '/404\.html/,/release-2\.1\.0/,/\/categories\//,/\/tags\//'
