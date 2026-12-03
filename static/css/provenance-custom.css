@@ -2131,6 +2131,18 @@ body {
   max-height: 88%;
 }
 
+/* Reserve the exact box before the lazy images load (CLS, #183): fixed height
+   from the container; the ratio comes from the width/height attributes. */
+.gradient-banner .homepage-hero-captures .homepage-hero-main {
+  height: 100%;
+  width: auto;
+}
+
+.gradient-banner .homepage-hero-captures :is(.homepage-hero-secondary, .homepage-hero-skin) {
+  height: 88%;
+  width: auto;
+}
+
 .homepage-hero-secondary {
   left: 6%;
   transform: rotate(-12deg);
