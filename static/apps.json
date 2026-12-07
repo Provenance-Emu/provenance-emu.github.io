@@ -95,51 +95,6 @@
       }
     },
     {
-      "name": "Provenance Alpha",
-      "bundleIdentifier": "org.provenance-emu.provenance.alpha",
-      "developerName": "Provenance-EMU",
-      "subtitle": "Latest dev builds - test new features early",
-      "localizedDescription": "Alpha builds of Provenance from the develop branch. These builds include the latest features and fixes but may contain bugs. Install alongside the stable version to test new features without losing your stable install.\n\nSupports 60+ retro gaming systems including NES, SNES, N64, Genesis, PlayStation, GBA, and many more.",
-      "iconURL": "https://raw.githubusercontent.com/Provenance-Emu/Provenance/develop/Provenance/Resources/Assets.xcassets/AppIcon.appiconset/iTunesArtwork%402x.png",
-      "tintColor": "FF6B35",
-      "screenshotURLs": [],
-      "versions": [
-        {
-          "version": "3.4.0",
-          "buildVersion": "11529",
-          "marketingVersion": "3.4.0-alpha.20261207.ff63178",
-          "date": "2026-12-07",
-          "localizedDescription": "Alpha build ff63178 · 2026-12-07\n\nChanges in this build:\n• [Agent] build(deps): update shared packages (#3966)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
-          "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 790194445,
-          "minOSVersion": "17.0"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          {
-            "name": "com.apple.security.application-groups"
-          },
-          {
-            "name": "com.apple.developer.icloud-services"
-          },
-          {
-            "name": "com.apple.developer.icloud-container-identifiers"
-          }
-        ],
-        "privacy": [
-          {
-            "name": "LocalNetwork",
-            "usageDescription": "Used to discover and connect to local network game servers for netplay."
-          },
-          {
-            "name": "Camera",
-            "usageDescription": "Used to scan QR codes for importing game data."
-          }
-        ]
-      }
-    },
-    {
       "name": "iFly",
       "bundleIdentifier": "com.provenance.ifly",
       "developerName": "Provenance Emu",
@@ -159,6 +114,50 @@
         "https://ifly-emu.com/screenshots/iphone/cheats.jpg"
       ],
       "versions": [
+        {
+          "version": "1.0.0+1796624994",
+          "buildVersion": "1796624994",
+          "date": "2026-12-07",
+          "localizedDescription": "iFly 1.0.0 (build 1796624994) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1796624994/iFly-1.0.0-1796624994.ipa",
+          "size": 111314104,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0+1796622083",
+          "buildVersion": "1796622083",
+          "date": "2026-12-07",
+          "localizedDescription": "iFly 1.0.0 (build 1796622083) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1796622083/iFly-1.0.0-1796622083.ipa",
+          "size": 111314026,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0+1796616329",
+          "buildVersion": "1796616329",
+          "date": "2026-12-07",
+          "localizedDescription": "iFly 1.0.0 (build 1796616329) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1796616329/iFly-1.0.0-1796616329.ipa",
+          "size": 111302232,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0+1796593523",
+          "buildVersion": "1796593523",
+          "date": "2026-12-06",
+          "localizedDescription": "iFly 1.0.0 (build 1796593523) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1796593523/iFly-1.0.0-1796593523.ipa",
+          "size": 111305259,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
         {
           "version": "1.0.0+1796546314",
           "buildVersion": "1796546314",
