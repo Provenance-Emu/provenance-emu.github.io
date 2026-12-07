@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11528",
-          "marketingVersion": "3.4.0-alpha.20261207.724356d",
+          "buildVersion": "11529",
+          "marketingVersion": "3.4.0-alpha.20261207.ff63178",
           "date": "2026-12-07",
-          "localizedDescription": "Alpha build 724356d · 2026-12-07\n\nChanges in this build:\n• update claude notes and skills\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build ff63178 · 2026-12-07\n\nChanges in this build:\n• [Agent] build(deps): update shared packages (#3966)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 790326993,
+          "size": 790194445,
           "minOSVersion": "17.0"
         }
       ],
