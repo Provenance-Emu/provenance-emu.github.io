@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11557",
-          "marketingVersion": "3.4.0-alpha.20261207.6cefc29",
+          "buildVersion": "11563",
+          "marketingVersion": "3.4.0-alpha.20261207.d79a688",
           "date": "2026-12-07",
-          "localizedDescription": "Alpha build 6cefc29 · 2026-12-07\n\nChanges in this build:\n• update dolphin\n• [Agent] build(deps): update shared packages (#3979)\n• fix: copy from a browsed device as the app it was browsed in\n• fix: preserve sharing preference when browsing nearby libraries\n• fix: grant library access per app on a trusted device\n• fix: address review findings on the Continuity v2 library host\n• [Agent] refactor: replace the third-party boot spinner (#3978)\n• [Agent] build(deps): rebuild emuThree vendors with zstd 1.6.0 (#3976)\n• [Agent] fix(ui): draw RetroWave dialogs and controls from the selected theme (#3973)\n• [Agent] build(deps): bump Unrar.swift to 0.5.4 (#3974)\n• [Agent] build(deps): migrate to Sentry Cocoa 9.36.1 (#3975)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build d79a688 · 2026-12-07\n\nChanges in this build:\n• package.resolved\n• update dolphin\n• [Agent] build(dolphin): pin core dae5bab4f5 with graphics and zstd updates (#3980)\n• generation\n• build(deps): refresh compatible Swift package resolutions (#3982)\n• build(deps): update the SWCompression fork to 1.1.0 (#3981)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 793454039,
+          "size": 793526280,
           "minOSVersion": "17.0"
         }
       ],
