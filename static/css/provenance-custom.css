@@ -2443,6 +2443,11 @@ html:not([data-theme="light"]) .home-systems-intro a {
 }
 .system-gameplay figcaption { margin-top: .6rem; color: white; }
 .system-gameplay figcaption a { color: inherit; text-decoration: underline; }
+/* 240p Test Suite captures on the Jaguar system page: native 326x241, scaled with hard pixels. */
+.jag240p-shots { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 1.5rem 0; }
+.jag240p-shots figure { flex: 1 1 14rem; max-width: 20rem; margin: 0; text-align: center; }
+.jag240p-shots img { width: 100%; height: auto; border-radius: .5rem; image-rendering: pixelated; }
+.jag240p-shots figcaption { margin-top: .4rem; font-size: .875rem; }
 .release-clips { display: flex; justify-content: center; gap: clamp(1rem, 4vw, 3rem); margin-top: 2rem; }
 .release-clips figure { width: min(44%, 15rem); margin: 0; }
 .release-clips video { width: 100%; height: auto; display: block; border-radius: .65rem; background: #14121b; }
