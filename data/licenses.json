@@ -1126,7 +1126,7 @@
       "projectURL": "https://github.com/libretro/mame2000-libretro",
       "version": "v0.139",
       "license": "LicenseRef-MAME",
-      "licenseURL": "https://github.com/libretro/mame2000-libretro",
+      "licenseURL": "https://github.com/libretro/mame2000-libretro/blob/HEAD/readme.txt",
       "copyrightHolder": [
         "Copyright © 1997-2024 MAME Project"
       ],
@@ -1180,7 +1180,7 @@
       "projectURL": "https://github.com/libretro/mame2010-libretro",
       "version": "v0.139",
       "license": "LicenseRef-MAME",
-      "licenseURL": "https://github.com/libretro/mame2010-libretro",
+      "licenseURL": "https://github.com/libretro/mame2010-libretro/blob/HEAD/docs/license.txt",
       "copyrightHolder": [
         "Copyright © 1997-2024 MAME Project"
       ],
@@ -2209,7 +2209,7 @@
       "projectURL": "https://github.com/libretro/fbalpha",
       "version": "Nightly",
       "license": "LicenseRef-NonCommercial",
-      "licenseURL": "https://github.com/libretro/fbalpha",
+      "licenseURL": "https://github.com/libretro/fbalpha/blob/HEAD/src/license.txt",
       "copyrightHolder": [
         "Copyright © Team FB Alpha"
       ],
@@ -2228,7 +2228,7 @@
       "projectURL": "https://github.com/libretro/fbalpha",
       "version": "Nightly",
       "license": "LicenseRef-NonCommercial",
-      "licenseURL": "https://github.com/libretro/fbalpha",
+      "licenseURL": "https://github.com/libretro/fbalpha/blob/HEAD/src/license.txt",
       "copyrightHolder": [
         "Copyright © Team FB Alpha"
       ],
@@ -2356,7 +2356,7 @@
       "projectURL": "https://github.com/libretro/libretro-handy",
       "version": "Nightly",
       "license": "Zlib",
-      "licenseURL": "https://github.com/libretro/libretro-handy",
+      "licenseURL": "https://github.com/libretro/libretro-handy/blob/HEAD/lynx/license.txt",
       "copyrightHolder": [
         "Copyright © 2004 K. Wilkins"
       ],
@@ -2558,7 +2558,7 @@
       "projectURL": "https://github.com/libretro/sameduck",
       "version": "Nightly",
       "license": "MIT",
-      "licenseURL": "https://github.com/libretro/sameduck",
+      "licenseURL": "https://github.com/libretro/sameduck/blob/HEAD/LICENSE",
       "copyrightHolder": [
         "Copyright © 2015-2020 Lior Halphon"
       ],
@@ -2594,7 +2594,7 @@
       "projectURL": "https://github.com/libretro/smsplus-gx",
       "version": "Nightly",
       "license": "GPL-2.0-or-later",
-      "licenseURL": "https://github.com/libretro/smsplus-gx",
+      "licenseURL": "https://github.com/libretro/smsplus-gx/blob/HEAD/docs/license",
       "copyrightHolder": [
         "Copyright © Charles MacDonald, gameblabla"
       ],
@@ -2613,7 +2613,7 @@
       "projectURL": "https://github.com/libretro/snes9x2002",
       "version": "Nightly",
       "license": "LicenseRef-Snes9x",
-      "licenseURL": "https://github.com/libretro/snes9x2002",
+      "licenseURL": "https://github.com/libretro/snes9x2002/blob/HEAD/src/copyright.h",
       "copyrightHolder": [
         "Copyright © Snes9x Team, PocketSNES Team, Toadking"
       ],
@@ -2631,7 +2631,7 @@
       "projectURL": "https://github.com/libretro/snes9x2005",
       "version": "Nightly",
       "license": "LicenseRef-Snes9x",
-      "licenseURL": "https://github.com/libretro/snes9x2005",
+      "licenseURL": "https://github.com/libretro/snes9x2005/blob/HEAD/copyright",
       "copyrightHolder": [
         "Copyright © Snes9x Team, dking, BassAceGold, ShadauxCat, Nebuleon"
       ],
@@ -2649,7 +2649,7 @@
       "projectURL": "https://github.com/libretro/snes9x2005",
       "version": "Nightly",
       "license": "LicenseRef-Snes9x",
-      "licenseURL": "https://github.com/libretro/snes9x2005",
+      "licenseURL": "https://github.com/libretro/snes9x2005/blob/HEAD/copyright",
       "copyrightHolder": [
         "Copyright © Snes9x Team, dking, BassAceGold, ShadauxCat, Nebuleon"
       ],
@@ -2703,7 +2703,7 @@
       "projectURL": "https://stella-emu.github.io",
       "version": "Nightly",
       "license": "GPL-2.0-or-later",
-      "licenseURL": "https://github.com/stella-emu/stella/blob/HEAD/License.txt",
+      "licenseURL": "https://github.com/libretro/stella2023/blob/HEAD/License.txt",
       "copyrightHolder": [
         "Copyright © Stephen Anthony, Bradford Mott, Eckhard Stolberg, Brian Watson"
       ],
