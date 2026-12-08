@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11571",
-          "marketingVersion": "3.4.0-alpha.20261208.20ec0b5",
+          "buildVersion": "11573",
+          "marketingVersion": "3.4.0-alpha.20261208.42bbe8f",
           "date": "2026-12-08",
-          "localizedDescription": "Alpha build 20ec0b5 · 2026-12-08\n\nChanges in this build:\n• fix: point dead core license links at files that exist (#3989)\n• build(deps): emulator-content-server 0.1.9\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 42bbe8f · 2026-12-08\n\nChanges in this build:\n• build(deps): emulator-content-server 0.1.10\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 793468530,
+          "size": 793567441,
           "minOSVersion": "17.0"
         }
       ],
