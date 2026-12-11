@@ -1833,11 +1833,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "buildVersion": "1244",
-          "date": "2026-12-11T02:41:45.852Z",
+          "buildVersion": "1246",
+          "date": "2026-12-11T07:33:06.234Z",
           "localizedDescription": "Rolling CI alpha from GitHub Releases. Unsigned; replaced on every successful default-branch or develop build.",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1244.ipa",
-          "size": 146574776,
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1246.ipa",
+          "size": 146576967,
           "minOSVersion": "17.0",
           "platform": "iOS",
           "isBeta": true
