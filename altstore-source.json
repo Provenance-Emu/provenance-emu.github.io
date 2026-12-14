@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11573",
-          "marketingVersion": "3.4.0-alpha.20261208.42bbe8f",
-          "date": "2026-12-08",
-          "localizedDescription": "Alpha build 42bbe8f · 2026-12-08\n\nChanges in this build:\n• build(deps): emulator-content-server 0.1.10\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "buildVersion": "11583",
+          "marketingVersion": "3.4.0-alpha.20261214.e0240ec",
+          "date": "2026-12-14",
+          "localizedDescription": "Alpha build e0240ec · 2026-12-14\n\nChanges in this build:\n• bump dolphin\n• build(stella): fall back to source when the prebuilt engine is stale (#3999)\n• [Agent] fix: probe rpath candidates lazily in the framework check (#3998)\n• build: make the embedded-framework check follow dyld load order (#3997)\n• build: fail the archive when an extension links a framework the app doesn't ship (#3996)\n• [Agent] Remind sideloaded installs about updates and signing (#3995)\n• [Agent] build: fetch custom libretro dylibs without a token (#3994)\n• bump dolphin\n• CI: upload smoke-build simulator app to Revyl for Proof of Changes (#3991)\n• build(dolphin): pin core ee512239ff with shader mode rebuild and PGO\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 793567441,
+          "size": 792996527,
           "minOSVersion": "17.0"
         }
       ],
