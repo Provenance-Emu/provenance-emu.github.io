@@ -10,7 +10,7 @@
         {{ range .Site.Data.team.teamLeaders.teamLeader }}
         <div class="col-lg-4">
           <div class="founder">
-            <img class="img-fluid" src="{{ .image | absURL }}" onerror="this.src='{{ .imageAlt | absURL }}'" alt="featured-member">
+            <img class="img-fluid" src="{{ .image | absURL }}" data-fallback="{{ .imageAlt | absURL }}" alt="featured-member">
             <h2>{{ .name }}</h2>
             <cite>{{ .designation }}</cite>
             <p>{{ .content }}</p>
@@ -49,7 +49,7 @@
         <div class="col-lg-4 col-md-6">
           <div class="team-sm">
             <div class="image">
-              <img class="img-fluid" src="{{.image | absURL }}" onerror="this.src='{{ .imageAlt | absURL }}'" alt="member-image">
+              <img class="img-fluid" src="{{.image | absURL }}" data-fallback="{{ .imageAlt | absURL }}" alt="member-image">
               <div class="social-links">
                 <ul class="list-inline">
                   {{ range .socialIcon }}
@@ -90,7 +90,7 @@
         <div class="col-lg-4 col-md-6">
           <div class="team-sm">
             <div class="image">
-              <img class="img-fluid" src="{{.image | absURL }}" onerror="this.src='{{ .imageAlt | absURL }}'" alt="member-image">
+              <img class="img-fluid" src="{{.image | absURL }}" data-fallback="{{ .imageAlt | absURL }}" alt="member-image">
               <div class="social-links">
                 <ul class="list-inline">
                   {{ range .socialIcon }}

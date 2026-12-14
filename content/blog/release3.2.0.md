@@ -52,47 +52,47 @@ The biggest news: **Full skin support is now available to all users—no {{< bra
 			<div class="col-lg-10 m-auto">
 				<div class="mockup-slider owl-carousel owl-theme">
 					<div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-saturn.webp" onerror="this.src='/images/mockups/iphone-saturn.png'" alt="Sega Saturn">
+						<img class="img-fluid" src="/images/mockups/iphone-saturn.webp" alt="Sega Saturn">
 						<h5 class="mt-3">Sega Saturn</h5>
 					</div>
           <div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-dreamcast.webp" onerror="this.src='/images/mockups/iphone-dreamcast.png'" alt="Sega Dreamcast">
+						<img class="img-fluid" src="/images/mockups/iphone-dreamcast.webp" alt="Sega Dreamcast">
 						<h5 class="mt-3">Sega Dreamcast</h5>
 					</div>
 					<div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-psp.webp" onerror="this.src='/images/mockups/iphone-psp.png'" alt="PlayStation Portable">
+						<img class="img-fluid" src="/images/mockups/iphone-psp.webp" alt="PlayStation Portable">
 						<h5 class="mt-3">PlayStation Portable</h5>
 					</div>
 					<div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-gb.webp" onerror="this.src='/images/mockups/iphone-gb.png'" alt="Nintendo Game Boy">
+						<img class="img-fluid" src="/images/mockups/iphone-gb.webp" alt="Nintendo Game Boy">
 						<h5 class="mt-3">Nintendo Game Boy</h5>
 					</div>
 					<div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-gbc.webp" onerror="this.src='/images/mockups/iphone-gbc.png'" alt="Nintendo Game Boy Color">
+						<img class="img-fluid" src="/images/mockups/iphone-gbc.webp" alt="Nintendo Game Boy Color">
 						<h5 class="mt-3">Nintendo Game Boy Color</h5>
 					</div>
 					<div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-gba.webp" onerror="this.src='/images/mockups/iphone-gba.png'" alt="Nintendo Game Boy Advance">
+						<img class="img-fluid" src="/images/mockups/iphone-gba.webp" alt="Nintendo Game Boy Advance">
 						<h5 class="mt-3">Nintendo Game Boy Advance</h5>
 					</div>
 					<div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-nes-crt.webp" onerror="this.src='/images/mockups/iphone-nes-crt.png'" alt="Nintendo Entertainment System">
+						<img class="img-fluid" src="/images/mockups/iphone-nes-crt.webp" alt="Nintendo Entertainment System">
 						<h5 class="mt-3">Nintendo Entertainment System</h5>
 					</div>
 					<div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-snes.webp" onerror="this.src='/images/mockups/iphone-snes.png'" alt="Super Nintendo Entertainment System">
+						<img class="img-fluid" src="/images/mockups/iphone-snes.webp" alt="Super Nintendo Entertainment System">
 						<h5 class="mt-3">Super Nintendo Entertainment System</h5>
 					</div>
 					<div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-n64.webp" onerror="this.src='/images/mockups/iphone-n64.png'" alt="Nintendo 64">
+						<img class="img-fluid" src="/images/mockups/iphone-n64.webp" alt="Nintendo 64">
 						<h5 class="mt-3">Nintendo 64</h5>
 					</div>
 					<div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-psx.webp" onerror="this.src='/images/mockups/iphone-psx.png'" alt="Sony PlayStation">
+						<img class="img-fluid" src="/images/mockups/iphone-psx.webp" alt="Sony PlayStation">
 						<h5 class="mt-3">Sony PlayStation</h5>
 					</div>
 					<div class="item text-center">
-						<img class="img-fluid" src="/images/mockups/iphone-32x-doom.webp" onerror="this.src='/images/mockups/iphone-32x-doom.png'" alt="Sega 32X">
+						<img class="img-fluid" src="/images/mockups/iphone-32x-doom.webp" alt="Sega 32X">
 						<h5 class="mt-3">Sega 32X</h5>
 					</div>
 				</div>

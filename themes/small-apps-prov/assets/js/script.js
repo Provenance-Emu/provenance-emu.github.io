@@ -130,3 +130,17 @@
   });
 
 })(jQuery);
+
+// Fire resize after all deferred scripts have run (replaces $(window).on('load')).
+window.addEventListener('load', function () {
+  window.dispatchEvent(new Event('resize'));
+});
+
+// iOS detection. Was inline in footer.html; this file is deferred, so the DOM is parsed.
+(function () {
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (isIOS) {
+    document.querySelectorAll('.ios-only').forEach(function (el) { el.style.display = ''; });
+    document.querySelectorAll('.ios-disable').forEach(function (el) { el.style.display = 'none'; });
+  }
+}());

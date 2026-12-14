@@ -286,8 +286,7 @@
         </p>
 
         <div class="tf-btn-wrap">
-          <button id="tf-btn" type="button" aria-label="Join Provenance TestFlight beta"
-            oncontextmenu="return false">
+          <button id="tf-btn" type="button" aria-label="Join Provenance TestFlight beta">
             <span class="tf-icon"><i class="fab fa-apple"></i></span>
             Join TestFlight Beta
           </button>
@@ -393,24 +392,8 @@
   </div>
 </section>
 
-<script data-cfasync="false">
-(function () {
-  // Assemble the TF URL at runtime — never appears as plain text in the DOM
-  var _p = ["https://", "testflight", ".apple", ".com", "/join/", atob("TldmVVVtS2Y=")];
-  var _u = _p.join("");
-
-  var btn = document.getElementById("tf-btn");
-  if (!btn) return;
-
-  btn.addEventListener("click", function () {
-    window.location.href = _u;
-  });
-
-  // Block right-click & copy on the whole page
-  document.addEventListener("contextmenu", function (e) { e.preventDefault(); return false; });
-  document.addEventListener("copy",        function (e) { e.preventDefault(); return false; });
-  document.addEventListener("cut",         function (e) { e.preventDefault(); return false; });
-})();
-</script>
+{{ with resources.Get "js/pages/beta.js" | minify | fingerprint }}
+<script data-cfasync="false" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
 
 {{ end }}

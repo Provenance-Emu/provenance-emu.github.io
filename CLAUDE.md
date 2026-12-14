@@ -140,6 +140,9 @@ python3 -m venv .venv && .venv/bin/pip install fonttools brotli   # once
 ```
 Commit the regenerated CSS and webfonts. Don't hand-edit `fontawesome.min.css`.
 
+### No inline scripts or `on*=` handlers (CSP)
+`themes/provenance-dark/layouts/partials/head.html` sets a `<meta>` Content-Security-Policy whose `script-src` has no `'unsafe-inline'` (it is what the MDN Observatory grades). An inline `<script>` or an `onclick=`/`onerror=`/`onload=` attribute is silently blocked in the browser. Put JS in `assets/js/` and load it with `resources.Get … | minify | fingerprint` plus `integrity`. Image fallbacks use `data-fallback="url"` (or `"hide"`) and async stylesheets use `data-async-style`; `assets/js/head.js` handles both. A new third-party origin needs adding to that policy. JSON-LD and inline `<style>` are fine.
+
 ### All `<script>` tags must have `data-cfasync="false"`
 Every `<script>` in `footer.html` has `data-cfasync="false"`. This bypasses Cloudflare Rocket Loader, which rewrites script tags and breaks our deferred execution order. Do not remove these attributes.
 
