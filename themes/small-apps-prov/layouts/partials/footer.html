@@ -49,24 +49,7 @@
 {{ end }}
 {{ end }}
 {{ "<!-- Main Script -->" | safeHTML }}
-{{ $script := resources.Get "js/script.js" | minify}}
-<script src="{{ $script.Permalink }}" defer data-cfasync="false"></script>
+{{ $script := resources.Get "js/script.js" | minify | fingerprint }}
+<script src="{{ $script.Permalink }}" integrity="{{ $script.Data.Integrity }}" defer data-cfasync="false"></script>
 {{ "<!-- Analytics removed: Universal Analytics (UA) was sunset July 2023 -->" | safeHTML }}
 
-<script data-cfasync="false">
-  // Fire resize after all deferred scripts have run (replaces $(window).on('load'))
-  window.addEventListener('load', function () {
-    window.dispatchEvent(new Event('resize'));
-  });
-</script>
-
-<script data-cfasync="false">
-  // iOS detection runs on DOMContentLoaded using plain DOM APIs only.
-  document.addEventListener('DOMContentLoaded', function () {
-    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-    if (isIOS) {
-      document.querySelectorAll('.ios-only').forEach(function (el) { el.style.display = ''; });
-      document.querySelectorAll('.ios-disable').forEach(function (el) { el.style.display = 'none'; });
-    }
-  });
-</script>

@@ -10,7 +10,7 @@
       <div class="col-md-12">
         <article class="featured">
           <div class="image">
-            <a href="{{ .Permalink }}"><img src="{{ .Params.Image | absURL }}" onerror="this.src='{{ .Params.ImageAlt | absURL }}'" alt="featured-article"></a>
+            <a href="{{ .Permalink }}"><img src="{{ .Params.Image | absURL }}" data-fallback="{{ .Params.ImageAlt | absURL }}" alt="featured-article"></a>
           </div>
           <div class="content">
             <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
@@ -41,7 +41,7 @@
         {{ "<!-- Post -->" | safeHTML }}
         <article class="post-sm">
           <div class="post-thumb">
-            <a href="{{ .Permalink }}"><img class="img-fluid" src="{{ .Params.Image | absURL }}" onerror="this.src='{{ .Params.ImageAlt | absURL }}'" alt="Post-Image"></a>
+            <a href="{{ .Permalink }}"><img class="img-fluid" src="{{ .Params.Image | absURL }}" data-fallback="{{ .Params.ImageAlt | absURL }}" alt="Post-Image"></a>
           </div>
           <div class="post-title">
             <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>

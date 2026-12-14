@@ -15,7 +15,7 @@
             <p>{{.content }}</p>
           </div>
           <div class="video">
-            <img class="img-fluid shadow" src="{{ .videoThumb | absURL }}" onerror="this.src='{{ .videoThumbAlt | absURL }}'" alt="video-thumbnail">
+            <img class="img-fluid shadow" src="{{ .videoThumb | absURL }}" data-fallback="{{ .videoThumbAlt | absURL }}" alt="video-thumbnail">
             <div class="video-button video-box">
               <a href="javascript:void(0)">
                 <i class="tf-ion-play" data-video="{{ .videoURL }}"></i>
@@ -39,7 +39,7 @@
       {{ range .Site.Data.career.gallary.gallaryItem }}
       <div class="col-md-4">
         <div class="image">
-          <img data-fancybox="gallery" href="{{ .image | absURL }}" class="img-fluid" src="{{ .image | absURL }}" alt="gallary-image" onerror="this.src='{{ .imageAlt | absURL }}'">
+          <img data-fancybox="gallery" href="{{ .image | absURL }}" class="img-fluid" src="{{ .image | absURL }}" alt="gallary-image" data-fallback="{{ .imageAlt | absURL }}">
         </div>
       </div>
       {{ end }}
