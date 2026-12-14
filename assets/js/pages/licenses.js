@@ -31,7 +31,6 @@
 
     // Hide section wrappers if all their rows are hidden
     document.querySelectorAll('.license-section').forEach(function (section) {
-      var visibleRows = section.querySelectorAll('tr[data-name]:not([style*="display: none"])');
       // Also check rows hidden via style=""
       var anyVisible = false;
       section.querySelectorAll('tr[data-name]').forEach(function (r) {
