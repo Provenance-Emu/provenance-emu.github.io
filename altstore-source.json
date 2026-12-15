@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11583",
-          "marketingVersion": "3.4.0-alpha.20261214.e0240ec",
-          "date": "2026-12-14",
-          "localizedDescription": "Alpha build e0240ec · 2026-12-14\n\nChanges in this build:\n• bump dolphin\n• build(stella): fall back to source when the prebuilt engine is stale (#3999)\n• [Agent] fix: probe rpath candidates lazily in the framework check (#3998)\n• build: make the embedded-framework check follow dyld load order (#3997)\n• build: fail the archive when an extension links a framework the app doesn't ship (#3996)\n• [Agent] Remind sideloaded installs about updates and signing (#3995)\n• [Agent] build: fetch custom libretro dylibs without a token (#3994)\n• bump dolphin\n• CI: upload smoke-build simulator app to Revyl for Proof of Changes (#3991)\n• build(dolphin): pin core ee512239ff with shader mode rebuild and PGO\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "buildVersion": "11651",
+          "marketingVersion": "3.4.0-alpha.20261215.046e277",
+          "date": "2026-12-15",
+          "localizedDescription": "Alpha build 046e277 · 2026-12-15\n\nChanges in this build:\n• Pin locked FCEUX, Mupen64Plus and ProSystem releases (#4022)\n• Save states: follow-up review fixes for Gambatte conversion (#4021)\n• chore: auto-update license manifest (#4020)\n• Gambatte: check old record sizes, pin the bridge's Swift names, test the clock\n• Gambatte: convert states of games with no cartridge RAM\n• Save states: review fixes for the migration layer and harness\n• Gambatte: refuse old save states that are missing records\n• Save states: convert old formats at load, starting with Gambatte\n• Gambatte: drop unused engine import, mark the new engine's state format\n• Gambatte: add the gambatte-core submodule gitlink\n• Gambatte: build from gambatte-core, Core-Gambatte v0.2.0\n• Pin Mednafen 0.1.2, PicoDrive 0.1.2, PPSSPP 0.1.1 and SNES9x 0.1.1 (#4017)\n• revyl skills\n• Pin Core-Stella 0.1.6 (#4016)\n• Hold Core-Gambatte in the pin bot; pin PicoDrive 0.1.1 and VBA 0.1.2 (#4011)\n• chore(changelog): absorb 1 pending fragment(s) (#4015)\n• chore(changelog): absorb 1 pending fragment(s) (#4014)\n• [Agent] fix: hide contentless entries for thin libretro cores (#4010)\n• [Agent] fix(uti): add .chd to the Jaguar CD file type in Info.plists (#4013)\n• chore(changelog): absorb 1 pending fragment(s) (#4009)\n• [Agent] fix(sentry): expose shared beforeSend hook for single-core apps (ICUBE-13Z) (#4004)\n• Point core submodules at renamed Core-* repos\n• Pin Core-FCEUX 0.1.1\n• Add changelog fragment for the engine updates\n• Log the 1.8 state size only for version 10\n• Revert \"Gambatte: build from the gambatte-core fork\"\n• VBA-M: sync legacy_state.h with Core-VisualBoyAdvance\n• VBA-M: sync legacy_state.h comment with Core-VisualBoyAdvance\n• PicoDrive: emit ogg.c and Tremor from the source-list generator\n• Gambatte: build from the gambatte-core fork\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 792996527,
+          "size": 797926672,
           "minOSVersion": "17.0"
         }
       ],
