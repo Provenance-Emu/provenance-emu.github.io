@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11651",
-          "marketingVersion": "3.4.0-alpha.20261215.046e277",
+          "buildVersion": "11654",
+          "marketingVersion": "3.4.0-alpha.20261215.5043c06",
           "date": "2026-12-15",
-          "localizedDescription": "Alpha build 046e277 · 2026-12-15\n\nChanges in this build:\n• Pin locked FCEUX, Mupen64Plus and ProSystem releases (#4022)\n• Save states: follow-up review fixes for Gambatte conversion (#4021)\n• chore: auto-update license manifest (#4020)\n• Gambatte: check old record sizes, pin the bridge's Swift names, test the clock\n• Gambatte: convert states of games with no cartridge RAM\n• Save states: review fixes for the migration layer and harness\n• Gambatte: refuse old save states that are missing records\n• Save states: convert old formats at load, starting with Gambatte\n• Gambatte: drop unused engine import, mark the new engine's state format\n• Gambatte: add the gambatte-core submodule gitlink\n• Gambatte: build from gambatte-core, Core-Gambatte v0.2.0\n• Pin Mednafen 0.1.2, PicoDrive 0.1.2, PPSSPP 0.1.1 and SNES9x 0.1.1 (#4017)\n• revyl skills\n• Pin Core-Stella 0.1.6 (#4016)\n• Hold Core-Gambatte in the pin bot; pin PicoDrive 0.1.1 and VBA 0.1.2 (#4011)\n• chore(changelog): absorb 1 pending fragment(s) (#4015)\n• chore(changelog): absorb 1 pending fragment(s) (#4014)\n• [Agent] fix: hide contentless entries for thin libretro cores (#4010)\n• [Agent] fix(uti): add .chd to the Jaguar CD file type in Info.plists (#4013)\n• chore(changelog): absorb 1 pending fragment(s) (#4009)\n• [Agent] fix(sentry): expose shared beforeSend hook for single-core apps (ICUBE-13Z) (#4004)\n• Point core submodules at renamed Core-* repos\n• Pin Core-FCEUX 0.1.1\n• Add changelog fragment for the engine updates\n• Log the 1.8 state size only for version 10\n• Revert \"Gambatte: build from the gambatte-core fork\"\n• VBA-M: sync legacy_state.h with Core-VisualBoyAdvance\n• VBA-M: sync legacy_state.h comment with Core-VisualBoyAdvance\n• PicoDrive: emit ogg.c and Tremor from the source-list generator\n• Gambatte: build from the gambatte-core fork\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 5043c06 · 2026-12-15\n\nChanges in this build:\n• chore(changelog): absorb 2 pending fragment(s) (#4026)\n• Genesis Plus GX source fallback fix; pin PPSSPP 0.1.2, SNES9x 0.1.2, Stella 0.1.7 (#4024)\n• Resume the game after loading a save state from the pause menu (#4023)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 797926672,
+          "size": 798087615,
           "minOSVersion": "17.0"
         }
       ],
