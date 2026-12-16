@@ -36,11 +36,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Open+Sans:wght@300;400;600;700;800&display=swap" media="print" data-async-style>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Open+Sans:wght@300;400;600;700;800&display=swap"></noscript>
 
-  {{ "<!-- Font Awesome — self-hosted subset of only the icons the site uses (~8 KB of fonts vs ~270 KB" | safeHTML }}
-  {{ "     from cdnjs). Render-blocking like the layout CSS so icons don't pop in and shift text." | safeHTML }}
-  {{ "     Adding an icon? Re-run scripts/build-fa-subset.py or it renders as a blank box. -->" | safeHTML }}
-  <link rel="stylesheet" href="{{ "plugins/fontawesome/css/fontawesome.min.css" | absURL }}">
-
   {{ "<!-- Canonical URL -->" | safeHTML }}
   <link rel="canonical" href="{{ .Permalink }}">
 
@@ -48,7 +43,7 @@
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
 
   {{ "<!-- LCP image preload (homepage only): tells browser to fetch the hero image immediately, before layout is complete -->" | safeHTML }}
-  {{ if .IsHome }}{{ with .Site.Data.homepage.banner.image }}<link rel="preload" as="image" href="{{ . | absURL }}" type="image/webp" fetchpriority="high">{{ end }}{{ end }}
+  {{ if .IsHome }}{{ with .Site.Data.homepage.banner }}<link rel="preload" as="image" href="{{ .image | absURL }}"{{ with partial "img-srcset.html" (dict "image" .image "width" .imageWidth) }} {{ printf "imagesrcset=%q" . | safeHTMLAttr }} imagesizes="(min-width: 1200px) 215px, (min-width: 992px) 171px, 130px"{{ end }} type="image/webp" fetchpriority="high">{{ end }}{{ end }}
 
   {{ "<!-- Social metadata (Open Graph, Twitter Cards) -->" | safeHTML }}
   {{ partial "social_metadata.html" . }}
@@ -56,9 +51,14 @@
   {{ "<!-- Layout CSS is render-blocking ON PURPOSE. Do not convert to media=print or rel=preload." | safeHTML }}
   {{ "     Async-loading it let the page paint unstyled, then reflow when it arrived: Lighthouse" | safeHTML }}
   {{ "     CLS 0.945 / LCP 7.6s / score 51 (issue #116; earlier attempts: #104, #106, #111)." | safeHTML }}
-  {{ "     It is ~58 KB compressed from our own origin; blocking on it costs far less than the reflow. -->" | safeHTML }}
-  {{ "<!-- Bootstrap, the icon font CSS and our own three stylesheets are concatenated + minified into ONE render-blocking request (was 5 requests; each extra blocking request cost Lighthouse 0.6-1.1 s, #183). Order is preserved from config.toml. -->" | safeHTML }}
+  {{ "<!-- ALL layout CSS is ONE render-blocking request: each extra blocking request cost Lighthouse 0.6-1.1 s (#183)." | safeHTML }}
+  {{ "     Cascade order, which the bundle keeps: Font Awesome subset, config.toml plugins.css (Bootstrap, icon font," | safeHTML }}
+  {{ "     our three stylesheets), homepage-only CSS (OWL Carousel, screenshot gallery), assets/css/critical-dark.css," | safeHTML }}
+  {{ "     then the compiled SCSS. Relative url()s are rewritten because the bundle is served from /css/." | safeHTML }}
+  {{ "     Font Awesome is a subset: adding an icon? Re-run scripts/build-fa-subset.py or it renders as a blank box. -->" | safeHTML }}
   {{ $bundleParts := slice }}
+  {{ $fa := readFile "static/plugins/fontawesome/css/fontawesome.min.css" }}
+  {{ $bundleParts = $bundleParts | append (replaceRE `url\((['"]?)\.\./webfonts/` (printf "url(${1}%s" ("plugins/fontawesome/webfonts/" | absURL)) $fa) }}
   {{ range .Site.Params.plugins.css }}
     {{ if in (slice "plugins/bootstrap/bootstrap.min.css" "plugins/themefisher-font/style.css" "css/provenance-custom.css" "css/dark-theme.css" "css/light-theme.css") .URL }}
       {{ $src := printf "static/%s" .URL }}
@@ -72,34 +72,21 @@
   <link rel="stylesheet" href="{{ .URL | absURL }}">
     {{ end }}
   {{ end }}
-  {{ $bundle := resources.FromString "css/site-bundle.css" (delimit $bundleParts "\n") | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}">
+  {{ $bundleName := "css/site-bundle.css" }}
   {{ if .IsHome }}
-  {{ "<!-- Homepage-only CSS (OWL Carousel) -->" | safeHTML }}
-  {{ range .Site.Params.plugins.css_homepage }}
-  <link rel="stylesheet" href="{{ .URL | absURL }}">
+    {{ $bundleName = "css/home-bundle.css" }}
+    {{ range .Site.Params.plugins.css_homepage }}
+      {{ $src := printf "static/%s" .URL }}
+      {{ if not (fileExists $src) }}{{ $src = printf "themes/small-apps-prov/static/%s" .URL }}{{ end }}
+      {{ $dir := path.Dir .URL }}
+      {{ $bundleParts = $bundleParts | append (replaceRE `url\((['"]?)([^'"():/]+\.(png|gif|jpe?g|svg|webp))` (printf "url(${1}%s/$2" ($dir | absURL)) (readFile $src)) }}
+    {{ end }}
+    {{ with .Site.Data.homegallery }}{{ $bundleParts = $bundleParts | append (readFile "static/web-media/0.2.0/gallery.css") }}{{ end }}
   {{ end }}
-  {{ end }}
-
-  {{ "<!-- DARK THEME Critical CSS — above-fold dark defaults and the hero grid keyframe." | safeHTML }}
-  {{ "     No html{opacity:0} gate: the page paints once the blocking CSS above is ready. -->" | safeHTML }}
-  <style>
-    @font-face{font-family:'Open Sans Fallback';src:local('Arial'),local('Helvetica Neue'),local('Liberation Sans');size-adjust:105.4%;ascent-override:101.9%;descent-override:27.9%;line-gap-override:0%}
-    @keyframes prov-grid-drift{from{background-position:0 0}to{background-position:40px 40px}}
-    body{background:#0a0a1a;color:rgba(255,255,255,.80);overflow-x:hidden}
-    .main-nav{background:rgba(10,10,26,.96)!important;border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-    .gradient-banner{padding:6rem 0;position:relative;overflow:hidden;background:linear-gradient(135deg,#0a0a1a 0%,#1a0033 50%,#0d001f 100%)}
-    .gradient-banner::before{content:'';position:absolute;inset:0;bottom:auto!important;left:0!important;transform:none!important;width:100%!important;height:100%!important;border-radius:0!important;background-image:linear-gradient(rgba(250,51,153,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(250,51,153,.09) 1px,transparent 1px);background-size:40px 40px;animation:prov-grid-drift 22s linear infinite}
-    .gradient-banner::after{content:'';position:absolute;top:-180px;right:-180px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(250,51,153,.14) 0%,transparent 65%);pointer-events:none}
-    .pull-top{margin-top:-100px}
-    .ios-only{display:none}
-    .hero-badges{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-    .download-badge-hero{height:46px;width:auto}
-  </style>
-
-  {{ "<!-- Main Stylesheet (dark SCSS compiled) — render-blocking (see note above). -->" | safeHTML }}
-  {{- $styles := resources.Get "scss/style.scss" | toCSS | minify | fingerprint -}}
-  <link rel="stylesheet" href="{{ $styles.Permalink }}" integrity="{{ $styles.Data.Integrity }}">
+  {{ $bundleParts = $bundleParts | append (resources.Get "css/critical-dark.css").Content }}
+  {{ $bundleParts = $bundleParts | append (resources.Get "scss/style.scss" | toCSS).Content }}
+  {{ $bundle := resources.FromString $bundleName (delimit $bundleParts "\n") | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}">
 
   {{ "<!-- AOS: inline only the 3 animation types used on this site (fade-up/right/left). -->" | safeHTML }}
   {{ "<!-- IMPORTANT: must stay synchronous — AOS CSS sets opacity:0 on [data-aos] before AOS.init() runs. -->" | safeHTML }}

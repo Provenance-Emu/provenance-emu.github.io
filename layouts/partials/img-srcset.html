@@ -1,0 +1,16 @@
+{{/* Returns a srcset string for a static .webp plus whichever pre-resized copies exist
+     next to it ("<name>-<w>w.webp", w in the list below), or "" when there are none.
+     Params: image (path under static/), width (the original's width).
+     Hugo can't resize files in static/, so make the copies with PIL (quality 80, LANCZOS). */}}
+{{- $out := slice -}}
+{{- range slice 280 320 440 480 640 960 -}}
+  {{- $v := replace $.image ".webp" (printf "-%dw.webp" .) -}}
+  {{- if fileExists (printf "static/%s" $v) -}}
+    {{- $out = $out | append (printf "%s %dw" ($v | relURL) .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $srcset := "" -}}
+{{- with $out -}}
+  {{- $srcset = delimit (. | append (printf "%s %dw" ($.image | relURL) (int $.width))) ", " -}}
+{{- end -}}
+{{- return $srcset -}}
