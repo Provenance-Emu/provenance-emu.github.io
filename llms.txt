@@ -14,7 +14,7 @@ Full text of every page: https://provenance-emu.com/llms-full.txt
 - [Support Development](https://provenance-emu.com/donate/): Support Provenance — free iOS game emulator. Subscribe to Provenance Plus for iCloud sync and priority support, or make a one-time donation via GitHub Sponsors, Patreon, Buy Me a Coffee, or more.
 - [Press Kit](https://provenance-emu.com/press/): Press kit for Provenance, the open-source retro game emulator for iOS and tvOS. Download logos, screenshots, app icons, and find key facts for your coverage.
 - [Provenance Plus](https://provenance-emu.com/plus/): Provenance Plus — iCloud sync and priority support. Support Provenance development and unlock premium convenience features.
-- [About Provenance](https://provenance-emu.com/about/): About Provenance — the free, open-source multi-system emulator for iOS and tvOS. Built by the community since 2016, supporting 50+ retro consoles including SNES, PlayStation, N64, and more.
+- [About Provenance](https://provenance-emu.com/about/): About Provenance — the free, open-source multi-system emulator for iOS and tvOS. Built by the community since 2013, supporting 50+ retro consoles including SNES, PlayStation, N64, and more.
 - [Our Team](https://provenance-emu.com/team/): Provenance Developer Team JoeMatt
 - [Privacy Policy](https://provenance-emu.com/privacy/)
 - [Contact](https://provenance-emu.com/contact/): Get help with Provenance: Discord, GitHub Issues, the wiki, or email.
@@ -58,12 +58,14 @@ Full text of every page: https://provenance-emu.com/llms-full.txt
 
 ## Comparisons
 
+- [What Provenance Offers](https://provenance-emu.com/compare/what-provenance-offers/): What Provenance offers, fact by fact: 50+ systems, apps for iPhone, iPad, Apple TV and Mac, and open-source development since 2013. Each line names its source.
 - [iOS Emulator Comparisons](https://provenance-emu.com/compare/): Objective comparisons between Provenance and other iOS emulators. Find the right retro game emulator for your iPhone, iPad, or Apple TV.
 - [Provenance vs Delta: Which iOS Emulator Is Right for You?](https://provenance-emu.com/compare/provenance-vs-delta/): Comparing Provenance and Delta — system support, platform compatibility, pricing, and features. Find the best iOS emulator for your needs.
 - [Provenance vs ManicEmu: Which iOS Emulator Is Right for You?](https://provenance-emu.com/compare/provenance-vs-manicemu/): Comparing Provenance and ManicEmu — system support, platform compatibility, pricing, and features. Find the best iOS emulator for your needs.
 
 ## Blog
 
+- [December update: prebuilt cores and one nearby-sharing protocol](https://provenance-emu.com/blog/2026/12/16/december-update-prebuilt-cores-and-one-nearby-sharing-protocol/): 12 of Provenance's native cores now link prebuilt engines from their own Core-* repos, and Provenance, iCube and iFly share nearby libraries over ContinuityKit 2.0. Where 3.4.0 stands.
 - [October Update: iCube and iFly on TestFlight, Provenance 3.4, and a Virtual Jaguar Desktop App](https://provenance-emu.com/blog/2026/10/14/october-update-icube-and-ifly-on-testflight-provenance-3.4-and-a-virtual-jaguar-desktop-app/): Provenance 3.4.0 is in TestFlight, iCube and iFly have public TestFlight builds, and Virtual Jaguar 3.9.0 ships a desktop app for macOS, Windows and Linux.
 - [Introducing the Provenance Skin Catalog](https://provenance-emu.com/blog/2026/03/13/introducing-the-provenance-skin-catalog/): Browse and submit community-made controller skins at provenance-emu.com/skins/ — searchable by system, with automatic thumbnail previews.
 - [Development Preview: Cheats, Controllers & Netplay](https://provenance-emu.com/blog/2026/03/06/development-preview-cheats-controllers-netplay/): A look at what's coming next: a complete cheat code system with online lookup, configurable CRT shaders, full button remapping, DOSBox keyboard support, and the start of netplay.
