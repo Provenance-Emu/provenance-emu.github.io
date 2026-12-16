@@ -106,9 +106,14 @@
   {{ if .IsHome }}<style>[data-aos^=fade]{opacity:0;transition-property:opacity,transform}[data-aos^=fade].aos-animate{opacity:1;transform:translateZ(0)}[data-aos=fade-up]{transform:translate3d(0,100px,0)}[data-aos=fade-right]{transform:translate3d(-100px,0,0)}[data-aos=fade-left]{transform:translate3d(100px,0,0)}</style>{{ end }}
 
   {{ "<!--Favicon-->" | safeHTML }}
-  <link rel="shortcut icon" href="{{ "images/icons/icon.57x57.png" | absURL }}" type="image/x-icon">
-  <link rel="icon" href="{{ "images/icons/icon.57x57.png" | absURL }}" type="image/png">
+  {{ "<!-- Google Search shows a favicon only at a multiple of 48 px; browsers request /favicon.ico unprompted. -->" | safeHTML }}
+  <link rel="icon" href="{{ "favicon.ico" | absURL }}" sizes="48x48">
+  <link rel="icon" href="{{ "images/icons/icon.96x96.png" | absURL }}" type="image/png" sizes="96x96">
+  <link rel="icon" href="{{ "images/icons/icon.192x192.png" | absURL }}" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="{{ "images/icons/icon.512x512.png" | absURL }}">
+  <link rel="manifest" href="{{ "site.webmanifest" | absURL }}">
+  <meta name="theme-color" content="#0a0a1a">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ "llms.txt" | absURL }}">
 
   {{ "<!-- JSON-LD structured data -->" | safeHTML }}
   {{ partial "jsonld.html" . }}

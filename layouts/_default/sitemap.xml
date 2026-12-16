@@ -1,0 +1,26 @@
+{{- /*
+  Replaces Hugo's embedded sitemap so it leaves out pages that must not be
+  indexed: `sitemap: {disable: true}` in front matter (the embedded template
+  ignored it for section pages such as friends-and-family), meta-refresh
+  stubs (`type = "redirect"`), and the noindex friends-and-family section.
+  Every other page, blog posts and systems included, is listed automatically.
+*/ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range .Pages }}
+    {{- if and .Permalink (not .Sitemap.Disable) (ne .Type "redirect") (ne .Section "friends-and-family") }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{- end }}
+    {{- with .Sitemap.ChangeFreq }}
+    <changefreq>{{ . }}</changefreq>
+    {{- end }}
+    {{- if ge .Sitemap.Priority 0.0 }}
+    <priority>{{ .Sitemap.Priority }}</priority>
+    {{- end }}
+  </url>
+    {{- end }}
+  {{- end }}
+</urlset>

@@ -1,0 +1,26 @@
+{{- $pages := partial "llms-pages.html" . -}}
+{{- $groups := slice
+  (dict "title" "Systems" "section" "systems")
+  (dict "title" "Guides" "section" "guides")
+  (dict "title" "Comparisons" "section" "compare")
+  (dict "title" "Blog" "section" "blog") -}}
+{{- $grouped := slice "systems" "guides" "compare" "blog" -}}
+# Provenance
+
+> {{ site.Params.description }}
+
+Provenance is made by the same team as iFly (Dreamcast, https://ifly-emu.com), iCube (GameCube and Wii, https://icube-emu.com), Virtual Jaguar (https://jaguar.provenance-emu.com) and EmuSkins (controller skins, https://emuskins.com). Source: https://github.com/Provenance-Emu/Provenance
+
+Full text of every page: {{ "llms-full.txt" | absURL }}
+
+## Pages
+{{ range where $pages "Section" "not in" $grouped }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . | plainify }}{{ end }}
+{{- end }}
+{{ range $groups }}
+{{- $sec := .section }}
+## {{ .title }}
+{{ range where $pages "Section" $sec }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description | default .Summary }}: {{ . | plainify | replaceRE "\\s+" " " }}{{ end }}
+{{- end }}
+{{ end -}}

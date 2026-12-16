@@ -116,6 +116,13 @@ Clone with `--recursive` or run `git submodule update --init --recursive` after 
 
 `_site/` is a separate git worktree or checkout of another branch (not the main source). Do not edit files there — changes will not affect the main site build. The actual source files are at the repo root.
 
+### SEO files
+
+- `/sitemap.xml` comes from `layouts/_default/sitemap.xml`, which lists every page except `sitemap: {disable: true}` pages, `type = "redirect"` stubs and the noindex `friends-and-family` section. `lastmod` is git-based (`enableGitInfo`; deploy checks out full history).
+- `/llms.txt` and `/llms-full.txt` are Hugo output formats on the home page (`[outputs] home`, templates `layouts/index.llms.txt` / `layouts/index.llmsfull.txt`, page set in `layouts/partials/llms-pages.html`). New blog posts, guides and system pages appear automatically; give each a `description`. Pages built from data files have no `.Plain`: `index.llmsfull.txt` writes out the FAQ and Plus data and falls back to the description for the rest, so add a branch there when a data page gains text agents need.
+- Favicons: `static/favicon.ico` (16/32/48) and `static/images/icons/icon.{48,96,192,512}x*.png`, linked from the `provenance-dark` head with `static/site.webmanifest`. Google Search needs a multiple of 48 px.
+- `scripts/check-site-html.sh` swaps `https://provenance-emu.com/` links back to local paths, so a link to a page that is not built fails. `/skins/` and `/emulator-content-server/` are other repos' Pages sites and are skipped.
+
 ### `static/apps.json`
 
 Auto-updated weekly by `.github/workflows/update-altstore-source.yml`, which pulls from GitHub Releases. Do not manually edit this file; it will be overwritten.

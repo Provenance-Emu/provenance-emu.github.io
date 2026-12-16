@@ -1,0 +1,9 @@
+{{- /* The pages /llms.txt and /llms-full.txt list: every page and section page
+       that the sitemap lists (same exclusions), minus taxonomy listings. */ -}}
+{{- $pages := slice -}}
+{{- range site.Pages -}}
+  {{- if and (in (slice "page" "section") .Kind) (not .IsHome) (not .Sitemap.Disable) (ne .Type "redirect") (ne .Section "friends-and-family") -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}
