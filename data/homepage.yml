@@ -52,6 +52,27 @@ banner:
     URL4: 'sidestore'
     badge4: "images/badges/sidestore-badge.svg"
 
+# start here — three steps for a new visitor, rendered right under the hero.
+# Facts should match the wiki's Getting Started and Quick Continue pages.
+# URL: site-relative path, or a full https:// link.
+startHere:
+  enable: true
+  title: "Start here"
+  description: "New to Provenance? Three steps take you from install to your first game."
+  steps:
+    - title: "Install Provenance"
+      content: "It's free on the App Store for iPhone, iPad, Apple TV, and Apple Silicon Macs. AltStore, SideStore, and IPA downloads are on the install page."
+      linkText: "Install options"
+      URL: "install/"
+    - title: "Add your games"
+      content: "Bring in your own game files with the Files app, AirDrop, or the built-in web server. A few systems, PlayStation and Saturn among them, also need BIOS files."
+      linkText: "How to add games"
+      URL: "guides/adding-games/"
+    - title: "Pick a core and play"
+      content: "Tap a game to start it. If more than one emulator core can run it, Provenance asks which to use. You can set a default for one game or a whole system later."
+      linkText: "How core selection works"
+      URL: "https://wiki.provenance-emu.com/using-provenance/quick-continue"
+
 
 # banner-feature
 bannerFeature:
