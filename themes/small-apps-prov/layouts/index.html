@@ -53,6 +53,33 @@
 </section>
 {{ "<!-- End of Hero Section -->" | safeHTML }}
 
+{{ with .Site.Data.homepage.startHere }}
+{{ if .enable }}
+{{ "<!-- Start Here -->" | safeHTML }}
+<section id="start-here" class="home-start" aria-labelledby="start-here-heading">
+	<div class="container">
+		<header class="home-start-intro">
+			<h2 id="start-here-heading" class="font-weight-bold">{{ .title }}</h2>
+			<p>{{ .description }}</p>
+		</header>
+		<ol class="home-start-steps" role="list">
+			{{ range $i, $step := .steps }}
+			<li>
+				<span class="home-start-number" aria-hidden="true">{{ add $i 1 }}</span>
+				<h3>{{ $step.title }}</h3>
+				<p>{{ $step.content }}</p>
+				{{ with $step.URL }}
+				<a href="{{ if hasPrefix . "https://" }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}">{{ $step.linkText }} <span aria-hidden="true">→</span></a>
+				{{ end }}
+			</li>
+			{{ end }}
+		</ol>
+	</div>
+</section>
+{{ "<!-- End of Start Here -->" | safeHTML }}
+{{ end }}
+{{ end }}
+
 {{ with .Site.Data.homepage.featureOne }}
 {{ if .enable }}
 <section id="library-preview" class="section homepage-capture-section" aria-labelledby="library-preview-heading">
@@ -495,6 +522,7 @@
 						</table>
 					</div>
 				</div>
+				<p class="comparison-more"><a href="{{ "compare/what-provenance-offers/" | relURL }}">See what Provenance offers, with sources <span aria-hidden="true">→</span></a></p>
 			</div>
 		</div>
 	</div>

@@ -16,7 +16,7 @@ createStory:
 
 about:
   enable: true
-  title : "Retro games, native on Apple devices, since 2016."
+  title : "Retro games, native on Apple devices, since 2013."
   content : "Provenance is a free, open-source multi-system emulator for iPhone, iPad, Apple TV and Mac. It puts emulator cores for 50+ systems behind one native app: a game library with artwork and metadata, controller and skin support, Top Shelf on Apple TV, and iCloud sync."
   imageSlider:
     - image : "images/mockups/iphone-library-light.webp"

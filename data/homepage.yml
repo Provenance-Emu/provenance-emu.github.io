@@ -2,10 +2,10 @@
 socialProof:
   enable: true
   items:
-    # NOTE: Update the 'number' value below annually to reflect years since 2016.
-    - number: "10+"
+    # NOTE: Update the 'number' value below annually to reflect years since 2013 (first commit: August 2013).
+    - number: "13"
       text: "Years Strong"
-      description: "Trusted since 2016"
+      description: "Trusted since 2013"
     # NOTE: GitHub Stars count is fetched live at build time via the GitHub API (resources.GetRemote).
     # The 'number' value below is used as a fallback if the API call fails (e.g. rate limiting).
     # The 'id' field provides a stable key for this item; the template primarily uses 'id' but still includes a text-based fallback (e.g., matching "GitHub Stars").
@@ -52,6 +52,27 @@ banner:
     URL4: 'sidestore'
     badge4: "images/badges/sidestore-badge.svg"
 
+# start here — three steps for a new visitor, rendered right under the hero.
+# Facts should match the wiki's Getting Started and Quick Continue pages.
+# URL: site-relative path, or a full https:// link.
+startHere:
+  enable: true
+  title: "Start here"
+  description: "New to Provenance? Three steps take you from install to your first game."
+  steps:
+    - title: "Install Provenance"
+      content: "It's free on the App Store for iPhone, iPad, Apple TV, and Apple Silicon Macs. AltStore, SideStore, and IPA downloads are on the install page."
+      linkText: "Install options"
+      URL: "install/"
+    - title: "Add your games"
+      content: "Bring in your own game files with the Files app, AirDrop, or the built-in web server. A few systems, PlayStation and Saturn among them, also need BIOS files."
+      linkText: "How to add games"
+      URL: "guides/adding-games/"
+    - title: "Pick a core and play"
+      content: "Tap a game to start it. If more than one emulator core can run it, Provenance asks which to use. You can set a default for one game or a whole system later."
+      linkText: "How core selection works"
+      URL: "https://wiki.provenance-emu.com/using-provenance/quick-continue"
+
 
 # banner-feature
 bannerFeature:
@@ -85,7 +106,7 @@ whyProvenance:
       content: "When you sideload or build from source, everything is free. No subscriptions, no paywalls, no tiers. App Store builds include optional Provenance Plus features, but all core functionality remains free."
     - icon: "tf-ion-ios-people"
       title: "Actively Developed"
-      content: "In development since 2016. Follow the release notes for updates to controllers, shaders, cheats, and emulator cores."
+      content: "In development since 2013. Follow the release notes for updates to controllers, shaders, cheats, and emulator cores."
     - icon: "tf-ion-ios-book"
       title: "Museum-Quality Library"
       content: "Not just a game list - a digital collection. Automatic artwork, manuals, release info. Your ROMs deserve better presentation."

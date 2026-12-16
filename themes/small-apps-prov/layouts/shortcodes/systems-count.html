@@ -1,0 +1,4 @@
+{{- /* Number of systems in data/systems.json (generated from the app's systems.plist). */ -}}
+{{- $n := 0 -}}
+{{- range hugo.Data.systems.groups -}}{{- $n = add $n (len .systems) -}}{{- end -}}
+{{- $n -}}
