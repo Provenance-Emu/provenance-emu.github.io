@@ -2,10 +2,10 @@
 socialProof:
   enable: true
   items:
-    # NOTE: Update the 'number' value below annually to reflect years since 2016.
-    - number: "10+"
+    # NOTE: Update the 'number' value below annually to reflect years since 2013 (first commit: August 2013).
+    - number: "13"
       text: "Years Strong"
-      description: "Trusted since 2016"
+      description: "Trusted since 2013"
     # NOTE: GitHub Stars count is fetched live at build time via the GitHub API (resources.GetRemote).
     # The 'number' value below is used as a fallback if the API call fails (e.g. rate limiting).
     # The 'id' field provides a stable key for this item; the template primarily uses 'id' but still includes a text-based fallback (e.g., matching "GitHub Stars").
@@ -106,7 +106,7 @@ whyProvenance:
       content: "When you sideload or build from source, everything is free. No subscriptions, no paywalls, no tiers. App Store builds include optional Provenance Plus features, but all core functionality remains free."
     - icon: "tf-ion-ios-people"
       title: "Actively Developed"
-      content: "In development since 2016. Follow the release notes for updates to controllers, shaders, cheats, and emulator cores."
+      content: "In development since 2013. Follow the release notes for updates to controllers, shaders, cheats, and emulator cores."
     - icon: "tf-ion-ios-book"
       title: "Museum-Quality Library"
       content: "Not just a game list - a digital collection. Automatic artwork, manuals, release info. Your ROMs deserve better presentation."
