@@ -4,6 +4,8 @@ theme = ["provenance-dark", "hugo-social-metadata", "hugo-redirect", "hugo-cloak
 themesDir = "themes"
 languageCode = "en-us"
 summaryLength = "10"
+# lastmod (sitemap, JSON-LD) from each file's last commit; deploy checks out full history.
+enableGitInfo = true
 # Site language. Available translations in the theme's `/i18n` directory.
 defaultContentLanguage = "en"
 
@@ -348,7 +350,8 @@ pygmentsStyle = "solarized-dark"
 # https://github.com/kaushalmodi/hugo-atom-feed
 [outputs]
   # <domain>/atom.xml
-  home = ["HTML", "RSS"]     # default = ["HTML", "RSS"]
+  # llms / llmsfull: /llms.txt and /llms-full.txt for AI agents (layouts/index.llms*.txt)
+  home = ["HTML", "RSS", "llms", "llmsfull"]
   # <domain>/posts/atom.xml
   section = ["HTML", "RSS"]  # default = ["HTML", "RSS"]
   # <domain>/tags/mytag/atom.xml, <domain>/categories/mycat/atom.xml
@@ -359,6 +362,18 @@ pygmentsStyle = "solarized-dark"
             suffixes = ["xml"]
 
 [outputFormats]
+        [outputFormats.llms]
+                mediaType = "text/plain"
+                baseName = "llms"
+                isPlainText = true
+                notAlternative = true
+                rel = "alternate"
+        [outputFormats.llmsfull]
+                mediaType = "text/plain"
+                baseName = "llms-full"
+                isPlainText = true
+                notAlternative = true
+                rel = "alternate"
         [outputFormats.Atom]
                 mediaType = "application/atom"
                 baseName = "index"

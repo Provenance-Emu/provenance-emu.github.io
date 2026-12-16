@@ -1,0 +1,11 @@
+{{- $pages := partial "llms-pages.html" . -}}
+# Provenance
+
+> {{ site.Params.description }}
+{{ range $pages }}{{ if .Plain }}
+## {{ .Title }}
+
+Source: {{ .Permalink }}
+
+{{ .Plain | htmlUnescape }}
+{{ end }}{{ end -}}
