@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11670",
-          "marketingVersion": "3.4.0-alpha.20261216.ae4fdd7",
+          "buildVersion": "11671",
+          "marketingVersion": "3.4.0-alpha.20261216.e001dff",
           "date": "2026-12-16",
-          "localizedDescription": "Alpha build ae4fdd7 · 2026-12-16\n\nChanges in this build:\n• chore(changelog): absorb 1 pending fragment(s) (#4040)\n• [Agent] feat(telemetry): report one performance summary per play session (#4036)\n• fix(privacy): cancel uploads already running when Share Diagnostics is turned off\n• fix(privacy): refuse Sentry uploads once Share Diagnostics is off\n• feat(privacy): add Share Diagnostics opt-out for Sentry reports\n• fix: stop Sentry screenshots hanging the main thread (#4029)\n• [Agent] fix: pick the first valid Atari ST TOS image (#4033)\n• chore(changelog): absorb 1 pending fragment(s) (#4039)\n• [Agent] fix: keep custom artwork when clearing the artwork cache (#4032)\n• [Agent] fix: keep SNES aspect ratio stable in hi-res modes (#4034)\n• fix(importer): stop mirroring imports into a SwiftData store in the App Group (#4031)\n• [Agent] test: cover the game import pipeline and fix four bugs it exposed (#4037)\n• docs: use 2013 as the project start date in the README (#4030)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build e001dff · 2026-12-16\n\nChanges in this build:\n• Update the Plus prices in the README (#4041)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 797999552,
+          "size": 798046326,
           "minOSVersion": "17.0"
         }
       ],
