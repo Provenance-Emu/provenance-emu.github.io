@@ -1775,57 +1775,80 @@ footer .socialIcon a:hover {
 
 /* ========================================
    Site Status Page
+   Dark by default to match the site; [data-theme="light"] swaps the tokens.
    ======================================== */
+
+.site-status {
+  --st-card-bg:    #111128;
+  --st-card-hover: rgba(250,51,153,0.30);
+  --st-border:     rgba(255,255,255,0.08);
+  --st-rule:       rgba(255,255,255,0.10);
+  --st-title:      #ffffff;
+  --st-text:       rgba(255,255,255,0.80);
+  --st-muted:      rgba(255,255,255,0.55);
+  --st-good:       #34d399;
+  --st-ok:         #fbbf24;
+  --st-bad:        #f87171;
+  --st-unknown:    rgba(255,255,255,0.35);
+  --st-good-bg:    rgba(16,185,129,0.10);
+  --st-good-line:  rgba(16,185,129,0.35);
+  --st-warn-bg:    rgba(245,158,11,0.10);
+  --st-warn-line:  rgba(245,158,11,0.35);
+}
+
+.section.site-status { padding-top: 40px; }
+
+[data-theme="light"] .site-status {
+  --st-card-bg:    #ffffff;
+  --st-card-hover: rgba(250,51,153,0.35);
+  --st-border:     #e8ecf8;
+  --st-rule:       #e8ecf8;
+  --st-title:      #1a202c;
+  --st-text:       #333333;
+  --st-muted:      #6b7280;
+  --st-good:       #276749;
+  --st-ok:         #92400e;
+  --st-bad:        #9b2c2c;
+  --st-unknown:    #94a3b8;
+  --st-good-bg:    #f0fff4;
+  --st-good-line:  #9ae6b4;
+  --st-warn-bg:    #fffbeb;
+  --st-warn-line:  #fbd38d;
+}
 
 /* Overall status banner */
 .status-banner {
   border-radius: var(--border-radius);
   padding: 1rem 1.5rem;
   border: 1px solid transparent;
+  color: var(--st-text);
 }
 
-.status-banner-pass {
-  background: #f0fff4;
-  border-color: #9ae6b4;
-  color: #276749;
-}
-
-.status-banner-warn {
-  background: #fffbeb;
-  border-color: #fbd38d;
-  color: #744210;
-}
+.status-banner strong { color: var(--st-title); }
+.status-banner-pass { background: var(--st-good-bg); border-color: var(--st-good-line); }
+.status-banner-warn { background: var(--st-warn-bg); border-color: var(--st-warn-line); }
 
 .status-run-link {
-  color: inherit;
-  opacity: 0.8;
+  color: #FA3399;
   text-decoration: underline;
 }
 
-.status-run-link:hover {
-  opacity: 1;
-}
+.status-run-link:hover { color: #ff66b3; }
 
 /* Overall pass/fail badge */
 .status-badge {
   display: inline-block;
   padding: 0.35rem 0.9rem;
   border-radius: 20px;
+  border: 1px solid currentColor;
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
-.status-badge-pass {
-  background: #c6f6d5;
-  color: #22543d;
-}
-
-.status-badge-warn {
-  background: #feebc8;
-  color: #7b341e;
-}
+.status-badge-pass { color: var(--st-good); background: var(--st-good-bg); }
+.status-badge-warn { color: var(--st-ok);   background: var(--st-warn-bg); }
 
 /* Section titles */
 .status-section-title {
@@ -1833,114 +1856,110 @@ footer .socialIcon a:hover {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #a0aec0;
-  border-bottom: 2px solid #e8ecf8;
+  color: var(--st-title);
+  border-bottom: 1px solid var(--st-rule);
   padding-bottom: 0.6rem;
   margin-bottom: 1.25rem;
 }
 
-/* Lighthouse score cards */
-.status-score-card {
-  background: #fff;
+.site-status .status-note {
+  color: var(--st-muted);
+  font-size: 0.875rem;
+}
+
+/* Score and check cards */
+.status-score-card,
+.status-check-card {
+  background: var(--st-card-bg);
+  border: 1px solid var(--st-border);
   border-radius: var(--border-radius);
   box-shadow: var(--shadow-sm);
-  border: 1px solid #f0f4ff;
-  border-top: 5px solid transparent;
+  height: 100%;
+}
+
+.status-score-card {
+  border-top: 4px solid var(--st-unknown);
   padding: 1.75rem 1rem 1.25rem;
   text-align: center;
-  height: 100%;
-  transition: var(--transition-smooth);
+  transition: transform .2s ease, border-color .2s ease;
 }
 
 .status-score-card:hover {
-  box-shadow: var(--shadow-md);
+  border-color: var(--st-card-hover);
   transform: translateY(-2px);
 }
 
-.status-score-card.score-good  { border-top-color: #38a169; }
-.status-score-card.score-ok    { border-top-color: #d69e2e; }
-.status-score-card.score-bad   { border-top-color: #e53e3e; }
-.status-score-card.score-unknown { border-top-color: #cbd5e0; }
+.status-score-card.score-good    { border-top-color: var(--st-good); }
+.status-score-card.score-ok      { border-top-color: var(--st-ok); }
+.status-score-card.score-bad     { border-top-color: var(--st-bad); }
+.status-score-card.score-unknown { border-top-color: var(--st-unknown); }
 
 .status-score-number {
   font-size: 3rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1;
   margin-bottom: 0.4rem;
 }
 
-.score-good  .status-score-number { color: #276749; }
-.score-ok    .status-score-number { color: #744210; }
-.score-bad   .status-score-number { color: #9b2c2c; }
-.score-unknown .status-score-number { color: #a0aec0; }
+.score-good    .status-score-number { color: var(--st-good); }
+.score-ok      .status-score-number { color: var(--st-ok); }
+.score-bad     .status-score-number { color: var(--st-bad); }
+.score-unknown .status-score-number { color: var(--st-title); }
 
-.status-score-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #4a5568;
-  margin-bottom: 0.2rem;
-}
-
-.status-score-threshold {
-  font-size: 0.72rem;
-  color: #a0aec0;
-}
-
-/* Quality check cards */
-.status-check-card {
-  background: #fff;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid #f0f4ff;
-  border-left: 5px solid transparent;
-  padding: 1.5rem;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.status-check-card.score-good  { border-left-color: #38a169; }
-.status-check-card.score-ok    { border-left-color: #d69e2e; }
-.status-check-card.score-bad   { border-left-color: #e53e3e; }
-.status-check-card.score-unknown { border-left-color: #cbd5e0; }
-
-.status-check-icon {
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
+.status-score-label,
 .status-check-title {
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #718096;
+  color: var(--st-text);
+  margin-bottom: 0.2rem;
 }
+
+.status-score-threshold,
+.status-check-sub {
+  font-size: 0.75rem;
+  color: var(--st-muted);
+}
+
+.status-check-card {
+  border-left: 4px solid var(--st-unknown);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.status-check-card.score-good    { border-left-color: var(--st-good); }
+.status-check-card.score-ok      { border-left-color: var(--st-ok); }
+.status-check-card.score-bad     { border-left-color: var(--st-bad); }
+.status-check-card.score-unknown { border-left-color: var(--st-unknown); }
+
+.status-check-icon { font-size: 1.5rem; line-height: 1; }
 
 .status-check-value {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #1a202c;
+  color: var(--st-title);
 }
 
-.status-check-sub {
-  font-size: 0.72rem;
-  color: #a0aec0;
-  margin-top: auto;
-}
+.status-check-sub { margin-top: auto; }
+
+/* Search rankings table */
+.site-status .table { color: var(--st-text); }
+.site-status .rank-good { color: var(--st-good); font-weight: 700; }
+.site-status .rank-ok   { color: var(--st-ok); }
+.site-status .rank-bad  { color: var(--st-bad); }
 
 /* Legend */
 .status-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
-  font-size: 0.78rem;
-  color: #718096;
+  font-size: 0.8rem;
+  color: var(--st-muted);
   padding-top: 1.5rem;
-  border-top: 1px solid #e8ecf8;
+  border-top: 1px solid var(--st-rule);
   margin-top: 1rem;
 }
 
@@ -1957,10 +1976,10 @@ footer .socialIcon a:hover {
   flex-shrink: 0;
 }
 
-.dot-good    { background: #38a169; }
-.dot-ok      { background: #d69e2e; }
-.dot-bad     { background: #e53e3e; }
-.dot-unknown { background: #cbd5e0; }
+.dot-good    { background: var(--st-good); }
+.dot-ok      { background: var(--st-ok); }
+.dot-bad     { background: var(--st-bad); }
+.dot-unknown { background: var(--st-unknown); }
 
 
 /* ========================================
