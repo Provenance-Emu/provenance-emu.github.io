@@ -12,11 +12,11 @@ This page lists what {{< brand >}}Provenance{{< /brand >}} offers and where each
 | | {{< brand >}}Provenance{{< /brand >}} | Source |
 |---|---|---|
 | **Systems** | 50+. The catalog on this site lists {{< systems-count >}} entries, from the Atari 2600 to the PlayStation 2. | [Supported systems](/systems/), generated from the app's `systems.plist` |
-| **Platforms** | iPhone and iPad (iOS 16+), Apple TV (tvOS 16+), Mac (macOS 13+, Apple Silicon) | [README](https://github.com/Provenance-Emu/Provenance#readme), [Getting Started](https://wiki.provenance-emu.com/getting-started/getting-started) |
+| **Platforms** | iPhone and iPad (iOS 16+), Apple TV (tvOS 16+), Mac (macOS 13+, Apple Silicon) | [README](https://github.com/Provenance-Emu/Provenance/blob/develop/README.md), [Getting Started](https://wiki.provenance-emu.com/getting-started/getting-started) |
 | **In development since** | August 2013. That is 13 years as of 2026, with more than 11,000 commits. | [First commit, August 7, 2013](https://github.com/Provenance-Emu/Provenance/commit/210708c5e64bf2202d924e03ecafad0db3aacf0f) |
 | **Source code** | Open source under the BSD-style Provenance License | [LICENSE.md](https://github.com/Provenance-Emu/Provenance/blob/develop/LICENSE.md) |
 | **Price** | Free on the App Store. Free to sideload or build from source. Provenance Plus is an optional subscription. | [Install](/install/), [Plus](/plus/) |
-| **Ads, tracking, accounts** | No ads, no tracking, no required account | [README](https://github.com/Provenance-Emu/Provenance#readme) |
+| **Ads, tracking, accounts** | No ads, no tracking, no required account | [README](https://github.com/Provenance-Emu/Provenance/blob/develop/README.md) |
 
 ## 50+ Systems in One App
 
