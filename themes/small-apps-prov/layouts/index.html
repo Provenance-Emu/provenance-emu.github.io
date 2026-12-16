@@ -37,13 +37,14 @@
 			</div>
 			<div class="col-md-6 order-1 order-md-2">
 				<div class="homepage-hero-captures">
-					{{ with .supportingImage }}
-					<img class="homepage-hero-secondary" src="{{ .image | relURL }}" alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async" fetchpriority="low">
+					{{ with .supportingImage }}{{ $img := . }}
+					<img class="homepage-hero-secondary" src="{{ .image | relURL }}"{{ with partial "img-srcset.html" (dict "image" $img.image "width" $img.width) }} srcset="{{ . }}" sizes="(min-width: 1200px) 270px, (min-width: 992px) 214px, 160px"{{ end }} alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async" fetchpriority="low">
 					{{ end }}
-					{{ with .skinImage }}
-					<img class="homepage-hero-skin" src="{{ .image | relURL }}" alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async" fetchpriority="low">
+					{{ with .skinImage }}{{ $img := . }}
+					<img class="homepage-hero-skin" src="{{ .image | relURL }}"{{ with partial "img-srcset.html" (dict "image" $img.image "width" $img.width) }} srcset="{{ . }}" sizes="(min-width: 1200px) 270px, (min-width: 992px) 214px, 160px"{{ end }} alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async" fetchpriority="low">
 					{{ end }}
-					<img class="homepage-hero-main" src="{{ .image | relURL }}" alt="{{ .imageDescription }}" width="{{ .imageWidth }}" height="{{ .imageHeight }}" fetchpriority="high">
+					{{ $banner := . }}
+					<img class="homepage-hero-main" src="{{ .image | relURL }}"{{ with partial "img-srcset.html" (dict "image" $banner.image "width" $banner.imageWidth) }} srcset="{{ . }}" sizes="(min-width: 1200px) 215px, (min-width: 992px) 171px, 130px"{{ end }} alt="{{ .imageDescription }}" width="{{ .imageWidth }}" height="{{ .imageHeight }}" fetchpriority="high">
 				</div>
 			</div>
 			{{ end }}
@@ -64,7 +65,7 @@
 			{{ range .captures }}
 			<figure>
 				<a href="{{ .image | relURL }}">
-					<img src="{{ .image | relURL }}" alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
+					<img src="{{ .image | relURL }}"{{ with partial "img-srcset.html" (dict "image" .image "width" .width) }} srcset="{{ . }}" sizes="auto, (min-width: 1200px) 400px, (min-width: 768px) 30vw, 45vw"{{ end }} alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
 				</a>
 				<figcaption>{{ .label }}</figcaption>
 			</figure>
@@ -91,7 +92,7 @@
 					<p>{{ .caption }}</p>
 				</figcaption>
 				<a href="{{ .image | relURL }}">
-					<img src="{{ .image | relURL }}" alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
+					<img src="{{ .image | relURL }}"{{ with partial "img-srcset.html" (dict "image" .image "width" .width) }} srcset="{{ . }}" sizes="auto, (min-width: 1200px) 400px, (min-width: 768px) 30vw, 45vw"{{ end }} alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
 				</a>
 			</figure>
 			{{ end }}
@@ -110,7 +111,7 @@
 				{{ "<!-- Feature mockup -->" | safeHTML }}
 				<div class="image-content">
 					<a href="{{ .image | relURL }}">
-						<img class="img-fluid homepage-skin-capture" src="{{ .image | relURL }}" alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
+						<img class="img-fluid homepage-skin-capture" src="{{ .image | relURL }}"{{ with partial "img-srcset.html" (dict "image" .image "width" .width) }} srcset="{{ . }}" sizes="auto, 256px"{{ end }} alt="{{ .description }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
 					</a>
 				</div>
 			</div>
@@ -172,7 +173,7 @@
 {{ if .Site.Data.homegallery }}
 {{ $gallery := .Site.Data.homegallery }}
 <section id="screenshots" class="section bg-light homepage-media-gallery" aria-labelledby="screenshots-heading">
-	<link rel="stylesheet" href="{{ "web-media/0.2.0/gallery.css" | relURL }}">
+	{{/* gallery.css is in the homepage CSS bundle (provenance-dark head.html) */}}
 	<div class="container">
 		<div class="text-center mb-4">
 			<h2 id="screenshots-heading" class="font-weight-bold mb-3">{{ $gallery.title }}</h2>

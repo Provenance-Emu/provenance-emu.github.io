@@ -28,11 +28,11 @@
         <div class="col">
           {{ if .last_updated }}
           <p class="mb-0">
-            Last audited <strong>{{ .last_updated }}</strong>
+            Last audited <strong><time datetime="{{ .last_updated }}">{{ (time .last_updated).UTC.Format "Jan 2, 2006 · 15:04 UTC" }}</time></strong>
             {{ if .run_url }}· <a href="{{ .run_url }}" target="_blank" rel="noopener noreferrer" class="status-run-link">View Actions run →</a>{{ end }}
           </p>
           {{ else }}
-          <p class="mb-0 text-muted">No audit data yet — run the <strong>Site Audit</strong> workflow to populate this page.</p>
+          <p class="mb-0 status-note">No audit data yet — run the <strong>Site Audit</strong> workflow to populate this page.</p>
           {{ end }}
         </div>
         <div class="col-auto">
@@ -49,7 +49,7 @@
     <div class="row mb-2">
       <div class="col-12">
         <h3 class="status-section-title">Lighthouse Scores</h3>
-        <p class="text-muted mb-4" style="font-size:0.875rem;">Measured on the homepage. Scores of 0 indicate the audit has not run yet.</p>
+        <p class="status-note mb-4">Measured on the homepage. Scores of 0 indicate the audit has not run yet.</p>
       </div>
     </div>
 
@@ -159,12 +159,12 @@
       <div class="col-12">
         <h3 class="status-section-title">Search Rankings</h3>
         {{ if .enabled }}
-        <p class="text-muted mb-4" style="font-size:0.875rem;">
+        <p class="status-note mb-4">
           Top queries driving impressions over the last 28 days ({{ .date_range }}).
           Source: Google Search Console.
         </p>
         {{ else }}
-        <p class="text-muted mb-2" style="font-size:0.875rem;">
+        <p class="status-note mb-2">
           Connect Google Search Console to track organic search rankings.
           Add a <code>GSC_SERVICE_ACCOUNT_JSON</code> secret to enable.
         </p>
@@ -193,7 +193,7 @@
     {{ if .top_queries }}
     <div class="row mb-5">
       <div class="col-12">
-        <table class="table table-sm" style="font-size:0.85rem;">
+        <table class="table table-sm">
           <thead>
             <tr>
               <th>Query</th>
@@ -208,9 +208,9 @@
             <tr>
               <td>{{ .query }}</td>
               <td class="text-center">
-                {{ if le .position 10.0 }}<strong style="color:#28a745;">{{ .position }}</strong>
-                {{ else if le .position 20.0 }}<span style="color:#ffc107;">{{ .position }}</span>
-                {{ else }}<span style="color:#dc3545;">{{ .position }}</span>{{ end }}
+                {{ if le .position 10.0 }}<span class="rank-good">{{ .position }}</span>
+                {{ else if le .position 20.0 }}<span class="rank-ok">{{ .position }}</span>
+                {{ else }}<span class="rank-bad">{{ .position }}</span>{{ end }}
               </td>
               <td class="text-center">{{ .impressions }}</td>
               <td class="text-center">{{ .clicks }}</td>
@@ -229,8 +229,8 @@
 
     <div class="row">
       <div class="col-12 text-center py-5">
-        <p class="text-muted">No audit data available yet.</p>
-        <p class="text-muted">Run the <strong>Site Audit</strong> workflow in GitHub Actions to populate this page.</p>
+        <p class="status-note">No audit data available yet.</p>
+        <p class="status-note">Run the <strong>Site Audit</strong> workflow in GitHub Actions to populate this page.</p>
         <a href="https://github.com/Provenance-Emu/provenance-emu.github.io/actions/workflows/site-audit.yml"
            target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">
           Open GitHub Actions &rarr;
