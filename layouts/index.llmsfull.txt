@@ -1,11 +1,43 @@
+{{- /* Plain text of every page /llms.txt lists. Pages whose visible text
+       comes from a list template and site data (FAQ, Plus) have no .Plain:
+       their data is written out here, and any other such page gets its
+       description. Kept inline: a partial would run as an HTML template and
+       escape the text. */ -}}
 {{- $pages := partial "llms-pages.html" . -}}
 # Provenance
 
 > {{ site.Params.description }}
-{{ range $pages }}{{ if .Plain }}
+{{ range $pages }}
 ## {{ .Title }}
 
 Source: {{ .Permalink }}
 
+{{- if .Plain -}}
 {{ .Plain | htmlUnescape }}
-{{ end }}{{ end -}}
+{{- else if eq .Section "faq" -}}
+{{ range site.Data.faq.faq }}
+### {{ .title | plainify | htmlUnescape }}
+{{ range .faqList }}
+Q: {{ .question | plainify | htmlUnescape }}
+A: {{ .answer | plainify | htmlUnescape }}
+{{ end }}{{ end }}
+{{- else if eq .Section "plus" -}}
+{{ with site.Data.plus }}{{ with .hero }}{{ .description | plainify | htmlUnescape }}
+{{ end }}{{ with .features }}
+### {{ .title | plainify | htmlUnescape }}
+{{ range .feature }}
+- {{ .title | plainify | htmlUnescape }}: {{ .description | plainify | htmlUnescape }}{{ end }}
+{{ end }}{{ with .pricing }}
+### {{ .title | plainify | htmlUnescape }}
+{{ range .plans }}
+- {{ .name | plainify | htmlUnescape }}: {{ .price | plainify | htmlUnescape }}{{ with .period }} {{ . | plainify | htmlUnescape }}{{ end }}{{ with .description }}. {{ . | plainify | htmlUnescape }}{{ end }}{{ end }}
+{{ end }}{{ with .faq }}
+### {{ .title | plainify | htmlUnescape }}
+{{ range .items }}
+Q: {{ .question | plainify | htmlUnescape }}
+A: {{ .answer | plainify | htmlUnescape }}
+{{ end }}{{ end }}{{ end }}
+{{- else -}}
+{{ .Description | plainify | htmlUnescape }}
+{{- end -}}
+{{ end -}}
