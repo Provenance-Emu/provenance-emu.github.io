@@ -1899,11 +1899,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "buildVersion": "1317",
-          "date": "2026-12-16T10:00:08.288Z",
+          "buildVersion": "1319",
+          "date": "2026-12-17T04:22:23.646Z",
           "localizedDescription": "Rolling CI alpha from GitHub Releases. Unsigned; replaced on every successful default-branch or develop build.",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1317.ipa",
-          "size": 146106479,
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1319.ipa",
+          "size": 146106461,
           "minOSVersion": "17.0",
           "platform": "iOS",
           "isBeta": true
