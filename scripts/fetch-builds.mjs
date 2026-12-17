@@ -51,7 +51,7 @@ const PRODUCTS = [
     assets: /\.ipa$/i,
   },
   {
-    key: 'jaguar', name: 'Virtual Jaguar libretro', site: 'https://jaguar.provenance-emu.com/',
+    key: 'jaguar', name: 'Virtual Jaguar libretro', site: 'https://virtualjaguar.org/',
     tagline: 'Atari Jaguar core for RetroArch and Provenance, plus a desktop app for macOS, Windows and Linux',
     // The nightly carries the desktop app packages (VirtualJaguar-nightly-*); tagged
     // releases list the iOS/tvOS core dylibs and, from the app's first tagged release, the

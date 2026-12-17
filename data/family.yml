@@ -19,7 +19,7 @@ family:
     tagline: "Dreamcast emulator for iOS and tvOS"
   - key: jaguar
     name: "Virtual Jaguar libretro"
-    url: "https://jaguar.provenance-emu.com/"
+    url: "https://virtualjaguar.org/"
     tagline: "Atari Jaguar core for RetroArch and Provenance, plus a desktop app for macOS, Windows and Linux"
   - key: emulation-server
     name: "Emulation Server"

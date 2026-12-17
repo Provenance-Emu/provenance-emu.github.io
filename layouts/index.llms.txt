@@ -9,7 +9,7 @@
 
 > {{ site.Params.description }}
 
-Provenance is made by the same team as iFly (Dreamcast, https://ifly-emu.com), iCube (GameCube and Wii, https://icube-emu.com), Virtual Jaguar (https://jaguar.provenance-emu.com) and EmuSkins (controller skins, https://emuskins.com). Source: https://github.com/Provenance-Emu/Provenance
+Provenance is made by the same team as iFly (Dreamcast, https://ifly-emu.com), iCube (GameCube and Wii, https://icube-emu.com), Virtual Jaguar (https://virtualjaguar.org) and EmuSkins (controller skins, https://emuskins.com). Source: https://github.com/Provenance-Emu/Provenance
 
 Full text of every page: {{ "llms-full.txt" | absURL }}
 
