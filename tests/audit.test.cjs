@@ -123,3 +123,24 @@ test('missing measurements preserve issues, a failing audit retries, recovery cl
   await run(github,context,{env},require);
   assert.deepEqual(calls.slice(2), ['comment','closed']);
 });
+
+test('missing scores preserve the latest fetched report while other status fields refresh', () => {
+  const commit = workflow('site-audit')['update-status'].steps.find(s => s.name === 'Commit status update');
+  const root = fs.mkdtempSync(join(dir, 'status-'));
+  fs.mkdirSync(join(root, 'data'));
+  const file = join(root, 'data/status.json');
+  const save = value => fs.writeFileSync(file, JSON.stringify(value));
+  const latest = {performance:91, report_url:'latest'};
+  fs.writeFileSync(join(root,'latest.json'), JSON.stringify({lighthouse:latest}));
+  for (const PERF of ['', '0', '72']) {
+    const generated = {performance:Number(PERF)};
+    save({lighthouse:generated, html_check:{passed:true}});
+    const script = commit.run.replaceAll('/tmp/status_generated.json', 'generated.json');
+    execFileSync('bash', ['-ec', `
+      git() { if [[ "$1" == reset ]]; then cp latest.json data/status.json; fi; }
+      ${script}`], {cwd:root, env:{...process.env, PERF}});
+    assert.deepEqual(JSON.parse(fs.readFileSync(file)), {
+      lighthouse:PERF ? generated : latest, html_check:{passed:true},
+    });
+  }
+});
