@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11691",
-          "marketingVersion": "3.4.0-alpha.20261219.483a38a",
+          "buildVersion": "11692",
+          "marketingVersion": "3.4.0-alpha.20261219.4c56e2f",
           "date": "2026-12-19",
-          "localizedDescription": "Alpha build 483a38a · 2026-12-19\n\nChanges in this build:\n• Use MacDesktopKit from its own repo (#4056)\n• feat: Catalyst libretro cores, runtime JIT, window resizing and keyboard controls (#4061)\n• [Agent] build(deps): update shared packages (#4060)\n• [Agent] chore: pin Unrar.swift to 0.5.5 (#4059)\n• [Agent] build(deps): update Sentry Cocoa to 9.37.1 (#4058)\n• chore(changelog): absorb 1 pending fragment(s) (#4057)\n• feat(mac): keyboard shortcuts in the library (⌘F, Page Up/Down, Home/End, Esc) (#4052)\n• [Agent] build: add Mac Catalyst internal TestFlight lane (#4054)\n• [Agent] build(deps): update shared packages (#4055)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 4c56e2f · 2026-12-19\n\nChanges in this build:\n• bump dolphin\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 798918314,
+          "size": 798273687,
           "minOSVersion": "17.0"
         }
       ],
