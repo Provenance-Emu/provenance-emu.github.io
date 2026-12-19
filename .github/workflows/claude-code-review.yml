@@ -43,23 +43,3 @@ jobs:
           allowed_bots: '*'
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
 
-
-      - name: Diagnose review service failure
-        if: failure() && steps.claude-review.outcome == 'failure'
-        env:
-          EXECUTION_FILE: ${{ steps.claude-review.outputs.execution_file }}
-        run: |
-          # Only report fixed categories. Execution output can contain private context.
-          log="${EXECUTION_FILE:-$RUNNER_TEMP/claude-execution-output.json}"
-          reason="Unknown Claude execution error"
-          if [[ -f "$log" ]]; then
-            if grep -Eqi 'invalid.*(token|key)|token.*expired|authentication_error|unauthorized|please run /login|not logged in' "$log"; then
-              reason="Claude authentication failed. Check CLAUDE_CODE_OAUTH_TOKEN."
-            elif grep -Eqi 'rate.limit|usage.limit|hit your limit|out of.*usage|quota|extra usage|credit balance|resets [0-9]' "$log"; then
-              reason="Claude usage or rate limit reached. Check account limits before retrying."
-            elif grep -Eqi 'overloaded_error|service unavailable|internal.server.error' "$log"; then
-              reason="Claude service unavailable. Retry the review."
-            fi
-          fi
-          echo "::error::$reason"
-          echo "$reason" >> "$GITHUB_STEP_SUMMARY"
