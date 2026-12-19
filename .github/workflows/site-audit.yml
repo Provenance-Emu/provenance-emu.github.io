@@ -20,6 +20,17 @@ permissions:
   pull-requests: write
 
 jobs:
+  automation-tests:
+    name: Audit automation tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npx --yes --package=@lhci/cli@0.13.0 -- node --test tests/audit.test.cjs
+
 
   # ──────────────────────────────────────────────────────────
   # HTML & Link Check — runs on every trigger
@@ -178,85 +189,14 @@ jobs:
           configPath: .lighthouserc.yml
           temporaryPublicStorage: true
 
-      - name: Extract scores from LHR JSON
+      # The action can swallow an assertion process crash. Require the actual results.
+      - name: Validate Lighthouse assertions and extract scores
         id: scores
+        env:
+          RESULTS_PATH: ${{ steps.lhci.outputs.resultsPath }}
+          LINKS: ${{ steps.lhci.outputs.links }}
         run: |
-          # treosh/lighthouse-ci-action stores results at resultsPath (default .lighthouseci/)
-          RESULTS_PATH="${{ steps.lhci.outputs.resultsPath }}"
-          SEARCH_DIR="${RESULTS_PATH:-.lighthouseci}"
-          # Fallback: search broader workspace
-          if [ -z "$(find "$SEARCH_DIR" -name "lhr-*.json" 2>/dev/null | head -1)" ]; then
-            SEARCH_DIR="."
-          fi
-          # Collect all LHRs for the homepage URL (3 runs → 3 files)
-          HOMEPAGE_LHRS=()
-          for f in $(find "$SEARCH_DIR" -maxdepth 6 -name "lhr-*.json" 2>/dev/null); do
-            URL_IN_LHR=$(jq -r '.requestedUrl // .finalUrl // ""' "$f" 2>/dev/null)
-            if [[ "$URL_IN_LHR" == "https://provenance-emu.com" || "$URL_IN_LHR" == "https://provenance-emu.com/" ]]; then
-              HOMEPAGE_LHRS+=("$f")
-            fi
-          done
-          # Fallback to all LHRs if homepage-specific ones not found
-          if [ "${#HOMEPAGE_LHRS[@]}" -eq 0 ]; then
-            while IFS= read -r line; do HOMEPAGE_LHRS+=("$line"); done \
-              < <(find "$SEARCH_DIR" -maxdepth 6 -name "lhr-*.json" 2>/dev/null)
-          fi
-          if [ "${#HOMEPAGE_LHRS[@]}" -eq 0 ]; then
-            echo "No LHR file found, using zeros"
-            echo "performance=0" >> $GITHUB_OUTPUT
-            echo "accessibility=0" >> $GITHUB_OUTPUT
-            echo "best_practices=0" >> $GITHUB_OUTPUT
-            echo "seo=0" >> $GITHUB_OUTPUT
-            echo "report_url=" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-          echo "Found ${#HOMEPAGE_LHRS[@]} homepage LHR(s): ${HOMEPAGE_LHRS[*]}"
-          # Compute median across runs, discarding outliers >2 std deviations from mean
-          median_filtered() {
-            local cat="$1"; shift
-            python3 - "$cat" "$@" <<'PYEOF'
-          import sys, json, math
-          cat = sys.argv[1]
-          files = sys.argv[2:]
-          scores = []
-          for f in files:
-            try:
-              with open(f) as fh:
-                d = json.load(fh)
-              v = d.get("categories", {}).get(cat, {}).get("score")
-              if v is not None:
-                scores.append(round(v * 100))
-            except Exception:
-              pass
-          if not scores:
-            print(0); sys.exit(0)
-          if len(scores) >= 3:
-            mean = sum(scores) / len(scores)
-            variance = sum((x - mean) ** 2 for x in scores) / len(scores)
-            std = math.sqrt(variance)
-            if std > 0:
-              filtered = [x for x in scores if abs(x - mean) <= 2 * std]
-              if filtered:
-                scores = filtered
-          scores.sort()
-          mid = len(scores) // 2
-          if len(scores) % 2 == 1:
-            print(scores[mid])
-          else:
-            print(round((scores[mid - 1] + scores[mid]) / 2))
-          PYEOF
-          }
-          PERF=$(median_filtered "performance"    "${HOMEPAGE_LHRS[@]}")
-          A11Y=$(median_filtered "accessibility"  "${HOMEPAGE_LHRS[@]}")
-          BP=$(median_filtered   "best-practices" "${HOMEPAGE_LHRS[@]}")
-          SEO=$(median_filtered  "seo"            "${HOMEPAGE_LHRS[@]}")
-          echo "Scores (median, outliers filtered): perf=$PERF a11y=$A11Y bp=$BP seo=$SEO"
-          echo "performance=$PERF" >> $GITHUB_OUTPUT
-          echo "accessibility=$A11Y" >> $GITHUB_OUTPUT
-          echo "best_practices=$BP" >> $GITHUB_OUTPUT
-          echo "seo=$SEO" >> $GITHUB_OUTPUT
-          # Parse report URL for the homepage from links output
-          LINKS='${{ steps.lhci.outputs.links }}'
+          python3 scripts/lighthouse-scores.py "${RESULTS_PATH:-.lighthouseci}/assertion-results.json" >> "$GITHUB_OUTPUT"
           REPORT_URL=$(echo "$LINKS" | python3 -c "
           import json, sys
           try:
@@ -287,7 +227,9 @@ jobs:
           echo "| Best Practices | ${B:-–} | $(score_icon $B 80) |" >> $GITHUB_STEP_SUMMARY
           echo "| SEO            | ${S:-–} | $(score_icon $S 90) |" >> $GITHUB_STEP_SUMMARY
           URL="${{ steps.scores.outputs.report_url }}"
-          [ -n "$URL" ] && echo "" >> $GITHUB_STEP_SUMMARY && echo "[View full Lighthouse report]($URL)" >> $GITHUB_STEP_SUMMARY
+          if [[ -n "$URL" ]]; then
+            echo "[View full Lighthouse report]($URL)" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       # The temporary-storage report renders client-side, so agents fetching it
       # see an empty page (#180). Turn the raw LHRs into Markdown that the audit
@@ -482,6 +424,8 @@ jobs:
           PYEOF
 
       - name: Commit status update
+        env:
+          PERF: ${{ needs.lighthouse.outputs.performance }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -491,7 +435,14 @@ jobs:
           # (both concurrent runs write status.json; rebase would conflict)
           git fetch origin main
           git reset --hard origin/main
-          cp /tmp/status_generated.json data/status.json
+          # Preserve scores from the fetched base, which can be newer than checkout.
+          if [[ -z "$PERF" ]]; then
+            jq --slurpfile base data/status.json '.lighthouse = $base[0].lighthouse' \
+              /tmp/status_generated.json > data/status.json.new
+            mv data/status.json.new data/status.json
+          else
+            cp /tmp/status_generated.json data/status.json
+          fi
           git add data/status.json
           git diff --staged --quiet || git commit -m "chore: update site audit status"
           git push
@@ -575,7 +526,8 @@ jobs:
             const lighthouseCheck = (key, category, label, name, threshold, hint) => ({
               labels: ['audit', category],
               title: `[Fix] Lighthouse ${name} score below threshold`,
-              failing: num(key) > 0 && num(key) < threshold,
+              available: !!process.env[key],
+              failing: num(key) < threshold,
               body: [
                 `## Lighthouse ${label} Score Below Threshold`,
                 `Current score: **${num(key)}/100** (threshold: ${threshold}, median of 3 runs on the homepage)`,
@@ -596,6 +548,7 @@ jobs:
               {
                 labels: ['audit', 'html-check'],
                 title:  '[Fix] HTML / link check failures',
+                available: process.env.HTML_PASSED === 'true' || num('HTML_ERRORS') > 0,
                 failing: process.env.HTML_PASSED === 'false' && num('HTML_ERRORS') > 0,
                 body: [
                   '## HTML & Link Check Failures',
@@ -642,11 +595,11 @@ jobs:
             });
 
             for (const check of checks) {
-              const existing = openIssues.find(iss => iss.title === check.title);
+              if (check.available === false) continue;
+              const existing = openIssues.find(iss => !iss.pull_request && iss.title === check.title);
               if (check.failing) {
                 if (existing) {
-                  // Refresh the data in place. Editing doesn't trigger claude.yml (it listens
-                  // for opened/assigned), so this never re-pings Claude on every audit run.
+                  // Editing alone does not trigger claude.yml.
                   console.log(`Already open, refreshing body: ${check.title}`);
                   await github.rest.issues.update({
                     owner: context.repo.owner,
@@ -654,6 +607,10 @@ jobs:
                     issue_number: existing.number,
                     body: check.body,
                   });
+                  if (check.available === true) {
+                    const retryAudit = require(process.env.GITHUB_WORKSPACE + '/scripts/audit-retry.cjs');
+                    await retryAudit(github, context.repo, existing);
+                  }
                 } else {
                   console.log(`Opening: ${check.title}`);
                   await github.rest.issues.create({

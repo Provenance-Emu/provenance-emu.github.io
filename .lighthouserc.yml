@@ -8,18 +8,10 @@ ci:
     settings:
       chromeFlags: '--no-sandbox --disable-dev-shm-usage'
   assert:
-    preset: lighthouse:no-pwa
+    includePassedAssertions: true
+    # Score regressions open issues. Missing assertion results fail the job.
     assertions:
-      # Minimum thresholds — issues will be created below these
-      categories:performance:
-        minScore: 0.70
-        aggregationMethod: median
-      categories:accessibility:
-        minScore: 0.80
-        aggregationMethod: optimistic
-      categories:best-practices:
-        minScore: 0.80
-        aggregationMethod: optimistic
-      categories:seo:
-        minScore: 0.90
-        aggregationMethod: optimistic
+      categories:performance: [warn, {minScore: 0.70, aggregationMethod: median}]
+      categories:accessibility: [warn, {minScore: 0.80, aggregationMethod: median}]
+      categories:best-practices: [warn, {minScore: 0.80, aggregationMethod: median}]
+      categories:seo: [warn, {minScore: 0.90, aggregationMethod: median}]
