@@ -28,10 +28,6 @@ on:
   pull_request_review:
     types: [submitted]
 
-concurrency:
-  group: claude-auto-pr-${{ github.event.pull_request.head.ref || github.ref_name }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
   pull-requests: write
@@ -46,6 +42,9 @@ jobs:
         github.event.review.state == 'approved' &&
         startsWith(github.event.pull_request.head.ref, 'claude/') &&
         github.event.pull_request.head.repo.full_name == github.repository)
+    concurrency:
+      group: claude-auto-pr-${{ github.event.pull_request.head.ref || github.ref_name }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -58,6 +57,7 @@ jobs:
       # Check-run names: github pages / deploy, Site Audit / HTML & Link Check,
       # Claude Code Review / claude-review.
       REQUIRED_CHECKS: |
+        Audit automation tests
         deploy
         HTML & Link Check
         claude-review
@@ -112,6 +112,7 @@ jobs:
           fi
 
           if jq -e '.isDraft or .baseRefName != "main"' <<< "$pr" > /dev/null; then
+            echo "MERGE_REASON=Held for the author because this PR is a draft or targets another base." >> "$GITHUB_ENV"
             echo "Leaving draft or non-main PR for its author."
             echo "merge=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -136,6 +137,7 @@ jobs:
             # for that push takes over. Stop before reporting its cancelled checks.
             head=$(gh pr view "$PR_URL" --json headRefOid --jq .headRefOid)
             if [[ "$head" != "$PUSH_SHA" ]]; then
+              echo "MERGE_REASON=Superseded by a newer push." >> "$GITHUB_ENV"
               echo "Branch moved to $head; the run for that push handles the merge."
               exit 0
             fi
@@ -173,10 +175,12 @@ jobs:
               exit 0
             fi
             if (( ${#missing[@]} && SECONDS > missing_deadline )); then
+              echo "MERGE_REASON=Missing required checks: ${missing[*]}" >> "$GITHUB_ENV"
               printf '::error::No check run named "%s" on this commit. Update REQUIRED_CHECKS if the job was renamed.\n' "${missing[@]}"
               exit 1
             fi
             if (( SECONDS > deadline )); then
+              echo "MERGE_REASON=Timed out waiting for ${pending[*]}" >> "$GITHUB_ENV"
               echo "::error::Timed out waiting for: ${pending[*]}"
               exit 1
             fi
@@ -193,10 +197,11 @@ jobs:
           set -euo pipefail
           # Blocking reviews: a reviewer's latest review requests changes on this commit.
           blocking=$(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/reviews?per_page=100" \
-            --jq '.[] | select(.state != "COMMENTED") | {user: .user.login, state, commit_id, id}' \
-            | jq -s --arg sha "$PUSH_SHA" \
+            --jq '.[] | select(.state != "COMMENTED" and .state != "PENDING") | {user: .user.login, state, commit_id, id}' \
+            | jq -rs --arg sha "$PUSH_SHA" \
               'group_by(.user) | map(max_by(.id)) | map(select(.state == "CHANGES_REQUESTED" and .commit_id == $sha)) | map(.user) | join(", ")')
           if [[ -n "$blocking" ]]; then
+            echo "MERGE_REASON=Held for changes requested by $blocking. Approval or a new push resumes checks." >> "$GITHUB_ENV"
             echo "::warning::Changes requested on this commit by: $blocking. Claude Review Loop has asked Claude to fix them; a new push or an approval resumes the merge."
             exit 0
           fi
@@ -205,12 +210,14 @@ jobs:
           # that push (made with the PAT) starts a new run, which checks the result.
           behind=$(gh api "repos/$REPO/compare/main...$PUSH_SHA" --jq .behind_by)
           if (( behind > 0 )); then
+            echo "MERGE_REASON=Updating from main. The new commit must pass checks again." >> "$GITHUB_ENV"
             echo "Branch is $behind commit(s) behind main; merging main in and re-checking."
             gh pr update-branch "$PR_URL" --repo "$REPO"
             exit 0
           fi
 
           gh pr merge "$PR_URL" --repo "$REPO" --squash --delete-branch --match-head-commit "$PUSH_SHA"
+          echo "MERGE_REASON=Squash-merged after all required checks passed." >> "$GITHUB_ENV"
 
       - name: Ask Claude to fix failed checks
         if: steps.checks.outputs.result == 'failed'
@@ -220,6 +227,7 @@ jobs:
           set -euo pipefail
           head=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json headRefOid --jq .headRefOid)
           if [[ "$head" != "$PUSH_SHA" ]]; then
+            echo "MERGE_REASON=Superseded by a newer push." >> "$GITHUB_ENV"
             echo "Branch moved to $head; not reporting failures for a superseded commit."
             exit 0
           fi
@@ -227,6 +235,7 @@ jobs:
           asked=$(gh api --paginate "repos/$REPO/issues/$PR_NUMBER/comments" \
             --jq "[.[] | select(.body | contains(\"$marker\"))] | length" | jq -s add)
           if (( asked >= MAX_FIX_REQUESTS )); then
+            echo "MERGE_REASON=Required checks failed. The retry limit was reached." >> "$GITHUB_ENV"
             echo "::warning::Already asked Claude $asked times; leaving PR #$PR_NUMBER for a person."
             exit 1
           fi
@@ -240,3 +249,19 @@ jobs:
             echo "$marker"
           } > "$RUNNER_TEMP/comment.md"
           gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file "$RUNNER_TEMP/comment.md"
+
+          echo "MERGE_REASON=Required checks failed. Requested fix $((asked + 1)) of $MAX_FIX_REQUESTS." >> "$GITHUB_ENV"
+
+      - name: Summarize merge decision
+        if: always()
+        env:
+          PR_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          {
+            echo "## Merge decision for \`${PUSH_SHA:0:7}\`"
+            echo "${PR_URL:-}"
+            echo "${MERGE_REASON:-Merge incomplete. See the failed or cancelled step for details.}"
+            if [[ -f "$RUNNER_TEMP/failed.txt" ]]; then
+              sed 's/^/- /' "$RUNNER_TEMP/failed.txt"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
