@@ -160,6 +160,39 @@
       ],
       "versions": [
         {
+          "version": "1.0.0+1797624023",
+          "buildVersion": "1797624023",
+          "date": "2026-12-18",
+          "localizedDescription": "iFly 1.0.0 (build 1797624023) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1797624023/iFly-1.0.0-1797624023.ipa",
+          "size": 111296276,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0+1797576549",
+          "buildVersion": "1797576549",
+          "date": "2026-12-18",
+          "localizedDescription": "iFly 1.0.0 (build 1797576549) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1797576549/iFly-1.0.0-1797576549.ipa",
+          "size": 111264271,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0+1797572265",
+          "buildVersion": "1797572265",
+          "date": "2026-12-18",
+          "localizedDescription": "iFly 1.0.0 (build 1797572265) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1797572265/iFly-1.0.0-1797572265.ipa",
+          "size": 111260629,
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
           "version": "1.0.0+1797567068",
           "buildVersion": "1797567068",
           "date": "2026-12-18",
@@ -1943,11 +1976,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "buildVersion": "1368",
-          "date": "2026-12-18T06:23:57.105Z",
+          "buildVersion": "1387",
+          "date": "2026-12-19T02:58:39.225Z",
           "localizedDescription": "Rolling CI alpha from GitHub Releases. Unsigned; replaced on every successful default-branch or develop build.",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1368.ipa",
-          "size": 146155370,
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1387.ipa",
+          "size": 146161915,
           "minOSVersion": "17.0",
           "platform": "iOS",
           "isBeta": true
