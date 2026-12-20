@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11695",
-          "marketingVersion": "3.4.0-alpha.20261220.de6657c",
+          "buildVersion": "11698",
+          "marketingVersion": "3.4.0-alpha.20261220.1f173af",
           "date": "2026-12-20",
-          "localizedDescription": "Alpha build de6657c · 2026-12-20\n\nChanges in this build:\n• build: adopt Dolphin e3e67a4469 for Wii WAD import validation (#4063)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 1f173af · 2026-12-20\n\nChanges in this build:\n• [Agent] Build and audit Catalyst cores in Tuist and TestFlight (#4064)\n• [Agent] build(deps): update shared packages (#4066)\n• docs: specify SkinKit widget styles and pause menu adoption (#4065)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 798310017,
+          "size": 798162972,
           "minOSVersion": "17.0"
         }
       ],
