@@ -255,9 +255,9 @@ Source: https://provenance-emu.com/plus/Provenance is fully functional and free 
 
 ### Simple, Transparent Pricing
 
-- Monthly: $3.99 /month. Try it out
-- Annual: $39.99 /year. Save 17% - best for regular users
-- Lifetime: $99.99 one-time. Pay once, keep forever
+- Monthly: $4.99 /month. Try it out
+- Annual: $49.99 /year. Save 17% - best for regular users
+- Lifetime: $119.99 one-time. Pay once, keep forever
 
 ### Frequently Asked Questions
 
@@ -614,7 +614,7 @@ Q: What is Provenance Plus?
 A: Provenance Plus is an optional subscription that adds iCloud sync across your devices and priority support. All emulation features, skins, and shaders are free without it.
 
 Q: Is Provenance Plus a subscription?
-A: Yes, optionally. Provenance Plus costs $3.99 per month or $39.99 per year, or you can pay $99.99 once for lifetime access. Plans are billed through the App Store.
+A: Yes, optionally. In the U.S., Provenance Plus costs $4.99 per month or $49.99 per year, or you can pay $119.99 once for lifetime access. Plans are billed through the App Store.
 
 Q: Do I need Provenance Plus to play games?
 A: No. All core emulation features — playing games, save states, controller support, all supported systems — are available for free. Provenance Plus is optional and adds extra features on top.
