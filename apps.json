@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11732",
-          "marketingVersion": "3.4.0-alpha.20261221.34231fb",
+          "buildVersion": "11738",
+          "marketingVersion": "3.4.0-alpha.20261221.e77ddef",
           "date": "2026-12-21",
-          "localizedDescription": "Alpha build 34231fb · 2026-12-21\n\nChanges in this build:\n• fix: include Catalyst-only cores in generated license manifests (#4084)\n• fix: restore iCube nightlies in the combined sideload source (#4091)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build e77ddef · 2026-12-21\n\nChanges in this build:\n• fix: protect artwork repair Realm access during suspension (#4089)\n• ci: prefer the Studio GUI runner for push archives (#4093)\n• fix: give thin libretro boot threads a 2 MiB stack (#4088)\n• feat(tvOS): Browse RetroAchievements with PVCheevos and the Siri Remote (#4085)\n• build(deps): emulator-content-server 0.1.13\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 826874361,
+          "size": 826464714,
           "minOSVersion": "17.0"
         }
       ],
