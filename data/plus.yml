@@ -117,23 +117,23 @@ comparison:
 pricing:
   enable: true
   title: "Simple, Transparent Pricing"
-  subtitle: "Choose the plan that works for you. Cancel anytime."
+  subtitle: "U.S. App Store prices. Choose a subscription or pay once for lifetime access. Prices vary by region."
   plans:
     - name: "Monthly"
-      price: "$3.99"
+      price: "$4.99"
       period: "/month"
       description: "Try it out"
       highlight: false
 
     - name: "Annual"
-      price: "$39.99"
+      price: "$49.99"
       period: "/year"
       description: "Save 17% - best for regular users"
       highlight: true
       badge: "Most Popular"
 
     - name: "Lifetime"
-      price: "$99.99"
+      price: "$119.99"
       period: "one-time"
       description: "Pay once, keep forever"
       highlight: false
