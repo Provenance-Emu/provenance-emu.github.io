@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -35,6 +36,10 @@ def urls(data):
     return sorted(seen)
 
 
+def identity(pages):
+    return hashlib.sha256(json.dumps(pages, sort_keys=True).encode()).hexdigest()
+
+
 def build(root):
     pages = {}
     for url in urls((root / "sitemap.xml").read_bytes()):
@@ -45,9 +50,17 @@ def build(root):
             path = path.with_suffix(".html")
         if not path.is_file() or not path.resolve().is_relative_to(root.resolve()) or not path.stat().st_size:
             raise ValueError("Missing or empty page: " + url)
-        pages[url] = hashlib.sha256(path.read_bytes()).hexdigest()
+        # Cloudflare rewrites HTML. Verify a per-page revision instead of
+        # comparing the response bytes with the untransformed Pages output.
+        html = re.sub(rb'<meta name="indexnow-revision" content="[a-f0-9]{64}">', b"", path.read_bytes())
+        if b"</head>" not in html:
+            raise ValueError("Missing HTML head: " + url)
+        pages[url] = hashlib.sha256(html).hexdigest()
+        tag = f'<meta name="indexnow-revision" content="{pages[url]}">'.encode()
+        path.write_bytes(html.replace(b"</head>", tag + b"</head>", 1))
     print("Validated", len(pages), "pages")
     (root / (KEY + ".txt")).write_text(KEY + "\n")
+    (root / "indexnow-version.txt").write_text(identity(pages))
     MANIFEST.write_text(json.dumps(pages, sort_keys=True))
 
 
@@ -68,13 +81,30 @@ def notify():
         return
     for attempt in range(12):
         try:
-            if live(KEY + ".txt").decode().strip() == KEY and urls(live("sitemap.xml")) == sorted(current):
+            if (live(KEY + ".txt").decode().strip() == KEY
+                    and live("indexnow-version.txt").decode().strip() == identity(current)
+                    and urls(live("sitemap.xml")) == sorted(current)):
                 break
         except (OSError, ValueError, ET.ParseError) as exc:
             print(exc)
         time.sleep(30)
     else:
         raise RuntimeError("Live proof or sitemap is stale. Retry after Pages finishes.")
+    # Recheck only stale pages on retries. Removed URLs have no new revision.
+    pending = {url for url in changed if url in current}
+    for attempt in range(6):
+        for url in sorted(pending):
+            try:
+                if current[url].encode() in live(url[len(BASE):]):
+                    pending.remove(url)
+            except (OSError, ValueError) as exc:
+                print(exc)
+        if not pending:
+            break
+        print("Waiting for", len(pending), "pages including", min(pending))
+        time.sleep(30)
+    else:
+        raise RuntimeError("Stale pages, retry notification after cache propagation")
     for start in range(0, len(changed), 10000):
         body = json.dumps(dict(host=HOST, key=KEY, urlList=changed[start:start + 10000])).encode()
         req = Request("https://api.indexnow.org/indexnow", data=body,
