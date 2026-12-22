@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11745",
-          "marketingVersion": "3.4.0-alpha.20261221.d02ea3d",
-          "date": "2026-12-21",
-          "localizedDescription": "Alpha build d02ea3d · 2026-12-21\n\nChanges in this build:\n• chore(changelog): absorb 1 fragment(s)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "buildVersion": "11761",
+          "marketingVersion": "3.4.0-alpha.20261222.cbcdb13",
+          "date": "2026-12-22",
+          "localizedDescription": "Alpha build cbcdb13 · 2026-12-22\n\nChanges in this build:\n• [Agent] Fix controller-only skin alignment and DS stylus input (#4109)\n• feat: fix DSP resampling and add live AUv3 effects, mixer output and spatial audio (#4110)\n• [Agent] Fix Catalyst crash when displaying wheel pickers (#4107)\n• Share agent task rules and make the SwiftLint hook portable (#4108)\n• [Agent] Bundle patched Mupen64Plus-Next for iOS and tvOS (#4105)\n• fix: use the MacDesktopKit menu bar width cap (#4106)\n• fix: keep thin core serialization out of game startup (#4103)\n• fix: defer Realm sync when a background grant times out (#4102)\n• feat(input): Wii Remote tilt from the phone, automatic for tilt games\n• build(deps): align mtgto/unrar.swift to 0.6.0 (#4101)\n• test(PVUI): distinguish iCube CPU warnings from fatal crashes (#4100)\n• test: add regression test dropping paired-single Dolphin CPU reports (ICUBE-12K) (#4099)\n• test(pvui): add regression test for Dolphin CachedInterpreterIR CPU exception (ICUBE-16Z) (#4098)\n• test(PVUI): assert dropping Core Animation MetricKit CPU exception (ICUBE-171) (#4097)\n• test: cover artwork retry budget reservation and rollback (#4095)\n• feat: use original artwork and selectable icon styles in the Mac menu bar (#4092)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 826952675,
+          "size": 827131559,
           "minOSVersion": "17.0"
         }
       ],
