@@ -35,6 +35,10 @@ def urls(data):
     return sorted(seen)
 
 
+def identity(pages):
+    return hashlib.sha256(json.dumps(pages, sort_keys=True).encode()).hexdigest()
+
+
 def build(root):
     pages = {}
     for url in urls((root / "sitemap.xml").read_bytes()):
@@ -48,6 +52,7 @@ def build(root):
         pages[url] = hashlib.sha256(path.read_bytes()).hexdigest()
     print("Validated", len(pages), "pages")
     (root / (KEY + ".txt")).write_text(KEY + "\n")
+    (root / "indexnow-version.txt").write_text(identity(pages))
     MANIFEST.write_text(json.dumps(pages, sort_keys=True))
 
 
@@ -68,7 +73,9 @@ def notify():
         return
     for attempt in range(12):
         try:
-            if live(KEY + ".txt").decode().strip() == KEY and urls(live("sitemap.xml")) == sorted(current):
+            if (live(KEY + ".txt").decode().strip() == KEY
+                    and live("indexnow-version.txt").decode().strip() == identity(current)
+                    and urls(live("sitemap.xml")) == sorted(current)):
                 break
         except (OSError, ValueError, ET.ParseError) as exc:
             print(exc)
