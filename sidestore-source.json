@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11763",
-          "marketingVersion": "3.4.0-alpha.20261223.943e34e",
+          "buildVersion": "11773",
+          "marketingVersion": "3.4.0-alpha.20261223.d70a212",
           "date": "2026-12-23",
-          "localizedDescription": "Alpha build 943e34e · 2026-12-23\n\nChanges in this build:\n• build(dolphin): advance iCube to develop at 449d71cea2\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build d70a212 · 2026-12-23\n\nChanges in this build:\n• build(dolphin): advance iCube to develop at b225728f02 (#4121)\n• [Agent] feat(input): controller navigation for the iOS library, sheets and Settings (#4118)\n• feat: edit built-in audio effects and presets live, including Dolphin (#4120)\n• fix(input): open the pause menu from all four shoulders on a pad with only a Menu button (#4119)\n• fix(PVShaders): cache shader look classifications on catalog entries (#4117)\n• [Agent] build(deps): update shared packages (#4112)\n• fix: use lookup and remote library binaries rebuilt for PVSystems 1.0.5 (#4113)\n• [Agent] fix: keep Nearby Library dismissals temporary and adopt ContinuityKit 2.0.2 (#4111)\n• test: guard SkinKit controller-only viewport placement (#4116)\n• fix: import CoreAudio for Catalyst DSP buffer access (#4114)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 827215558,
+          "size": 827380937,
           "minOSVersion": "17.0"
         }
       ],
