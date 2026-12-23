@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11773",
-          "marketingVersion": "3.4.0-alpha.20261223.d70a212",
+          "buildVersion": "11774",
+          "marketingVersion": "3.4.0-alpha.20261223.5c8074e",
           "date": "2026-12-23",
-          "localizedDescription": "Alpha build d70a212 · 2026-12-23\n\nChanges in this build:\n• build(dolphin): advance iCube to develop at b225728f02 (#4121)\n• [Agent] feat(input): controller navigation for the iOS library, sheets and Settings (#4118)\n• feat: edit built-in audio effects and presets live, including Dolphin (#4120)\n• fix(input): open the pause menu from all four shoulders on a pad with only a Menu button (#4119)\n• fix(PVShaders): cache shader look classifications on catalog entries (#4117)\n• [Agent] build(deps): update shared packages (#4112)\n• fix: use lookup and remote library binaries rebuilt for PVSystems 1.0.5 (#4113)\n• [Agent] fix: keep Nearby Library dismissals temporary and adopt ContinuityKit 2.0.2 (#4111)\n• test: guard SkinKit controller-only viewport placement (#4116)\n• fix: import CoreAudio for Catalyst DSP buffer access (#4114)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 5c8074e · 2026-12-23\n\nChanges in this build:\n• fix: keep iFly in the shared sideload feeds (#4125)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 827380937,
+          "size": 827364817,
           "minOSVersion": "17.0"
         }
       ],
@@ -159,6 +159,18 @@
         "https://ifly-emu.com/screenshots/iphone/cheats.jpg"
       ],
       "versions": [
+        {
+          "version": "1.0.0",
+          "marketingVersion": "1.0.0+1798014402",
+          "buildVersion": "1798014402",
+          "date": "2026-12-23",
+          "localizedDescription": "iFly 1.0.0 (build 1798014402) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1798014402/iFly-1.0.0-1798014402.ipa",
+          "size": 111850438,
+          "minOSVersion": "17.4",
+          "platform": "iOS",
+          "isBeta": true
+        },
         {
           "version": "1.0.0",
           "marketingVersion": "1.0.0+1798010787",
