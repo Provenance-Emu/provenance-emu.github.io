@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11782",
-          "marketingVersion": "3.4.0-alpha.20261223.4ec629b",
+          "buildVersion": "11784",
+          "marketingVersion": "3.4.0-alpha.20261223.66c37db",
           "date": "2026-12-23",
-          "localizedDescription": "Alpha build 4ec629b · 2026-12-23\n\nChanges in this build:\n• chore(changelog): absorb 1 pending fragment(s) (#4129)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 66c37db · 2026-12-23\n\nChanges in this build:\n• [Agent] build(deps): update shared packages (#4131)\n• Frame the paused game and adapt SkinKit controls to light and dark appearance (#4130)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 827404776,
+          "size": 827328512,
           "minOSVersion": "17.0"
         }
       ],
