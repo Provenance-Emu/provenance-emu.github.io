@@ -38,6 +38,14 @@
 
   {{ "<!-- Canonical URL -->" | safeHTML }}
   {{ $canonical := partial "archive-canonical.html" . }}
+  {{ if eq .Kind "term" }}
+    {{/* Use the list template's collection so initializing its pager here
+         never changes which posts appear on a term page. */}}
+    {{ $pager := .Paginate (where .Data.Pages "Type" "post") }}
+    {{ if gt $pager.PageNumber 1 }}
+      {{ $canonical = replace (absURL $pager.URL) .Permalink $canonical 1 }}
+    {{ end }}
+  {{ end }}
   <link rel="canonical" href="{{ $canonical }}">
 
   {{ "<!-- Page title -->" | safeHTML }}
