@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11792",
-          "marketingVersion": "3.4.0-alpha.20261224.698f7f9",
+          "buildVersion": "11798",
+          "marketingVersion": "3.4.0-alpha.20261224.fb93145",
           "date": "2026-12-24",
-          "localizedDescription": "Alpha build 698f7f9 · 2026-12-24\n\nChanges in this build:\n• fix: handle resilient netplay and distribution enums in binary consumers (#4139)\n• [Agent] build: use Mac Studio for trusted Dev workspace builds (#4136)\n• fix: use picker copies for LiveContainer library imports (#4137)\n• feat: add, remove and reorder AUv3 effects live, including Dolphin (#4135)\n• refactor: consume tagged PVJIT, PVControllerDSU and PVNetplay frameworks (#4138)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build fb93145 · 2026-12-24\n\nChanges in this build:\n• fix: bind migrated Xcode products and align mGBA with the patching deployment floor\n• fix: resolve shared packages in the three standalone cores and preserve PVUI timeout evidence\n• fix: prevent cached source modules shadowing binary packages in bridge tests\n• refactor: share archive formats and achievement utilities and fix manual package validation\n• refactor: consume five shared utility XCFrameworks across Provenance and core packages\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 827341739,
+          "size": 827447590,
           "minOSVersion": "17.0"
         }
       ],
