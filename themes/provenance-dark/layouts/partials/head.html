@@ -37,7 +37,16 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Open+Sans:wght@300;400;600;700;800&display=swap"></noscript>
 
   {{ "<!-- Canonical URL -->" | safeHTML }}
-  <link rel="canonical" href="{{ .Permalink }}">
+  {{ $canonical := partial "archive-canonical.html" . }}
+  {{ if eq .Kind "term" }}
+    {{/* Use the list template's collection so initializing its pager here
+         never changes which posts appear on a term page. */}}
+    {{ $pager := .Paginate (where .Data.Pages "Type" "post") }}
+    {{ if gt $pager.PageNumber 1 }}
+      {{ $canonical = replace (absURL $pager.URL) .Permalink $canonical 1 }}
+    {{ end }}
+  {{ end }}
+  <link rel="canonical" href="{{ $canonical }}">
 
   {{ "<!-- Page title -->" | safeHTML }}
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
@@ -46,7 +55,9 @@
   {{ if .IsHome }}{{ with .Site.Data.homepage.banner }}<link rel="preload" as="image" href="{{ .image | absURL }}"{{ with partial "img-srcset.html" (dict "image" .image "width" .imageWidth) }} {{ printf "imagesrcset=%q" . | safeHTMLAttr }} imagesizes="(min-width: 1200px) 215px, (min-width: 992px) 171px, 130px"{{ end }} type="image/webp" fetchpriority="high">{{ end }}{{ end }}
 
   {{ "<!-- Social metadata (Open Graph, Twitter Cards) -->" | safeHTML }}
-  {{ partial "social_metadata.html" . }}
+  {{/* The upstream social partial emits a second canonical on inner pages. */}}
+  {{ $social := partial "social_metadata.html" . | replaceRE `<link rel="canonical"[^>]*>` "" }}
+  {{ replace $social .Permalink $canonical | safeHTML }}
 
   {{ "<!-- Layout CSS is render-blocking ON PURPOSE. Do not convert to media=print or rel=preload." | safeHTML }}
   {{ "     Async-loading it let the page paint unstyled, then reflow when it arrived: Lighthouse" | safeHTML }}
