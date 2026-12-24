@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11784",
-          "marketingVersion": "3.4.0-alpha.20261223.66c37db",
-          "date": "2026-12-23",
-          "localizedDescription": "Alpha build 66c37db · 2026-12-23\n\nChanges in this build:\n• [Agent] build(deps): update shared packages (#4131)\n• Frame the paused game and adapt SkinKit controls to light and dark appearance (#4130)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "buildVersion": "11785",
+          "marketingVersion": "3.4.0-alpha.20261224.22f6155",
+          "date": "2026-12-24",
+          "localizedDescription": "Alpha build 22f6155 · 2026-12-24\n\nChanges in this build:\n• build(deps): align getsentry/sentry-cocoa to 9.38.0 (#4132)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 827328512,
+          "size": 809673103,
           "minOSVersion": "17.0"
         }
       ],
@@ -159,6 +159,18 @@
         "https://ifly-emu.com/screenshots/iphone/cheats.jpg"
       ],
       "versions": [
+        {
+          "version": "1.0.0",
+          "marketingVersion": "1.0.0+1798071344",
+          "buildVersion": "1798071344",
+          "date": "2026-12-24",
+          "localizedDescription": "iFly 1.0.0 (build 1798071344) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1798071344/iFly-1.0.0-1798071344.ipa",
+          "size": 111917433,
+          "minOSVersion": "17.4",
+          "platform": "iOS",
+          "isBeta": true
+        },
         {
           "version": "1.0.0",
           "marketingVersion": "1.0.0+1798068119",
