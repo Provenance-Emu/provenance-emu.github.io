@@ -1,1 +1,5 @@
-<img class="img-fluid d-block mx-auto" src="{{ .Get `src`}}" data-fallback="{{ .Get `srcAlt` }}" alt="post thumb">
+{{- $src := .Get "src" -}}
+{{- with .Page.Resources.Get $src -}}
+  {{- $src = .RelPermalink -}}
+{{- end -}}
+<img class="img-fluid d-block mx-auto" src="{{ $src }}" data-fallback="{{ .Get `srcAlt` }}" alt="post thumb">
