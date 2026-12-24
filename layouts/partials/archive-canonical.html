@@ -1,0 +1,12 @@
+{{- /* Tags are the public archive links. Only consolidate identical term sets.
+       An empty or divergent category must retain its own URL. */ -}}
+{{- $url := .Permalink -}}
+{{- if and (eq .Kind "term") (eq .Section "categories") (gt (len .RegularPages) 0) -}}
+  {{- $category := . -}}
+  {{- with .Site.GetPage (printf "/tags/%s" .Data.Term) -}}
+    {{- if and (eq (len .RegularPages) (len $category.RegularPages)) (not (complement .RegularPages $category.RegularPages)) -}}
+      {{- $url = .Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

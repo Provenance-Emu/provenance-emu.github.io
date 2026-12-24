@@ -8,7 +8,7 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range .Pages }}
-    {{- if and .Permalink (not .Sitemap.Disable) (ne .Type "redirect") (ne .Section "friends-and-family") }}
+    {{- if and .Permalink (not .Sitemap.Disable) (ne .Type "redirect") (ne .Section "friends-and-family") (eq .Permalink (partial "archive-canonical.html" .)) }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not .Lastmod.IsZero }}
