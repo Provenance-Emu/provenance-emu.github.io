@@ -33,13 +33,13 @@ layout: photography
 
 ## Screenshots
 
-{{< image src="images/IMG_2306.jpg" caption="." height="400" >}}
-{{< image src="images/IMG_2307.jpg" caption="." height="400" >}}
-{{< image src="images/IMG_2308.jpg" caption="." height="400" >}}
-{{< image src="images/IMG_2309.jpg" caption="." height="400" >}}
-{{< image src="images/IMG_2310.jpg" caption="." height="400" >}}
-{{< image src="images/IMG_2311.jpg" caption="." height="400" >}}
-{{< image src="images/IMG_2312.jpg" caption="." height="400" >}}
+{{< image src="/blog/2022/12/09/release-2.2.0/images/IMG_2306.jpg" caption="." height="400" >}}
+{{< image src="/blog/2022/12/09/release-2.2.0/images/IMG_2307.jpg" caption="." height="400" >}}
+{{< image src="/blog/2022/12/09/release-2.2.0/images/IMG_2308.jpg" caption="." height="400" >}}
+{{< image src="/blog/2022/12/09/release-2.2.0/images/IMG_2309.jpg" caption="." height="400" >}}
+{{< image src="/blog/2022/12/09/release-2.2.0/images/IMG_2310.jpg" caption="." height="400" >}}
+{{< image src="/blog/2022/12/09/release-2.2.0/images/IMG_2311.jpg" caption="." height="400" >}}
+{{< image src="/blog/2022/12/09/release-2.2.0/images/IMG_2312.jpg" caption="." height="400" >}}
 
 ## [2.2.0] - 2022-12-09
 
