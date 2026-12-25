@@ -161,6 +161,42 @@
       "versions": [
         {
           "version": "1.0.0",
+          "marketingVersion": "1.0.0+1798175460",
+          "buildVersion": "1798175460",
+          "date": "2026-12-25",
+          "localizedDescription": "iFly 1.0.0 (build 1798175460) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1798175460/iFly-1.0.0-1798175460.ipa",
+          "size": 111559657,
+          "minOSVersion": "17.4",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
+          "marketingVersion": "1.0.0+1798166166",
+          "buildVersion": "1798166166",
+          "date": "2026-12-25",
+          "localizedDescription": "iFly 1.0.0 (build 1798166166) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1798166166/iFly-1.0.0-1798166166.ipa",
+          "size": 112099385,
+          "minOSVersion": "17.4",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
+          "marketingVersion": "1.0.0+1798164080",
+          "buildVersion": "1798164080",
+          "date": "2026-12-25",
+          "localizedDescription": "iFly 1.0.0 (build 1798164080) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1798164080/iFly-1.0.0-1798164080.ipa",
+          "size": 112097129,
+          "minOSVersion": "17.4",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
           "marketingVersion": "1.0.0+1798113958",
           "buildVersion": "1798113958",
           "date": "2026-12-24",
@@ -2439,12 +2475,23 @@
       "versions": [
         {
           "version": "1.0.0",
+          "buildVersion": "1667",
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true,
+          "date": "2026-12-25T06:16:28Z",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1667.ipa",
+          "size": 146253072,
+          "localizedDescription": "iCube nightly #1667 · unsigned iOS build"
+        },
+        {
+          "version": "1.0.0",
           "buildVersion": "1663",
           "minOSVersion": "17.0",
           "platform": "iOS",
           "isBeta": true,
           "date": "2026-12-25T05:11:46Z",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1663.ipa",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1663/Non-Jailbroken.ipa",
           "size": 146265123,
           "localizedDescription": "iCube nightly #1663 · unsigned iOS build"
         },
