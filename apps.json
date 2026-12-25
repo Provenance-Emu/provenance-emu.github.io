@@ -161,6 +161,42 @@
       "versions": [
         {
           "version": "1.0.0",
+          "marketingVersion": "1.0.0+1798191072",
+          "buildVersion": "1798191072",
+          "date": "2026-12-25",
+          "localizedDescription": "iFly 1.0.0 (build 1798191072) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1798191072/iFly-1.0.0-1798191072.ipa",
+          "size": 111593091,
+          "minOSVersion": "17.4",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
+          "marketingVersion": "1.0.0+1798187356",
+          "buildVersion": "1798187356",
+          "date": "2026-12-25",
+          "localizedDescription": "iFly 1.0.0 (build 1798187356) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1798187356/iFly-1.0.0-1798187356.ipa",
+          "size": 111582901,
+          "minOSVersion": "17.4",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
+          "marketingVersion": "1.0.0+1798177859",
+          "buildVersion": "1798177859",
+          "date": "2026-12-25",
+          "localizedDescription": "iFly 1.0.0 (build 1798177859) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1798177859/iFly-1.0.0-1798177859.ipa",
+          "size": 111563105,
+          "minOSVersion": "17.4",
+          "platform": "iOS",
+          "isBeta": true
+        },
+        {
+          "version": "1.0.0",
           "marketingVersion": "1.0.0+1798175460",
           "buildVersion": "1798175460",
           "date": "2026-12-25",
