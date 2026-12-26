@@ -2502,6 +2502,7 @@ html:not([data-theme="light"]) .home-systems-intro a {
   height: 100%;
   object-fit: cover;
   opacity: 0;
+  transition: opacity .6s;
   pointer-events: none;
 }
 #hero-footage.playing { opacity: .32; }

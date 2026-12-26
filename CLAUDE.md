@@ -104,6 +104,10 @@ All in `themes/small-apps-prov/layouts/` unless noted:
 - `systems/list.html`, `systems/single.html` — System-specific landing page index and individual pages
 - `layouts/donate/list.html` — Custom donate page (in root layouts dir, overrides theme)
 
+### Homepage background video
+
+`assets/js/hero-motion.js` autoplays `static/video/hero-gameplay.mp4` after the page's `load` event. It stays off, and the file is not requested, with `prefers-reduced-motion`, on small screens, on `saveData`/2G/3G connections, or when the visitor paused it before (`localStorage` key `prov-hero-motion` = `off`). Safari and Firefox have no Network Information API, so there a page load over 4 s counts as slow. Keep `preload="none"` and `data-src` on the element, or the file downloads for everyone.
+
 ### Configuration
 
 `config.toml` controls: menus, social links, plugins (Bootstrap, jQuery, Owl Carousel, Fancybox, AOS animations), Disqus comments, Google Analytics, CTA section, and widget toggles. Many homepage sections (carousel, features, testimonials, clients, recent_posts) have enable/disable flags.
