@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11838",
-          "marketingVersion": "3.4.0-alpha.20261228.a65e4d9",
+          "buildVersion": "11840",
+          "marketingVersion": "3.4.0-alpha.20261228.c7fd52c",
           "date": "2026-12-28",
-          "localizedDescription": "Alpha build a65e4d9 · 2026-12-28\n\nChanges in this build:\n• chore: pin PVUI with the refreshed skin catalog\n• chore: regenerate changelog, contributors and skin catalog\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build c7fd52c · 2026-12-28\n\nChanges in this build:\n• update changelog.md\n• udpate mds\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 828023016,
+          "size": 827948080,
           "minOSVersion": "17.0"
         }
       ],
