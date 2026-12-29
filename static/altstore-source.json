@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11864",
-          "marketingVersion": "3.4.0-alpha.20261229.04de91b",
+          "buildVersion": "11874",
+          "marketingVersion": "3.4.0-alpha.20261229.d6d5009",
           "date": "2026-12-29",
-          "localizedDescription": "Alpha build 04de91b · 2026-12-29\n\nChanges in this build:\n• [Agent] Drop HexColors and remove the EmuSkins macro approval (#4199)\n• feat: open Game Boy cartridges from Finder in the native Mac host (#4200)\n• fix: respect gamepad priority in the native Mac host (#4197)\n• [Agent] fix: register the pinned HexColors macro for EmuSkins archives (#4198)\n• ci: restore pinned PPSSPP dependencies after interrupted checkouts (#4193)\n• [Agent] build(cores): update core engines (#4190)\n• feat: run Game Boy cartridges in a native AppKit and Metal host (#4188)\n• fix: validate each SwiftGen template path in SDK wrappers (#4187)\n• [Agent] fix: align the EmuSkins lockfile with PVUI (#4196)\n• build: add spm-refresh to repair missing SwiftPM pins without resetting caches\n• [Agent] fix: keep local package overrides out of shipping archives (#4191)\n• [Agent] fix: accept the existing MoltenVK framework link on Catalyst (#4192)\n• build: adopt eight switchable Dolphin interpreter paths (#4189)\n• build: sync native Mac library and merged core revisions (#4185)\n• build: adopt the verified Dolphin JITless core for TestFlight (#4186)\n• build: adopt native macOS media, theme and core API fixes (#4184)\n• build: sync shipping macOS 14 core pins after remote migration (#4183)\n• build: pin PVThemes with native AppKit support (#4182)\n• build: align the macOS minimum across all core packages (#4181)\n• refactor: resolve 17 shipping core wrappers, PVUI, PVLibraryKit and the retro bridge remotely (#4180)\n• [Agent] build(deps): update shared packages (#4179)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build d6d5009 · 2026-12-29\n\nChanges in this build:\n• feat: play GBA and Atari 7800 on Mac with shared Realm and CloudKit saves (#4210)\n• feat: adopt SkinKit 2.0 library navigation and themed controls via PVUI (#4211)\n• [Agent] fix: align shipping PVLibraryKit revision with PVUI (#4209)\n• feat: open shared Realm games with artwork and resume from five save slots on Mac (#4207)\n• feat: browse local ROM libraries and quick-save games on native macOS (#4205)\n• build: use the twelve-option native Dolphin core on iOS and tvOS (#4206)\n• fix: keep AppKit game commands in sync with the emulator session (#4204)\n• build: adopt the ten-option Dolphin core on iOS and tvOS (#4203)\n• fix: align Mac cartridge types with Provenance and Quick Look (#4202)\n• [Agent] build(cores): update core engines (#4201)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 827880737,
+          "size": 828059883,
           "minOSVersion": "17.0"
         }
       ],
