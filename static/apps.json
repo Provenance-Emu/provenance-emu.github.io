@@ -95,51 +95,6 @@
       }
     },
     {
-      "name": "Provenance Alpha",
-      "bundleIdentifier": "org.provenance-emu.provenance.alpha",
-      "developerName": "Provenance-EMU",
-      "subtitle": "Latest dev builds - test new features early",
-      "localizedDescription": "Alpha builds of Provenance from the develop branch. These builds include the latest features and fixes but may contain bugs. Install alongside the stable version to test new features without losing your stable install.\n\nSupports 60+ retro gaming systems including NES, SNES, N64, Genesis, PlayStation, GBA, and many more.",
-      "iconURL": "https://raw.githubusercontent.com/Provenance-Emu/Provenance/develop/Provenance/Resources/Assets.xcassets/AppIcon.appiconset/iTunesArtwork%402x.png",
-      "tintColor": "FF6B35",
-      "screenshotURLs": [],
-      "versions": [
-        {
-          "version": "3.4.0",
-          "buildVersion": "11876",
-          "marketingVersion": "3.4.0-alpha.20261229.36c6994",
-          "date": "2026-12-29",
-          "localizedDescription": "Alpha build 36c6994 · 2026-12-29\n\nChanges in this build:\n• chore(changelog): absorb 1 fragment(s)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
-          "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 827964739,
-          "minOSVersion": "17.0"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          {
-            "name": "com.apple.security.application-groups"
-          },
-          {
-            "name": "com.apple.developer.icloud-services"
-          },
-          {
-            "name": "com.apple.developer.icloud-container-identifiers"
-          }
-        ],
-        "privacy": [
-          {
-            "name": "LocalNetwork",
-            "usageDescription": "Used to discover and connect to local network game servers for netplay."
-          },
-          {
-            "name": "Camera",
-            "usageDescription": "Used to scan QR codes for importing game data."
-          }
-        ]
-      }
-    },
-    {
       "name": "iFly",
       "bundleIdentifier": "com.joemattiello.iFly",
       "developerName": "Provenance Emu",
@@ -2619,12 +2574,23 @@
       "versions": [
         {
           "version": "1.0.0",
+          "buildVersion": "1770",
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true,
+          "date": "2026-12-29T20:33:54Z",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1770.ipa",
+          "size": 146054768,
+          "localizedDescription": "iCube nightly #1770 · unsigned iOS build"
+        },
+        {
+          "version": "1.0.0",
           "buildVersion": "1768",
           "minOSVersion": "17.0",
           "platform": "iOS",
           "isBeta": true,
           "date": "2026-12-29T13:18:10Z",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1768.ipa",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1768/Non-Jailbroken.ipa",
           "size": 146055168,
           "localizedDescription": "iCube nightly #1768 · unsigned iOS build"
         },
@@ -2942,7 +2908,7 @@
           "minOSVersion": "17.0",
           "platform": "iOS",
           "isBeta": true,
-          "date": "2026-12-24T07:19:44Z",
+          "date": "2026-12-24T07:20:08Z",
           "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1634/Non-Jailbroken.ipa",
           "size": 146735144,
           "localizedDescription": "iCube nightly #1634 · unsigned iOS build"
@@ -3705,17 +3671,6 @@
           "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1189/Non-Jailbroken.ipa",
           "size": 146343595,
           "localizedDescription": "iCube nightly #1189 · unsigned iOS build"
-        },
-        {
-          "version": "1.0.0",
-          "buildVersion": "1186",
-          "minOSVersion": "17.0",
-          "platform": "iOS",
-          "isBeta": true,
-          "date": "2026-12-07T13:51:00Z",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1186/Non-Jailbroken.ipa",
-          "size": 146129991,
-          "localizedDescription": "iCube nightly #1186 · unsigned iOS build"
         }
       ]
     }
