@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11874",
-          "marketingVersion": "3.4.0-alpha.20261229.d6d5009",
+          "buildVersion": "11876",
+          "marketingVersion": "3.4.0-alpha.20261229.36c6994",
           "date": "2026-12-29",
-          "localizedDescription": "Alpha build d6d5009 · 2026-12-29\n\nChanges in this build:\n• feat: play GBA and Atari 7800 on Mac with shared Realm and CloudKit saves (#4210)\n• feat: adopt SkinKit 2.0 library navigation and themed controls via PVUI (#4211)\n• [Agent] fix: align shipping PVLibraryKit revision with PVUI (#4209)\n• feat: open shared Realm games with artwork and resume from five save slots on Mac (#4207)\n• feat: browse local ROM libraries and quick-save games on native macOS (#4205)\n• build: use the twelve-option native Dolphin core on iOS and tvOS (#4206)\n• fix: keep AppKit game commands in sync with the emulator session (#4204)\n• build: adopt the ten-option Dolphin core on iOS and tvOS (#4203)\n• fix: align Mac cartridge types with Provenance and Quick Look (#4202)\n• [Agent] build(cores): update core engines (#4201)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "localizedDescription": "Alpha build 36c6994 · 2026-12-29\n\nChanges in this build:\n• chore(changelog): absorb 1 fragment(s)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 828059883,
+          "size": 827964739,
           "minOSVersion": "17.0"
         }
       ],
@@ -159,6 +159,18 @@
         "https://ifly-emu.com/screenshots/iphone/cheats.jpg"
       ],
       "versions": [
+        {
+          "version": "1.0.0",
+          "marketingVersion": "1.0.0+1798549284",
+          "buildVersion": "1798549284",
+          "date": "2026-12-29",
+          "localizedDescription": "iFly 1.0.0 (build 1798549284) for iOS",
+          "downloadURL": "https://github.com/JoeMatt/iFly-releases/releases/download/v1.0.0%2B1798549284/iFly-1.0.0-1798549284.ipa",
+          "size": 111803744,
+          "minOSVersion": "17.4",
+          "platform": "iOS",
+          "isBeta": true
+        },
         {
           "version": "1.0.0",
           "marketingVersion": "1.0.0+1798543892",
