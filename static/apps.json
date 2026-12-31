@@ -2763,12 +2763,23 @@
       "versions": [
         {
           "version": "1.0.0",
+          "buildVersion": "1926",
+          "minOSVersion": "17.0",
+          "platform": "iOS",
+          "isBeta": true,
+          "date": "2026-12-31T23:51:46Z",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1926.ipa",
+          "size": 146256603,
+          "localizedDescription": "iCube nightly #1926 · unsigned iOS build"
+        },
+        {
+          "version": "1.0.0",
           "buildVersion": "1923",
           "minOSVersion": "17.0",
           "platform": "iOS",
           "isBeta": true,
           "date": "2026-12-31T23:00:09Z",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha/Non-Jailbroken-1923.ipa",
+          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1923/Non-Jailbroken.ipa",
           "size": 146253447,
           "localizedDescription": "iCube nightly #1923 · unsigned iOS build"
         },
@@ -3086,7 +3097,7 @@
           "minOSVersion": "17.0",
           "platform": "iOS",
           "isBeta": true,
-          "date": "2026-12-28T10:58:36Z",
+          "date": "2026-12-28T10:58:43Z",
           "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1729/Non-Jailbroken.ipa",
           "size": 145922702,
           "localizedDescription": "iCube nightly #1729 · unsigned iOS build"
@@ -3849,17 +3860,6 @@
           "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1317/Non-Jailbroken.ipa",
           "size": 146106479,
           "localizedDescription": "iCube nightly #1317 · unsigned iOS build"
-        },
-        {
-          "version": "1.0.0",
-          "buildVersion": "1287",
-          "minOSVersion": "17.0",
-          "platform": "iOS",
-          "isBeta": true,
-          "date": "2026-12-14T04:43:08Z",
-          "downloadURL": "https://github.com/Provenance-Emu/iCube/releases/download/alpha-1287/Non-Jailbroken.ipa",
-          "size": 145950803,
-          "localizedDescription": "iCube nightly #1287 · unsigned iOS build"
         }
       ]
     }
