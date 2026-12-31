@@ -106,12 +106,12 @@
       "versions": [
         {
           "version": "3.4.0",
-          "buildVersion": "11884",
-          "marketingVersion": "3.4.0-alpha.20261230.bc3c4e8",
-          "date": "2026-12-30",
-          "localizedDescription": "Alpha build bc3c4e8 · 2026-12-30\n\nChanges in this build:\n• fix: pin the merged PVUI revision with ECS compatibility and screen effects fixes\n• fix: align services across Tuist, shipping and PVUI for ECS 0.3.7\n• fix: synchronize shipping package revisions with tvOS imports and shared ECS 0.3.7\n• fix: adopt tvOS settings navigation and first-launch server import fixes\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
+          "buildVersion": "11885",
+          "marketingVersion": "3.4.0-alpha.20261231.fb96238",
+          "date": "2026-12-31",
+          "localizedDescription": "Alpha build fb96238 · 2026-12-31\n\nChanges in this build:\n• [Agent] fix: prevent duplicate SwiftPM framework identifiers in focused apps (#4220)\n\nInstalls alongside the stable app. Built automatically from develop — expect rough edges.",
           "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "size": 828138587,
+          "size": 828006391,
           "minOSVersion": "17.0"
         }
       ],
