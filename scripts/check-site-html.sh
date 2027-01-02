@@ -17,5 +17,5 @@ exec htmlproofer "${1:-./public}" "${@:2}" \
   --checks Links,Images,Scripts,OpenGraph \
   --ignore-urls "$ignore_urls" \
   --swap-urls '^https?\://(www\.)?provenance-emu\.com:' \
-  --ignore-status-codes '0,429,999,403,502,503,504' \
+  --ignore-status-codes '0,429,999,403,502,503,504,522' \
   --ignore-files '/404\.html/,/release-2\.1\.0/,/\/categories\//,/\/tags\//'
